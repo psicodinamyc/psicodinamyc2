@@ -1,0 +1,68 @@
+ make a page to add with my Curriculum vitae:
+use the file C:\Users\Mauricio\Desktop\inspiration\prompts\cv_instructions.txt; there is all my information.
+Add a button for redirect to that page
+
+Curriculum Vitae
+
+•	Mauricio Villamandos
+Médico Especialista en Psiquiatría
+Ubicación: Posadas, Misiones, Argentina
+Celular: +54 3625 314001 / 3765 041832 
+Email: drmvillamandos@gmail.com
+
+
+________________________________________
+Perfil Profesional
+Oriundo de la provincia del Chaco, con 40 años. Médico Psiquiatra con más de 10 años de experiencia en el diagnóstico, tratamiento y seguimiento de pacientes con trastornos psiquiátricos en distintos niveles de atención. Amplia trayectoria en hospitales de alta complejidad, clínicas especializadas y atención domiciliaria. Formación académica en psiquiatría clínica, urgencias psiquiátricas y hospital de día. 
+Comprometido con la mejora continua, el trabajo interdisciplinario y el enfoque integral del paciente. 
+________________________________________
+Educación y Formación Académica
+•	Médico | Fundación H. A. Barceló - Facultad de Medicina, Santo Tomé, Corrientes (2003 - 2010)
+•	Especialización en Psiquiatría | Hospital Neuropsiquiátrico J. T. Borda, CABA (2013 - 2018)
+o	Curso de Posgrado en Psiquiatría (UBA) –
+•	Bachiller | Unidad Educativa Privada nº 18 - Colegio Salesiano Don Bosco, Resistencia, Chaco (1998 - 2002)
+________________________________________
+Matrículas Profesionales
+•	M.N.: 134131
+•	M.P.: M07489 (Misiones) | 6469 (Chaco) | 6119 (Corrientes)
+________________________________________
+Experiencia Profesional
+Médico Psiquiatra | Hospital Escuela de Agudos R. Madariaga, Posadas, Misiones (Abril 2024 – Diciembre 2024)
+•	Prestación de servicios psiquiátricos bajo contrato anual.
+•	Abordaje interdisciplinario en patologías de alta complejidad.
+•	Consultorios externos.
+Médico Psiquiatra | Hospital Julio C. Perrando, Resistencia, Chaco (Julio 2019 – Diciembre 2023)
+•	Prestación de servicios psiquiátricos bajo contrato anual.
+•	Estrategias terapéuticas en patologías psiquiátricas agudas y crónicas.
+•	Atención domiciliaria programada y seguimiento clínico.
+•	Consultorios externos.
+Médico Psiquiatra | Clínica de Día Atenea SRL, CABA (colaboración de Enero a Mayo 2019)
+•	Atención de pacientes en hospital de día y consultas ambulatorias.
+•	Evaluación y seguimiento domiciliario de pacientes con patología severa.
+Médico Psiquiatra | Consultorios Externos Clínica Abrines, Quilmes (2017 - 2018)
+•	Atención ambulatoria y admisión de pacientes con distintos trastornos psiquiátricos.
+Médico Psiquiatra | Clínica Privada Uno (Hogar Permanente con Centro de Día), Lomas de Zamora (2015 - 2016)
+•	Evaluación y tratamiento de residentes con discapacidad intelectual y patologías psiquiátricas.
+Médico de Guardia | Clínica Dharma, CABA (2014 - 2016)
+•	Gestión de urgencias psiquiátricas en internación y atención domiciliaria.
+Médico de Emergencias | FEMECHACO Emergencias, Resistencia, Chaco (2010 - 2011)
+•	Atención prehospitalaria y manejo de urgencias en códigos verde, amarillo y rojo.
+________________________________________
+Competencias y Habilidades
+•	Evaluación clínica y diagnóstico diferencial en psiquiatría.
+•	Manejo de urgencias psiquiátricas e internaciones.
+•	Abordaje interdisciplinario y enfoque biopsicosocial.
+•	Atención ambulatoria y domiciliaria.
+•	Manejo avanzado de herramientas informáticas y software de historia clínica.
+________________________________________
+Idiomas
+•	Inglés: Avanzado (oral, escrito y lectura)
+•	Portugués: Intermedio (oral y escrito), Avanzado (lectura)
+________________________________________
+Certificaciones y Formación Complementaria
+•	Curso de Posgrado en Psiquiatría (UBA - Hospital Borda)
+•	Actualización en Psiquiatría Clínica y Psicofarmacología
+•	Capacitación en manejo de pacientes con discapacidad intelectual y trastornos asociados.
+•	Trastornos Graves de la Personalidad.
+________________________________________
+

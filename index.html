@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Inicio | Psi.Co.Di.Na.M.& C. - Dr. Mauricio Villamandos</title>
+    <meta name="description" content="Portal oficial de Dr. Mauricio Villamandos - Especialista en Psiquiatría. Acceso a CV profesional, sistema de inspiración y contenido motivacional.">
+    <meta name="keywords" content="psiquiatría, médico psiquiatra, Mauricio Villamandos, inspiración, frases motivacionales, CV médico, portal profesional">
+    <meta name="author" content="Dr. Mauricio Villamandos">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="es">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://inspiration.example.com/">
+    <meta property="og:title" content="Psi.Co.Di.Na.M.& C. - Dr. Mauricio Villamandos">
+    <meta property="og:description" content="Portal oficial del Dr. Mauricio Villamandos - Especialista en Psiquiatría">
+    <meta property="og:image" content="https://inspiration.example.com/assets/media/images/logo.png">
+    <meta property="og:image:alt" content="Logo Psi.Co.Di.Na.M.& C.">
+    <meta property="og:locale" content="es_AR">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://inspiration.example.com/">
+    <meta property="twitter:title" content="Psi.Co.Di.Na.M.& C. - Dr. Mauricio Villamandos">
+    <meta property="twitter:description" content="Portal oficial del Dr. Mauricio Villamandos - Especialista en Psiquiatría">
+    <meta property="twitter:image" content="https://inspiration.example.com/assets/media/images/logo.png">
+    <meta property="twitter:image:alt" content="Logo Psi.Co.Di.Na.M.& C.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/media/images/logo.png">
+    <link rel="apple-touch-icon" href="assets/media/images/logo.png">
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    
+    <!-- Stylesheets -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    
+    <!-- Custom Stylesheets -->
+    <link href="assets/css/glassmorphism.css" rel="stylesheet">
+    <link href="assets/css/common.css" rel="stylesheet">
+    <link href="assets/css/dashboard.css" rel="stylesheet">
+    <link href="assets/css/inspiration.css" rel="stylesheet">
+    
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Psi.Co.Di.Na.M.& C.",
+      "description": "Portal oficial del Dr. Mauricio Villamandos - Especialista en Psiquiatría - Sitio en constante construcción",
+      "url": "https://inspiration.example.com",
+      "author": {
+        "@type": "Person",
+        "name": "Dr. Mauricio Villamandos",
+        "jobTitle": "Médico Especialista en Psiquiatría",
+        "email": "drmvillamandos@gmail.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Psi.Co.Di.Na.M.& C."
+      }
+    }
+    </script>
+    
+    <style>
+        /* Variables CSS para modo claro y oscuro */
+        :root {
+            --bg-primary: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --accent-color: #0d6efd;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --card-border: rgba(255, 255, 255, 0.2);
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+        
+        [data-theme="dark"] {
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --text-primary: #f8f9fa;
+            --text-secondary: #adb5bd;
+            --accent-color: #3b71ca;
+            --card-bg: rgba(30, 30, 30, 0.8);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            box-shadow: 0 4px 30px var(--shadow-color);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card, .condition-card, .testimonial-card, .blog-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+        
+        .text-muted-enhanced {
+            color: var(--text-secondary) !important;
+        }
+        
+        .text-secondary-enhanced {
+            color: var(--text-secondary) !important;
+        }
+        
+        .text-white-enhanced {
+            color: var(--text-primary) !important;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+        
+        .header {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .topbar {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .nav-link {
+            color: var(--text-primary);
+        }
+        
+        .nav-link.active {
+            color: var(--accent-color);
+        }
+        
+        .footer {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border-top: 1px solid var(--card-border);
+        }
+        
+        .footer-link {
+            color: var(--text-secondary);
+        }
+        
+        .footer-link:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Ajustes específicos para elementos que necesitan más contraste */
+        .section-title {
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .card-service {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+        }
+        
+        .feature-icon {
+            color: var(--accent-color);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <!-- Background Video -->
+    <div class="video-background">
+        <!-- Background is handled by CSS with theme-aware images -->
+    </div>
+    
+    <!-- Skip to main content for screen readers -->
+    <a href="#main-content" class="sr-only sr-only-focusable">Saltar al contenido principal</a>
+    
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-content">
+            <div class="header-left">
+                <img src="assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="header-logo">
+                <div class="header-info">
+                    <h1 class="header-company fw-black letter-spacing-wide text-primary-enhanced">Psi.Co.Di.Na.M.& C.</h1>
+                    <p class="header-subtitle fw-medium letter-spacing-normal text-secondary-enhanced">Dr. Mauricio Villamandos - Especialista en Psiquiatría</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-controls">
+                    <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema" title="Cambiar entre modo claro y oscuro">
+                        <i class="bi bi-sun-fill icon-hover icon-xl icon-accent" id="themeIcon"></i>
+                    </button>
+                </div>
+                <div class="header-webapp">
+                    <a href="hcpe.html" class="webapp-link" aria-label="Historia Clínica Psiquiátrica Electrónica" title="HCPE - Historia Clínica Psiquiátrica Electrónica (En construcción)">
+                        <i class="bi bi-clipboard2-pulse icon-hover icon-xl icon-info"></i>
+                        <span class="webapp-label">HCPE</span>
+                        <span class="webapp-badge">En construcción</span>
+                    </a>
+                </div>
+                <div class="header-social">
+                    <a href="mailto:drmvillamandos@gmail.com" class="social-link email" aria-label="Enviar email" title="drmvillamandos@gmail.com">
+                        <i class="bi bi-envelope-fill icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://wa.me/5493625314001" class="social-link whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3625 314001">
+                        <i class="bi bi-whatsapp icon-hover icon-lg icon-success"></i>
+                    </a>
+                    <a href="tel:+5493625314001" class="social-link phone" aria-label="Llamar" title="Teléfono: +54 3625 314001">
+                        <i class="bi bi-telephone-fill icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@MauricioVillamandos" class="social-link youtube" aria-label="YouTube" title="Canal de YouTube" target="_blank">
+                        <i class="bi bi-youtube icon-hover icon-lg icon-danger"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/mauricio-villamandos" class="social-link linkedin" aria-label="LinkedIn" title="LinkedIn" target="_blank">
+                        <i class="bi bi-linkedin icon-hover icon-lg icon-primary"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Top Navigation Bar -->
+    <nav class="topbar" role="navigation" aria-label="Navegación principal">
+        <div class="nav-links">
+            <a href="#home" class="nav-link active" data-section="home" aria-current="page">
+                <i class="bi bi-house-door-fill"></i>
+                Inicio
+            </a>
+            <a href="#dashboard" class="nav-link" data-section="dashboard">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+            <a href="#inspiration" class="nav-link" data-section="inspiration">
+                <i class="bi bi-lightbulb"></i> Inspiración
+            </a>
+            <a href="#cv" class="nav-link" data-section="cv">
+                <i class="bi bi-person-badge"></i> Currículum
+            </a>
+            <a href="#buddhist" class="nav-link" data-section="buddhist">
+                <i class="bi bi-lotus"></i> Budismo
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content" role="main">
+        <!-- Hero Section -->
+        <section class="hero-section animate__animated animate__fadeInUp py-5">
+            <div class="container">
+                <div class="glass-card hero-card">
+                    <div class="hero-content text-center">
+                        <div class="hero-icon mb-4">
+                            <i class="bi bi-heart-pulse icon-5xl icon-accent"></i>
+                        </div>
+                        <h1 class="hero-title display-3 fw-black mb-3 letter-spacing-tight">
+                            Bienvenido a Psi.Co.Di.Na.M.& C.
+                        </h1>
+                        <p class="hero-subtitle fs-xl text-secondary-enhanced mb-4 fw-medium">
+                            Portal profesional del Dr. Mauricio Villamandos - Especialista en Psiquiatría
+                        </p>
+                        <p class="hero-description fs-base text-muted-enhanced mb-5 fw-normal">
+                            Explora nuestro ecosistema digital: accede a información profesional, 
+                            encuentra inspiración diaria y descubre contenido de crecimiento personal.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#dashboard" class="btn btn-primary btn-lg glass-button me-3 mb-2">
+                                <i class="bi bi-speedometer2 icon-lg me-2"></i>
+                                Dashboard Principal
+                            </a>
+                            <a href="#cv" class="btn btn-outline-light btn-lg glass-button me-3 mb-2">
+                                <i class="bi bi-person-badge icon-lg me-2"></i>
+                                Ver CV
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="py-5" id="sobre-mi">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0 text-center">
+                        <div class="doctor-image-container">
+                            <img src="assets/media/images/drmv.jpg" alt="Dr. Mauricio Villamandos" class="doctor-image img-fluid rounded">
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <h2 class="section-title">Dr. Mauricio Villamandos</h2>
+                        <p class="lead">Médico Especialista en Psiquiatría - [MN Argentina: 134131] - [MP Misiones: 07489] - [MP Corrientes: ]</p>
+                        <p>Egresado de la Fundación Hector A. Barceló (Sede Santo Tomé, Corrientes) en el año 2010. Actualmente y una decada y media adelante,en el campo de la salud mental. Me he especializado en Psiquiatria de adultos y adolescentes en el Hospital Borda</p>
+                        <p>Cuento con ampia experiencia en el diagnóstico y tratamiento de diversos trastornos psiquiátricos, siempre con un enfoque integral que considera los aspectos biológicos, psicológicos y sociales de cada paciente.</p>
+                        <p>Mi formación incluye curso superior de Especialista en Psiquiatría de la UBA, además de diversos cursos de posgrado en psicofarmacología, terapia cognitivo-conductual, Psicoanálisis y neuropsiquiatría.</p>
+                        <p>Amplio conocimiento de Neuroimagenes, estudios complementarios varios y excelente base Clínica ya que además, he realizado tareas en diversos establecimientos</p>
+                        <p>Mi objetivo es brindar una atención psiquiátrica de calidad, centrada en el paciente y basada en evidencia científica, para mejorar su bienestar emocional y mental.</p>
+                        <p>Habilitado para ejercer la Psiquiatría en las provincias de Chaco, Misiones. Ademas de Capital Federal </p>
+                        <p>Así que no dudes en contactarme para cualquier consulta o para agendar una cita.</p>
+                        <p> Dale ¡CHAMIGO! - </p>
+                        <div class="mt-4">
+                            <a href="#contacto" class="btn btn-primary me-2">Pedir Cita</a>
+                            <a href="#cv" class="btn btn-outline-primary">Ver CV Completo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="py-5" id="servicios">
+            <div class="container">
+                <h2 class="section-title text-center mb-5">Nuestros Servicios</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card card-service h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-user-md feature-icon"></i>
+                                <h4 class="card-title">Consulta Psiquiátrica</h4>
+                                <p class="card-text">Evaluación diagnóstica completa, incluyendo historia clínica detallada y exploración psicopatológica.</p>
+                                <ul class="text-start ps-3">
+                                    <li>Primera consulta (60 min)</li>
+                                    <li>Controles (30-45 min)</li>
+                                    <li>Informes médicos</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card card-service h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-pills feature-icon"></i>
+                                <h4 class="card-title">Psicofarmacología</h4>
+                                <p class="card-text">Prescripción y seguimiento de tratamientos farmacológicos personalizados para diversos trastornos.</p>
+                                <ul class="text-start ps-3">
+                                    <li>Antidepresivos</li>
+                                    <li>Estabilizadores del ánimo</li>
+                                    <li>Antipsicóticos</li>
+                                    <li>Ansiolíticos</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card card-service h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-comments feature-icon"></i>
+                                <h4 class="card-title">Psicoterapia</h4>
+                                <p class="card-text">Intervenciones terapéuticas basadas en evidencia para el manejo de problemas emocionales y conductuales.</p>
+                                <ul class="text-start ps-3">
+                                    <li>Cognitivo-Conductual</li>
+                                    <li>Interpersonal</li>
+                                    <li>De apoyo</li>
+                                    <li>Familiar</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card card-service h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-child feature-icon"></i>
+                                <h4 class="card-title">Psiquiatría Infantil</h4>
+                                <p class="card-text">Atención especializada para niños y adolescentes con problemas emocionales, conductuales o del desarrollo.</p>
+                                <ul class="text-start ps-3">
+                                    <li>TDAH</li>
+                                    <li>Trastornos del espectro autista</li>
+                                    <li>Ansiedad infantil</li>
+                                    <li>Depresión en adolescentes</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card card-service h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-stethoscope feature-icon"></i>
+                                <h4 class="card-title">Evaluación Neuropsiquiátrica</h4>
+                                <p class="card-text">Diagnóstico diferencial entre trastornos psiquiátricos y condiciones neurológicas con manifestaciones psiquiátricas.</p>
+                                <ul class="text-start ps-3">
+                                    <li>Demencia</li>
+                                    <li>Epilepsia</li>
+                                    <li>Traumatismo craneoencefálico</li>
+                                    <li>Enfermedad de Parkinson</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card card-service h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-procedures feature-icon"></i>
+                                <h4 class="card-title">Hospitalización Domiciliaria</h4>
+                                <p class="card-text">Seguimiento intensivo en domicilio para pacientes que requieren atención cercana pero no necesitan internación.</p>
+                                <ul class="text-start ps-3">
+                                    <li>Visitas programadas</li>
+                                    <li>Ajuste de medicación</li>
+                                    <li>Soporte familiar</li>
+                                    <li>Coordinación con otros profesionales</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section class="dashboard-section py-5" id="dashboard">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title mb-3">
+                        <i class="bi bi-speedometer2 text-primary me-3"></i>
+                        Dashboard - Acceso Rápido
+                    </h2>
+                    <p class="fs-5 text-secondary-enhanced mb-0">Portal centralizado para todas las funcionalidades</p>
+                    <div class="title-divider mx-auto mt-3"></div>
+                </div>
+                
+                <!-- Dashboard Cards -->
+                <div class="row g-4">
+                    <!-- CV Card -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="dashboard-card cv-card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="bi bi-person-badge"></i>
+                                </div>
+                                <h3 class="card-title">Currículum Vitae</h3>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-description">
+                                    CV profesional médico - Especialista en Psiquiatría
+                                </p>
+                                <div class="card-stats">
+                                    <span class="stat-item">
+                                        <i class="bi bi-award"></i>
+                                        M.N. 134131
+                                    </span>
+                                    <span class="stat-item">
+                                        <i class="bi bi-hospital"></i>
+                                        Especialista
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <a href="#cv" class="btn btn-primary">
+                                    <i class="bi bi-eye"></i> Ver CV
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inspirational Quotes Card -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="dashboard-card inspiration-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="bi bi-lightbulb"></i>
+                                </div>
+                                <h3 class="card-title">Frases de Inspiración</h3>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-description">
+                                    Colección de frases motivacionales organizadas por categorías. Comienza tu día con una dosis de inspiración.
+                                </p>
+                                <div class="card-stats">
+                                    <span class="stat-item">
+                                        <i class="bi bi-collection"></i>
+                                        7 Categorías
+                                    </span>
+                                    <span class="stat-item">
+                                        <i class="bi bi-share"></i>
+                                        Compartir
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button id="toggleInspiration" class="btn btn-success">
+                                    <i class="bi bi-arrow-right"></i> Explorar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Buddhist Quotes Card -->
+                    <div class="col-lg-4 col-md-6">
+                        <div class="dashboard-card buddhist-card animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+                            <div class="card-header">
+                                <div class="card-icon">
+                                    <i class="bi bi-lotus"></i>
+                                </div>
+                                <h3 class="card-title">Sabiduría Budista</h3>
+                            </div>
+                            <div class="card-body">
+                                <p class="card-description">
+                                    Gestiona y explora frases de sabiduría budista personalizada
+                                </p>
+                                <div class="card-stats" id="buddhist-stats">
+                                    <span class="stat-item">
+                                        <i class="bi bi-plus-circle"></i>
+                                        Agregar frases
+                                    </span>
+                                    <span class="stat-item">
+                                        <i class="bi bi-list-ul"></i>
+                                        <span id="quotes-count">0</span> frases
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <a href="#buddhist" class="btn btn-warning">
+                                    <i class="bi bi-gear"></i> Gestionar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conditions Treated -->
+        <section class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title mb-3">
+                        <i class="bi bi-clipboard2-data text-primary me-3"></i>
+                        Trastornos que Tratamos
+                    </h2>
+                    <p class="fs-5 text-secondary-enhanced mb-0">Diagnóstico y tratamiento especializado para una amplia gama de condiciones de salud mental</p>
+                    <div class="title-divider mx-auto mt-3"></div>
+                </div>
+                
+                <div class="row g-4">
+                    <!-- Trastornos del Estado de Ánimo -->
+                    <div class="col-lg-6 col-md-6">
+                        <div class="condition-card glass-card">
+                            <div class="condition-header">
+                                <div class="condition-icon">
+                                    <i class="bi bi-emoji-frown text-primary"></i>
+                                </div>
+                                <h3 class="condition-title">Trastornos del Estado de Ánimo</h3>
+                                <p class="condition-description">Alteraciones persistentes del humor que afectan el funcionamiento diario</p>
+                            </div>
+                            <div class="condition-body">
+                                <div class="condition-list">
+                                    <div class="condition-item">
+                                        <i class="bi bi-arrow-right-circle text-primary me-2"></i>
+                                        <span>Depresión mayor</span>
+                                        <span class="severity-badge severe">Alto impacto</span>
+                                    </div>
+                                    <div class="condition-item">
+                                        <i class="bi bi-arrow-right-circle text-primary me-2"></i>
+                                        <span>Trastorno bipolar</span>
+                                        <span class="severity-badge severe">Crónico</span>
+                                    </div>
+                                    <div class="condition-item">
+                                        <i class="bi bi-arrow-right-circle text-primary me-2"></i>
+                                        <span>Distimia</span>
+                                        <span class="severity-badge moderate">Moderado</span>
+                                    </div>
+                                    <div class="condition-item">
+                                        <i class="bi bi-arrow-right-circle text-primary me-2"></i>
+                                        <span>Trastorno afectivo estacional</span>
+                                        <span class="severity-badge mild">Estacional</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trastornos de Ansiedad -->
+                    <div class="col-lg-6 col-md-6">
+                        <div class="condition-card glass-card">
+                            <div class="condition-header">
+                                <div class="condition-icon">
+                                    <i class="bi bi-heart-pulse text-warning"></i>
+                                </div>
+                                <h3 class="condition-title">Trastornos de Ansiedad</h3>
+                                <p class="condition-description">Respuestas excesivas de miedo y preocupación que interfieren con la vida cotidiana</p>
+                            </div>
+                            <div class="condition-body">
+                                <div class="condition-list">
+                                    <div class="condition-item">
+                                        <i class="bi bi-arrow-right-circle text-warning me-2"></i>
+                                        <span>Ansiedad generalizada</span>
+                                        <span class="severity-badge moderate">Frecuente</span>
+                                    </div>
+                                    <div class="condition-item">
+                                        <i class="bi bi-arrow-right-circle text-warning me-2"></i>
+                                        <span>Trastorno de pánico</span>
+                                        <span class="severity-badge severe">Episódico</span>
+                                    </div>
+                                    <div class="condition-item">
+                                        <i class="bi bi-arrow-right-circle text-warning me-2"></i>
+                                        <span>Fobias específicas</span>
+                                        <span class="severity-badge mild">Variable</span>
+                                    </div>
+                                    <div class="condition-item">
+                                        <i class="bi bi-arrow-right-circle text-warning me-2"></i>
+                                        <span>Trastorno obsesivo-compulsivo</span>
+                                        <span class="severity-badge severe">Persistente</span>
+                                    </div>
+                                    <div class="condition-item">
+                                        <i class="bi bi-arrow-right-circle text-warning me-2"></i>
+                                        <span>Estrés postraumático</span>
+                                        <span class="severity-badge severe">Trauma</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trastornos Psicóticos -->
+                    <div class="col-lg-6 col-md-6">
+                        <div class="condition-card glass-card">
+                            <div class="condition-header">
+                                <div class="condition-icon">
+                                    <i class="bi bi-eye text-danger"></i>
+                                </div>
+                                <h3 class="condition-title">Trastornos Psicóticos</h3>
+                                <p class="condition-description">Alteraciones en la percepción de la realidad y el pensamiento</p>
+                            </div>
+                            <div class="condition-body">
+                                <div class="condition-list">
+                                    <div class="condition-item">
+                                        <i class="bi bi-arrow-right-circle text-danger me-2"></i>
+                                        <span>Esquizofrenia</span>
+                                        <span class="severity-badge severe">Crónico</span>
+                                    </div>
+                                    <div class="condition-item">
+                                        <i class="bi bi-arrow-right-circle text-danger me-2"></i>
+                                        <span>Trastorno esquizoafectivo</span>
+                                        <span class="severity-badge severe">Complejo</span>
+                                    </div>
+                                    <div class="condition-item">
+                                        <i class="bi bi-arrow-right-circle text-danger me-2"></i>
+                                        <span>Trastorno delirante</span>
+                                        <span class="severity-badge moderate">Específico</span>
+                                    </div>
+                                    <div class="condition-item">
+                                        <i class="bi bi-arrow-right-circle text-danger me-2"></i>
+                                        <span>Psicosis reactiva breve</span>
+                                        <span class="severity-badge mild">Transitorio</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Otros Trastornos -->
+                    <div class="col-lg-6 col-md-6">
+                        <div class="condition-card glass-card">
+                            <div class="condition-header">
+                                <div class="condition-icon">
+                                    <i class="bi bi-puzzle text-info"></i>
+                                </div>
+                                <h3 class="condition-title">Otros Trastornos Especializados</h3>
+                                <p class="condition-description">Condiciones diversas que requieren abordaje específico y multidisciplinario</p>
+                            </div>
+                            <div class="condition-body">
+                                <div class="condition-list">
+                                    <div class="condition-item">
+                                        <i class="bi bi-arrow-right-circle text-info me-2"></i>
+                                        <span>Trastornos del sueño</span>
+                                        <span class="severity-badge moderate">Frecuente</span>
+                                    </div>
+                                    <div class="condition-item">
+                                        <i class="bi bi-arrow-right-circle text-info me-2"></i>
+                                        <span>Trastornos alimentarios</span>
+                                        <span class="severity-badge severe">Complejo</span>
+                                    </div>
+                                    <div class="condition-item">
+                                        <i class="bi bi-arrow-right-circle text-info me-2"></i>
+                                        <span>Consumo de sustancias</span>
+                                        <span class="severity-badge severe">Adicción</span>
+                                    </div>
+                                    <div class="condition-item">
+                                        <i class="bi bi-arrow-right-circle text-info me-2"></i>
+                                        <span>Trastornos de personalidad</span>
+                                        <span class="severity-badge moderate">Estructural</span>
+                                    </div>
+                                    <div class="condition-item">
+                                        <i class="bi bi-arrow-right-circle text-info me-2"></i>
+                                        <span>Trastornos neurocognitivos</span>
+                                        <span class="severity-badge severe">Progresivo</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Información adicional -->
+                <div class="row justify-content-center mt-5">
+                    <div class="col-lg-10">
+                        <div class="treatment-info-card glass-card">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <h3 class="info-title">Enfoque de Tratamiento Integral</h3>
+                                    <p class="info-description">
+                                        Nuestro abordaje terapéutico combina intervenciones farmacológicas basadas en evidencia 
+                                        con psicoterapia individualizada, considerando siempre las necesidades específicas de cada paciente.
+                                    </p>
+                                    <div class="info-features">
+                                        <div class="feature-item">
+                                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                            <span>Evaluación diagnóstica exhaustiva</span>
+                                        </div>
+                                        <div class="feature-item">
+                                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                            <span>Plan de tratamiento personalizado</span>
+                                        </div>
+                                        <div class="feature-item">
+                                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                            <span>Seguimiento continuo y ajustes según evolución</span>
+                                        </div>
+                                        <div class="feature-item">
+                                            <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                            <span>Coordinación con otros profesionales cuando es necesario</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <div class="info-icon-container">
+                                        <i class="bi bi-heart-pulse text-primary icon-5xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="py-5" id="contacto">
+            <div class="container">
+                <h2 class="section-title text-center mb-5">Contacto</h2>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h4 class="card-title">Información de Contacto</h4>
+                                <ul class="list-unstyled">
+                                    <li class="mb-3">
+                                        <i class="fas fa-phone-alt text-primary me-2"></i>
+                                        <strong>Teléfono:</strong> +54 3625 314001
+                                    </li>
+                                    <li class="mb-3">
+                                        <i class="fas fa-envelope text-primary me-2"></i>
+                                        <strong>Email:</strong> drmvillamandos@gmail.com
+                                    </li>
+                                    <li class="mb-3">
+                                        <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                        <strong>Ubicación:</strong> Corrientes, Argentina
+                                    </li>
+                                    <li class="mb-3">
+                                        <i class="fas fa-clock text-primary me-2"></i>
+                                        <strong>Horario de Atención:</strong> Lunes a Viernes de 9:00 a 18:00
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h4 class="card-title">Solicitar Cita</h4>
+                                <form id="appointmentForm">
+                                    <div class="mb-3">
+                                        <label for="name" class="form-label">Nombre Completo</label>
+                                        <input type="text" class="form-control" id="name" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="phone" class="form-label">Teléfono</label>
+                                        <input type="tel" class="form-control" id="phone" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="date" class="form-label">Fecha Preferida</label>
+                                        <input type="date" class="form-control" id="date" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="message" class="form-label">Mensaje</label>
+                                        <textarea class="form-control" id="message" rows="3" required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Enviar Solicitud</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5>Psi.Co.Di.Na.M.& C.</h5>
+                    <p>Portal profesional del Dr. Mauricio Villamandos - Especialista en Psiquiatría.</p>
+                    <div class="social-links">
+                        <a href="mailto:drmvillamandos@gmail.com" class="me-2"><i class="fas fa-envelope"></i></a>
+                        <a href="https://wa.me/5493625314001" class="me-2"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://www.youtube.com/@MauricioVillamandos" class="me-2"><i class="fab fa-youtube"></i></a>
+                        <a href="https://linkedin.com/in/mauricio-villamandos"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5>Enlaces Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="footer-link">Inicio</a></li>
+                        <li><a href="#dashboard" class="footer-link">Dashboard</a></li>
+                        <li><a href="#cv" class="footer-link">Currículum</a></li>
+                        <li><a href="#inspiration" class="footer-link">Inspiración</a></li>
+                        <li><a href="#contacto" class="footer-link">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5>Información Legal</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">Política de Privacidad</a></li>
+                        <li><a href="#" class="footer-link">Términos de Uso</a></li>
+                        <li><a href="#" class="footer-link">Aviso Legal</a></li>
+                    </ul>
+                    <p class="mt-3">© 2023 Dr. Mauricio Villamandos. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    
+    <!-- Custom Scripts -->
+    <script src="assets/js/theme.js"></script>
+    <script src="assets/js/navigation.js"></script>
+    <script src="assets/js/inspiration.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script src="assets/js/cv.js"></script>
+    
+    <script>
+        // Initialize WOW.js for animations
+        new WOW().init();
+        
+        // Theme toggle functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            const body = document.body;
+            
+            // Check for saved theme preference or respect OS preference
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.classList.remove('bi-sun-fill');
+                themeIcon.classList.add('bi-moon-fill');
+            }
+            
+            // Toggle theme on button click
+            themeToggle.addEventListener('click', function() {
+                const currentTheme = body.getAttribute('data-theme');
+                if (currentTheme === 'light') {
+                    body.setAttribute('data-theme', 'dark');
+                    themeIcon.classList.remove('bi-sun-fill');
+                    themeIcon.classList.add('bi-moon-fill');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    body.setAttribute('data-theme', 'light');
+                    themeIcon.classList.remove('bi-moon-fill');
+                    themeIcon.classList.add('bi-sun-fill');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
