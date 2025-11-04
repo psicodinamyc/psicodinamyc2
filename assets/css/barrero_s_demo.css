@@ -287,7 +287,7 @@
         
         [data-theme="light"] .table-professional thead {
             background: linear-gradient(135deg, #475569, #334155) !important;
-            color: #f8fafc !important;
+            color: var(--text-strong) !important;
         }
         
         [data-theme="light"] .table-professional tbody tr {
@@ -414,25 +414,25 @@
         
         [data-theme="light"] .alert-info {
             background: rgba(59, 130, 246, 0.1) !important;
-            color: #1d4ed8 !important;
+            color: var(--text-strong) !important;
             border: 1px solid rgba(59, 130, 246, 0.2) !important;
         }
         
         [data-theme="light"] .alert-warning {
             background: rgba(245, 158, 11, 0.1) !important;
-            color: #d97706 !important;
+            color: var(--text-strong) !important;
             border: 1px solid rgba(245, 158, 11, 0.2) !important;
         }
         
         [data-theme="light"] .alert-success {
             background: rgba(16, 185, 129, 0.1) !important;
-            color: #047857 !important;
+            color: var(--text-strong) !important;
             border: 1px solid rgba(16, 185, 129, 0.2) !important;
         }
         
         [data-theme="light"] .alert-danger {
             background: rgba(239, 68, 68, 0.1) !important;
-            color: #dc2626 !important;
+            color: var(--text-strong) !important;
             border: 1px solid rgba(239, 68, 68, 0.2) !important;
         }
         
@@ -487,13 +487,13 @@
             background-clip: text !important;
             -webkit-background-clip: text !important;
             -webkit-text-fill-color: transparent !important;
-            color: #f8fafc !important;
+            color: var(--text-primary) !important;
             font-weight: 700 !important;
         }
         
         /* Fallback para navegadores que no soportan background-clip */
         [data-theme="dark"] .text-gradient {
-            color: #f8fafc !important;
+            color: var(--text-primary) !important;
         }
         
         /* Asegurar visibilidad del h2 con text-gradient en modo oscuro */
@@ -546,62 +546,62 @@
         [data-theme="dark"] .btn-professional {
             background: linear-gradient(135deg, var(--accent-color), #6366f1) !important;
             border: 1px solid var(--border-color) !important;
-            color: #f8fafc !important;
+            color: var(--text-primary) !important;
         }
         
         [data-theme="dark"] .btn-professional:hover {
             background: linear-gradient(135deg, #3b82f6, var(--accent-color)) !important;
             border-color: var(--accent-color) !important;
-            color: #ffffff !important;
+            color: var(--text-primary) !important;
         }
         
         [data-theme="light"] .btn-professional {
             background: linear-gradient(135deg, var(--accent-color), #6366f1) !important;
             border: 1px solid var(--border-color) !important;
-            color: #ffffff !important;
+            color: var(--text-primary) !important;
         }
         
         [data-theme="light"] .btn-professional:hover {
             background: linear-gradient(135deg, #1d4ed8, var(--accent-color)) !important;
             border-color: var(--accent-color) !important;
-            color: #ffffff !important;
+            color: var(--text-primary) !important;
         }
         
         /* Botones específicos */
         [data-theme="dark"] .btn-success {
             background: linear-gradient(135deg, var(--success-color), #10b981) !important;
             border-color: var(--success-color) !important;
-            color: #ffffff !important;
+            color: var(--text-primary) !important;
         }
         
         [data-theme="dark"] .btn-warning {
             background: linear-gradient(135deg, var(--warning-color), #f59e0b) !important;
             border-color: var(--warning-color) !important;
-            color: #1f2937 !important;
+            color: var(--text-strong) !important;
         }
         
         [data-theme="dark"] .btn-danger {
             background: linear-gradient(135deg, var(--danger-color), #ef4444) !important;
             border-color: var(--danger-color) !important;
-            color: #ffffff !important;
+            color: var(--text-primary) !important;
         }
         
         [data-theme="light"] .btn-success {
             background: linear-gradient(135deg, var(--success-color), #059669) !important;
             border-color: var(--success-color) !important;
-            color: #ffffff !important;
+            color: var(--text-primary) !important;
         }
         
         [data-theme="light"] .btn-warning {
             background: linear-gradient(135deg, var(--warning-color), #d97706) !important;
             border-color: var(--warning-color) !important;
-            color: #ffffff !important;
+            color: var(--text-primary) !important;
         }
         
         [data-theme="light"] .btn-danger {
             background: linear-gradient(135deg, var(--danger-color), #dc2626) !important;
             border-color: var(--danger-color) !important;
-            color: #ffffff !important;
+            color: var(--text-primary) !important;
         }
         
         /* Tooltips mejorados */
@@ -617,7 +617,7 @@
         
         [data-theme="light"] .professional-tooltip {
             background: rgba(30, 41, 59, 0.95) !important;
-            color: #f8fafc !important;
+            color: var(--text-primary) !important;
             border: 1px solid rgba(30, 41, 59, 0.3) !important;
         }
         
@@ -722,13 +722,13 @@
         
         /* Estilo para h1 de HAM-D */
         [data-theme="dark"] .form-section h1 {
-            color: #f8fafc !important;
+            color: var(--text-primary) !important;
             font-weight: 700 !important;
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
         }
         
         [data-theme="light"] .form-section h1 {
-            color: #1e293b !important;
+            color: var(--text-primary) !important;
             font-weight: 700 !important;
         }
         
@@ -815,13 +815,13 @@
         
         /* Mejorar contraste del h2 en section-header */
         [data-theme="dark"] .section-header h2 {
-            color: #f8fafc !important;
+            color: var(--text-primary) !important;
             font-weight: 700 !important;
             text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) !important;
         }
         
         [data-theme="light"] .section-header h2 {
-            color: #1e293b !important;
+            color: var(--text-primary) !important;
             font-weight: 700 !important;
         }
         

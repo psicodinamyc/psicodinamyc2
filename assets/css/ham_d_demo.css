@@ -519,15 +519,15 @@
 }
 
 [data-theme="dark"] .item-title {
-    color: #ffffff !important;
+    color: var(--text-strong) !important;
 }
 
 [data-theme="dark"] .option label, [data-theme="dark"] .option-item label {
-    color: rgba(255, 255, 255, 0.9) !important;
+    color: var(--text-strong) !important;
 }
 
 [data-theme="dark"] .section-title {
-    color: #ffffff !important;
+    color: var(--text-strong) !important;
 }
 
 [data-theme="dark"] .total-score {
@@ -549,15 +549,15 @@
 }
 
 [data-theme="light"] .item-title {
-    color: #333333 !important;
+    color: var(--text-strong) !important;
 }
 
 [data-theme="light"] .option label, [data-theme="light"] .option-item label {
-    color: #333333 !important;
+    color: var(--text-strong) !important;
 }
 
 [data-theme="light"] .section-title {
-    color: #333333 !important;
+    color: var(--text-strong) !important;
 }
 
 [data-theme="light"] .total-score {
@@ -576,15 +576,15 @@ body:not([data-theme]) .section {
 }
 
 body:not([data-theme]) .item-title {
-    color: #ffffff !important;
+    color: var(--text-strong) !important;
 }
 
 body:not([data-theme]) .option label, body:not([data-theme]) .option-item label {
-    color: rgba(255, 255, 255, 0.9) !important;
+    color: var(--text-strong) !important;
 }
 
 body:not([data-theme]) .section-title {
-    color: #ffffff !important;
+    color: var(--text-strong) !important;
 }
 
 body:not([data-theme]) .total-score {

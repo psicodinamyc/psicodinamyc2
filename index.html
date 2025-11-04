@@ -6,7 +6,7 @@
     
     <title>Inicio | Psi.Co.Di.Na.M.& C. - Dr. Mauricio Villamandos</title>
     <meta name="description" content="Portal oficial del Dr. Mauricio Villamandos - Especialista en Psiquiatría. Consultas profesionales, evaluación neuropsiquiátrica y tratamiento integral. Corrientes, Argentina.">
-    <meta name="keywords" content="psiquiatría, médico psiquiatra, Mauricio Villamandos, salud mental, consulta psiquiátrica, corrientes, santa ana, psicofarmacología, neuropsiquiatría, HCPE">
+    <meta name="keywords" content="psiquiatría, médico psiquiatra, Mauricio Villamandos, salud mental, consulta psiquiátrica,chaco, resistencia, emme, corrientes, santa ana, psicofarmacología, neuropsiquiatría, HCPE">
     <meta name="author" content="Dr. Mauricio Villamandos - Copyright 2025 - Psi.Co.Di.Na.M.& C. - HCPE - Historia Clínica Psiquiátrica Electrónica">
     <meta name="robots" content="index, follow">
     <meta name="language" content="es">
@@ -98,7 +98,13 @@
     <header class="header" role="banner">
         <div class="header-content">
             <div class="header-left">
-                <img src="assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="header-logo">
+                <div class="logo-container">
+                    <div class="logo-wrapper">
+                        <img src="assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="header-logo">
+                        <div class="logo-glow-effect"></div>
+                        <div class="logo-border-effect"></div>
+                    </div>
+                </div>
                 <div class="header-info">
                     <h1 class="header-company fw-extra-bold letter-spacing-wide text-primary-enhanced">Psi.Co.Di.Na.M.& C.</h1>
                     <label class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced">Psiquiatría Convencional Dinámica Natural Metódica & Científica</label>
@@ -107,7 +113,10 @@
             </div>
             <div class="header-right">
                 <div class="header-controls">
-                    <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema" title="Cambiar entre modo claro y oscuro">
+                    <button class="mobile-menu-toggle" aria-label="Menú de navegación" aria-expanded="false">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <button id="themeToggle" class="theme-toggle theme-toggle-ripple" aria-label="Cambiar entre modo claro y oscuro" title="Haz clic para alternar entre tema claro y oscuro">
                         <i class="bi bi-sun-fill icon-hover icon-lg icon-accent" id="themeIcon"></i>
                     </button>
                 </div>
@@ -181,6 +190,28 @@
         </div>
     </nav>
     </header>
+
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+    <nav class="mobile-nav" id="mobile-nav" role="navigation" aria-label="Mobile navigation menu">
+        <div class="mobile-nav-header">
+            <h3 class="mobile-nav-title">Menú de Navegación</h3>
+            <button class="mobile-nav-close" aria-label="Close mobile menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-menu">
+            <li><a href="#main-content"><i class="bi bi-house-door"></i> Inicio</a></li>
+            <li><a href="#sobre-mi"><i class="bi bi-person-lines-fill"></i> Sobre mí</a></li>
+            <li><a href="#servicios"><i class="bi bi-heart-pulse"></i> Servicios</a></li>
+            <li><a href="#trastornos"><i class="bi bi-clipboard2-data"></i> Trastornos</a></li>
+            <li><a href="#ubicacion"><i class="bi bi-geo-alt"></i> Ubicación</a></li>
+            <li><a href="public/inspiration.html" target="_blank"><i class="bi bi-lightbulb"></i> Frases de Inspiración</a></li>
+            <li><a href="public/cv.html" target="_blank"><i class="bi bi-person-badge"></i> Currículum & Credenciales</a></li>
+            <li><a href="public/hcpe_index.html" target="_blank"><i class="bi bi-clipboard2-pulse"></i> HCPE</a></li>
+            <li><a href="public/terms.html" target="_blank"><i class="bi bi-clipboard-check"></i> Términos y Condiciones</a></li>
+        </ul>
+    </nav>
 
     <!-- Main Content -->
     <main id="main-content" class="main-content" role="main">
@@ -264,8 +295,8 @@
                                         <i class="bi bi-person-badge me-2 fs-5"></i>
                                         Ver currículum
                                     </a>
-                                    <a href="#servicios" class="btn btn-terms glass-button-pro-terms px-4 py-3 fw-medium animate-hover">
-                                        <i class="bi bi-arrow-down-circle me-2 fs-6"></i>
+                                    <a href="#servicios" class="btn btn-outline-light glass-button-pro px-4 py-3 fw-medium animate-hover">
+                                        <i class="bi bi-person-badge me-2 fs-5"></i>
                                         Explorar servicios
                                         <div class="terms-indicator"></div>
                                     </a>
@@ -274,7 +305,7 @@
                                 <div class="hero-meta mt-4 d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-3" style="animation-delay: 1s;">
                                     <div class="d-flex align-items-center gap-2 text-white-50-enhanced small">
                                         <i class="bi bi-geo-alt text-primary"></i>
-                                        <span>Santa Ana · Corrientes · Argentina</span>
+                                        <span>Resistencia · Chaco · Argentina</span>
                                     </div>
                                     <div class="d-flex align-items-center gap-2 text-white-50-enhanced small">
                                         <i class="bi bi-clock text-success"></i>
@@ -326,7 +357,8 @@
                                             </div>
                                             <div class="credential-badge-pro">
                                                 <span class="credential-label">Consultorio</span>
-                                                <span class="credential-number">Santa Ana · Corrientes</span>
+                                                <span class="credential-number">Resistencia · Chaco · Av. 9 de Julio 1577</span>
+                                                <span class="credential-number">EMME (Consultorios Externos)</span>
                                             </div>
                                             <div class="credential-badge-pro">
                                                 <span class="credential-label">HCPE</span>
@@ -339,12 +371,14 @@
                                         <blockquote class="blockquote mb-3 text-white-50-enhanced">
                                             “Cada caso merece un abordaje a medida, con rigor científico y calidez humana.”
                                         </blockquote>
-                                        <div class="d-flex flex-wrap gap-3 justify-content-center">
-                                            <a href="mailto:infopsicodinamyc@gmail.com" class="btn btn-outline-light btn-sm glass-button-pro px-3 fw-medium">
-                                                <i class="bi bi-envelope me-2"></i>Contactar por email
+                                        <div class="profile-action-buttons">
+                                            <a href="mailto:infopsicodinamyc@gmail.com" class="btn-profile-action btn-profile-email">
+                                                <i class="bi bi-envelope"></i>
+                                                <span>Contactar por email</span>
                                             </a>
-                                            <a href="public/hcpe_index.html" class="btn btn-outline-info btn-sm glass-button-pro px-3 fw-medium" target="_blank">
-                                                <i class="bi bi-clipboard2-pulse me-2"></i>Conocer HCPE
+                                            <a href="public/hcpe_index.html" class="btn-profile-action btn-profile-hcpe" target="_blank">
+                                                <i class="bi bi-clipboard2-pulse"></i>
+                                                <span>Conocer HCPE</span>
                                             </a>
                                         </div>
                                     </div>
@@ -377,65 +411,114 @@
                 <div class="row align-items-center g-5">
                     <div class="col-lg-5">
                         <div class="doctor-profile-card glass-card p-4">
-                            <div class="profile-image-container text-center mb-4">
-                                <div class="image-frame">
-                                    <img src="assets/media/images/drmv_ini_avatar.jpg" alt="Dr. Mauricio Villamandos" 
-                                         class="profile-image img-fluid">
-                                    <div class="image-overlay">
-                                        <div class="overlay-content">
-                                            <i class="bi bi-award text-white fs-1"></i>
+                            <header class="profile-header text-center mb-4">
+                                <div class="profile-image-container">
+                                    <div class="image-frame">
+                                        <img src="assets/media/images/drmv_ini_avatar.jpg" alt="Fotografía profesional del Dr. Mauricio Villamandos, psiquiatra especialista en salud mental" 
+                                             class="profile-image img-fluid">
+                                        <div class="image-overlay">
+                                            <div class="overlay-content">
+                                                <i class="bi bi-award text-white fs-1" aria-hidden="true"></i>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            
-                            <div class="profile-credentials text-center">
-                                <p class="text-primary-enhanced fs-5 mb-3">Dr. Mauricio Villamandos</p>
-                                <p class="text-primary-enhanced fs-5 mb-2">Médico Especialista en Psiquiatría</p>
                                 
+                                <div class="profile-title-section mt-3">
+                                    <h2 class="text-primary-enhanced fs-4 mb-2">Dr. Mauricio Villamandos</h2>
+                                    <p class="text-primary-enhanced fs-6 mb-1">Médico Especialista en Psiquiatría</p>
+                                    
+                                </div>
+                            </header>
+                            
+                            <section class="profile-credentials mb-4" aria-labelledby="credentials-heading">
+                                <h3 id="credentials-heading" class="visually-hidden">Credenciales Profesionales</h3>
                                 <div class="credentials-grid credentials-grid-enhanced">
                                     <div class="credential-card glass-card">
                                         <div class="credential-icon text-success">
-                                            <i class="bi bi-patch-check"></i>
+                                            <i class="bi bi-patch-check" aria-hidden="true"></i>
                                         </div>
                                         <div class="credential-text">
-                                            <div class="credential-heading">M.N. Argentina</div>
-                                            <div class="credential-subtitle">134131</div>
+                                            <div class="credential-heading">Registro Profesional</div>
+                                            <div class="credential-subtitle">M.N. Argentina 134131</div>
                                         </div>
                                     </div>
+                                    
                                     <div class="credential-card glass-card">
                                         <div class="credential-icon text-info">
-                                            <i class="bi bi-geo-alt"></i>
+                                            <i class="bi bi-geo-alt" aria-hidden="true"></i>
                                         </div>
                                         <div class="credential-text">
-                                            <div class="credential-heading">Radicado en Corrientes</div>
-                                            <div class="credential-subtitle">Santa Ana</div>
+                                            <div class="credential-heading">Ubicación del Consultorio</div>
+                                            <div class="credential-subtitle">Resistencia, Provincia del Chaco</div>
                                         </div>
                                     </div>
+                                    
                                     <div class="credential-card glass-card">
                                         <div class="credential-icon text-warning">
-                                            <i class="bi bi-hospital"></i>
+                                            <i class="bi bi-hospital" aria-hidden="true"></i>
                                         </div>
                                         <div class="credential-text">
-                                            <div class="credential-heading">Especialización</div>
-                                            <div class="credential-subtitle">Hospital Borda &middot; UBA</div>
+                                            <div class="credential-heading">Formación Especializada</div>
+                                            <div class="credential-subtitle">Hospital Borda & Universidad de Buenos Aires</div>
                                         </div>
                                     </div>
-                                    <a href="https://wa.me/5493765041832" target="_blank" class="credential-card glass-card credential-contact text-decoration-none">
-                                        <div class="credential-icon text-success">
-                                            <i class="bi bi-whatsapp"></i>
+                                    
+                                    <div class="credential-card glass-card">
+                                        <div class="credential-icon text-primary">
+                                            <i class="bi bi-calendar-check" aria-hidden="true"></i>
                                         </div>
                                         <div class="credential-text">
-                                            <div class="credential-heading">WhatsApp</div>
-                                            <div class="credential-subtitle">+54 3765 041832</div>
+                                            <div class="credential-heading">Trayectoria Profesional</div>
+                                            <div class="credential-subtitle">Más de 15 años de experiencia</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <a href="https://wa.me/5493765041832" target="_blank" rel="noopener noreferrer" 
+                                       class="credential-card glass-card credential-contact text-decoration-none"
+                                       aria-label="Contactar por WhatsApp al +54 3765 041832">
+                                        <div class="credential-icon text-success">
+                                            <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="credential-text">
+                                            <div class="credential-heading">Contacto Profesional</div>
+                                            <div class="credential-subtitle">WhatsApp: +54 3765 041832</div>
                                             <div class="credential-status text-success">
                                                 <i class="bi bi-circle-fill me-2" aria-hidden="true"></i>
-                                                <span>Disponible ahora</span>
+                                                <span>Disponible para consultas</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                    
+                                    <a href="public/cv.html" class="credential-card glass-card credential-contact text-decoration-none"
+                                       aria-label="Ver currículum vitae completo del Dr. Mauricio Villamandos">
+                                        <div class="credential-icon text-info">
+                                            <i class="bi bi-file-earmark-person" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="credential-text">
+                                            <div class="credential-heading">Documentación Profesional</div>
+                                            <div class="credential-subtitle">Currículum Vitae Completo</div>
+                                            <div class="credential-status text-info">
+                                                <i class="bi bi-eye me-2" aria-hidden="true"></i>
+                                                <span>Ver credenciales detalladas</span>
                                             </div>
                                         </div>
                                     </a>
                                 </div>
-                            </div>
+                            </section>
+                            
+                            <footer class="profile-footer">
+                                <div class="professional-status text-center">
+                                    <div class="status-item mb-2">
+                                        <i class="bi bi-shield-check text-success me-2" aria-hidden="true"></i>
+                                        <span class="text-white-50-enhanced small">Profesional habilitado por el Ministerio de Salud de la Nación</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <i class="bi bi-clock text-info me-2" aria-hidden="true"></i>
+                                        <span class="text-white-50-enhanced small">Atención inmediata disponible • Consultas con turno previo</span>
+                                    </div>
+                                </div>
+                            </footer>
                         </div>
                     </div>
                     
@@ -443,9 +526,15 @@
                         <div class="about-content">
                             <div class="glass-card p-4 mb-4">
                                 <span class="badge bg-primary-subtle text-primary fw-semibold mb-2">Perfil profesional</span>
-                                <h3 class="text-white-enhanced mb-3">Psiquiatría con método, empatía y evidencia</h3>
+                                <h3 class="text-white-enhanced mb-3"><b>Psiquiatría</b> <b>convencional</b> (basada en convenciones internacionales [CIE-10 ; DSM V]),
+                                    <b>dinámica</b> (considera la estructura psíquica), <b>natural</b> (respeta los procesos biológicos),
+                                    <b>metódica</b> y <b>científica</b> (utiliza el "metodo científico",</h3>
                                 <p class="text-white-50-enhanced mb-0">
-                                    Acompaño a personas adultas y adolescentes en procesos de diagnóstico y tratamiento de trastornos del ánimo, ansiedad, cuadros psicóticos y neuropsiquiátricos. Combino la rigurosidad del método clínico con una visión integral de la salud mental, contemplando la singularidad de cada historia y favoreciendo decisiones terapéuticas compartidas.
+                                    A lo largo de mi carrera, me fui dando cuenta de que la psiquiatría se estaba volviendo más integral y menos fragmentada. 
+                                    Los avances tecnológicos, los nuevos paradigmas en salud mental y la creciente comprensión de la complejidad humana han llevado a un enfoque más holístico y personalizado en el diagnóstico y tratamiento. 
+                                    Acompaño a personas adultas y adolescentes en procesos de diagnóstico y tratamiento de trastornos del ánimo, ansiedad, cuadros psicóticos y neuropsiquiátricos. 
+                                    Combino la rigurosidad del método clínico con una visión integral de la salud mental, contemplando la singularidad de cada historia y favoreciendo decisiones terapéuticas compartidas.
+                                    Abriendome al diálogo interdisciplinario con psicólogos, neurólogos y redes familiares para optimizar los resultados clínicos.
                                 </p>
                             </div>
 
@@ -533,7 +622,7 @@
                                             <span class="badge text-bg-light text-uppercase letter-spacing-wide">Capital Federal</span>
                                         </div>
                                         <p class="text-white-50-enhanced small mb-0 mt-3">
-                                            Consultas presenciales en Santa Ana (Corrientes) y modalidad virtual segura para todo el país.
+                                            Consultas presenciales en Resistencia (Chaco) y modalidad telemedicina según corresponda.
                                         </p>
                                     </div>
                                 </div>
@@ -1155,7 +1244,7 @@
                         </h2>
                         <div class="brand-separator mx-auto mb-4"></div>
                         <p class="cv-subtitle text-white-enhanced mb-0 animate__animated animate__fadeInUp" style="animation-delay: 0.4s; max-width: 600px; margin: 0 auto;">
-                            Consultorio en Santa Ana, Corrientes, con disponibilidad para modalidad virtual y visitas domiciliarias planificadas según las necesidades del paciente.
+                            Consultorio en (EME) - Av. 9 de Julio 1577, Resistencia - Chaco.
                         </p>
                     </div>
                 </div>
@@ -1174,8 +1263,8 @@
                                         <div class="location-icon-wrapper">
                                             <i class="bi bi-hospital text-primary-enhanced fs-2"></i>
                                         </div>
-                                        <h3 class="location-card-title text-white-enhanced fw-bold mb-2">Consultorio Médico</h3>
-                                        <p class="location-card-subtitle text-white-50-enhanced mb-0">Dr. Mauricio Villamandos</p>
+                                        <h3 class="location-card-title text-white-enhanced fw-bold mb-2">Consultorios Externos - EME  </h3>
+                                        <p class="location-card-subtitle text-white-50-enhanced mb-0">Dr. Mauricio Villamandos - Especialista en Psiquiatría</p>
                                     </div>
 
                                     <!-- Detalles de ubicación -->
@@ -1186,19 +1275,11 @@
                                             </div>
                                             <div class="detail-content">
                                                 <h5 class="detail-label">Dirección</h5>
-                                                <p class="detail-value">Santa Ana, Corrientes, Argentina</p>
+                                                <p class="detail-value">Av. 9 de Julio 1577, Resistencia, Chaco, Argentina - (C.P. H3508AZH)</p>
                                             </div>
                                         </div>
 
-                                        <div class="location-detail-item">
-                                            <div class="detail-icon-wrapper">
-                                                <i class="bi bi-compass text-warning"></i>
-                                            </div>
-                                            <div class="detail-content">
-                                                <h5 class="detail-label">Coordenadas GPS</h5>
-                                                <p class="detail-value font-monospace">27°27'16.7"S 58°38'52.3"W</p>
-                                            </div>
-                                        </div>
+                                        
 
                                         <div class="location-detail-item">
                                             <div class="detail-icon-wrapper">
@@ -1207,7 +1288,9 @@
                                             <div class="detail-content">
                                                 <h5 class="detail-label">Horarios de Atención</h5>
                                                 <p class="detail-value">
-                                                    <strong>Lunes a Viernes:</strong> 8:00 a 12:00 y  14:00 a 18:00<br>
+                                                    <strong>Martes (tarde) </strong> 16:00 a 19:30 <br>
+                                                    <strong>Miércoles (mañana) </strong> 08:30 a 10:30 <br>
+                                                    <strong>Jueves (tarde) </strong> 16:00 a 19:30 <br>
                                                     <small class="text-white-50-enhanced">Consultas con cita previa</small>
                                                 </p>
                                             </div>
@@ -1220,9 +1303,9 @@
                                             <div class="detail-content">
                                                 <h5 class="detail-label">Contacto Directo</h5>
                                                 <p class="detail-value">
-                                                    <a href="tel:+5493765041832" class="contact-link">
+                                                    
                                                         <i class="bi bi-telephone-fill me-1"></i>
-                                                        +54 3765 041832
+                                                        Tel: (0362)-4456200
                                                     </a>
                                                 </p>
                                             </div>

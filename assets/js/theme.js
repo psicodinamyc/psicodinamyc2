@@ -142,12 +142,21 @@ class ThemeManager {
 
     animateToggle() {
         const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+
         if (themeToggle) {
+            // Add active class for CSS animations
             themeToggle.classList.add('theme-toggle-active');
-            themeToggle.style.transform = 'scale(0.9)';
-            setTimeout(() => {
-                themeToggle.style.transform = 'scale(1)';
-            }, 180);
+
+            // Animate icon with smooth rotation
+            if (themeIcon) {
+                themeIcon.style.animation = 'themeIconRotate 0.4s ease';
+                setTimeout(() => {
+                    themeIcon.style.animation = '';
+                }, 400);
+            }
+
+            // Remove active class after animation
             setTimeout(() => {
                 themeToggle.classList.remove('theme-toggle-active');
             }, 600);
@@ -200,33 +209,33 @@ themeStyles.textContent = `
     * {
         transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
     }
-    
-    .theme-toggle {
+
+    .theme-transition {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+
+    .theme-toggle-ripple {
         position: relative;
         overflow: hidden;
     }
-    
-    .theme-toggle::before {
+
+    .theme-toggle-ripple::after {
         content: '';
         position: absolute;
         top: 50%;
         left: 50%;
         width: 0;
         height: 0;
-        background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
         border-radius: 50%;
         transform: translate(-50%, -50%);
-        transition: all 0.3s ease;
-        z-index: 0;
+        transition: width 0.4s ease, height 0.4s ease;
+        pointer-events: none;
     }
-    
-    .theme-toggle:hover::before {
-        width: 100%;
-        height: 100%;
-    }
-    
-    .theme-transition {
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+
+    .theme-toggle-ripple:active::after {
+        width: 100px;
+        height: 100px;
     }
 `;
 document.head.appendChild(themeStyles);

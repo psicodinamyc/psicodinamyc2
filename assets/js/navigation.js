@@ -39,6 +39,7 @@ class NavigationManager {
         this.setupCvNavigation();
         this.initCvCardAnimations();
         this.initCvKeyboardShortcuts();
+        this.setupMobileNavigation();
 
         this.attachScrollListeners();
     }
@@ -435,6 +436,87 @@ class NavigationManager {
 
         this.sectionHighlightTimers.set(section.id, timeoutId);
     }
+
+    // --- Mobile Navigation Enhancements ---
+    setupMobileNavigation() {
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const mobileNav = document.querySelector('.mobile-nav');
+        const mobileNavOverlay = document.querySelector('.mobile-nav-overlay');
+        const mobileNavClose = document.querySelector('.mobile-nav-close');
+
+        if (!mobileMenuToggle || !mobileNav || !mobileNavOverlay) {
+            return;
+        }
+
+        // Toggle mobile menu
+        const toggleMobileMenu = () => {
+            const isOpen = mobileNav.classList.contains('open');
+
+            if (isOpen) {
+                // Close menu
+                mobileNav.classList.remove('open');
+                mobileNavOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+                mobileMenuToggle.setAttribute('aria-expanded', 'false');
+
+                // Update toggle icon
+                const icon = mobileMenuToggle.querySelector('i');
+                if (icon) {
+                    icon.className = 'fas fa-bars';
+                }
+            } else {
+                // Open menu
+                mobileNav.classList.add('open');
+                mobileNavOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                mobileMenuToggle.setAttribute('aria-expanded', 'true');
+
+                // Update toggle icon
+                const icon = mobileMenuToggle.querySelector('i');
+                if (icon) {
+                    icon.className = 'fas fa-times';
+                }
+            }
+        };
+
+        // Event listeners
+        mobileMenuToggle.addEventListener('click', toggleMobileMenu);
+
+        if (mobileNavClose) {
+            mobileNavClose.addEventListener('click', toggleMobileMenu);
+        }
+
+        mobileNavOverlay.addEventListener('click', toggleMobileMenu);
+
+        // Close menu when clicking on a nav link
+        const navLinks = mobileNav.querySelectorAll('.mobile-nav-menu a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                toggleMobileMenu();
+            });
+        });
+
+        // Close menu on escape key
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && mobileNav.classList.contains('open')) {
+                toggleMobileMenu();
+                mobileMenuToggle.focus();
+            }
+        });
+
+        // Initialize ARIA attributes
+        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+        mobileMenuToggle.setAttribute('aria-label', 'Toggle mobile menu');
+        mobileMenuToggle.setAttribute('aria-controls', 'mobile-nav');
+
+        if (mobileNavClose) {
+            mobileNavClose.setAttribute('aria-label', 'Close mobile menu');
+        }
+
+        mobileNav.setAttribute('id', 'mobile-nav');
+        mobileNav.setAttribute('role', 'navigation');
+        mobileNav.setAttribute('aria-label', 'Mobile navigation menu');
+    }
 }
 
 // Estilos auxiliares inyectados vía JS para mantener el archivo auto-contenido
@@ -500,6 +582,56 @@ navigationStyles.textContent = `
     .cv-card-visible {
         opacity: 1;
         transform: translateY(0);
+    }
+
+    /* Estilos para la navegación móvil */
+    .mobile-menu-toggle {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 44px;
+        height: 44px;
+        background: transparent;
+        border: 1px solid var(--surface-border);
+        border-radius: 50%;
+        cursor: pointer;
+        position: relative;
+        z-index: 1060;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .mobile-menu-toggle::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        border-radius: inherit;
+    }
+
+    .mobile-menu-toggle:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+    }
+
+    .mobile-menu-toggle:hover::after {
+        opacity: 1;
+    }
+
+    .mobile-menu-toggle i {
+        font-size: 1.25rem;
+        color: var(--text-strong);
+        transition: color 0.3s ease;
+        z-index: 1;
+        position: relative;
+    }
+
+    @media (max-width: 991.98px) {
+        .mobile-menu-toggle {
+            display: grid;
+        }
     }
 `;
 document.head.appendChild(navigationStyles);
