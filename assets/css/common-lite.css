@@ -1771,3 +1771,206 @@ footer.bg-dark {
     padding: 2.5rem 0 2rem;
   }
 }
+
+/* ===============================================
+   Enhanced Social Icons - Dynamic & Colorful
+   =============================================== */
+
+/* Base enhanced social icon styles */
+.social-icon-compact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  font-size: 1.1rem;
+}
+
+.social-icon-compact::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transform: translateX(-100%) rotate(45deg);
+  transition: transform 0.6s;
+}
+
+.social-icon-compact:hover::before {
+  transform: translateX(100%) rotate(45deg);
+}
+
+.social-icon-compact:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+/* Email - Professional Blue */
+.social-icon-compact.email {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.social-icon-compact.email:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+  animation: pulse-blue 2s infinite;
+}
+
+/* WhatsApp - Vibrant Green */
+.social-icon-compact.whatsapp {
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+}
+
+.social-icon-compact.whatsapp:hover {
+  background: linear-gradient(135deg, #128c7e 0%, #25d366 100%);
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+  animation: pulse-green 2s infinite;
+}
+
+/* Phone - Modern Purple */
+.social-icon-compact.phone {
+  background: linear-gradient(135deg, #9c27b0 0%, #673ab7 100%);
+  box-shadow: 0 4px 15px rgba(156, 39, 176, 0.4);
+}
+
+.social-icon-compact.phone:hover {
+  background: linear-gradient(135deg, #673ab7 0%, #9c27b0 100%);
+  box-shadow: 0 8px 25px rgba(156, 39, 176, 0.6);
+  animation: pulse-purple 2s infinite;
+}
+
+/* YouTube - Energetic Red */
+.social-icon-compact.youtube {
+  background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+  box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+}
+
+.social-icon-compact.youtube:hover {
+  background: linear-gradient(135deg, #cc0000 0%, #ff0000 100%);
+  box-shadow: 0 8px 25px rgba(255, 0, 0, 0.6);
+  animation: pulse-red 2s infinite;
+}
+
+/* LinkedIn - Professional Blue */
+.social-icon-compact.linkedin {
+  background: linear-gradient(135deg, #0077b5 0%, #005885 100%);
+  box-shadow: 0 4px 15px rgba(0, 119, 181, 0.4);
+}
+
+.social-icon-compact.linkedin:hover {
+  background: linear-gradient(135deg, #005885 0%, #0077b5 100%);
+  box-shadow: 0 8px 25px rgba(0, 119, 181, 0.6);
+  animation: pulse-linkedin 2s infinite;
+}
+
+/* Instagram - Vibrant Gradient */
+.social-icon-compact.instagram {
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  box-shadow: 0 4px 15px rgba(240, 148, 51, 0.4);
+}
+
+.social-icon-compact.instagram:hover {
+  background: linear-gradient(135deg, #bc1888 0%, #cc2366 25%, #dc2743 50%, #e6683c 75%, #f09433 100%);
+  box-shadow: 0 8px 25px rgba(240, 148, 51, 0.6);
+  animation: pulse-instagram 2s infinite;
+}
+
+/* Facebook - Classic Blue */
+.social-icon-compact.facebook {
+  background: linear-gradient(135deg, #1877f2 0%, #42a5f5 100%);
+  box-shadow: 0 4px 15px rgba(24, 119, 242, 0.4);
+}
+
+.social-icon-compact.facebook:hover {
+  background: linear-gradient(135deg, #42a5f5 0%, #1877f2 100%);
+  box-shadow: 0 8px 25px rgba(24, 119, 242, 0.6);
+  animation: pulse-facebook 2s infinite;
+}
+
+/* Pulse animations for each social media */
+@keyframes pulse-blue {
+  0%, 100% { box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6); }
+  50% { box-shadow: 0 8px 25px rgba(102, 126, 234, 0.8), 0 0 0 10px rgba(102, 126, 234, 0.1); }
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6); }
+  50% { box-shadow: 0 8px 25px rgba(37, 211, 102, 0.8), 0 0 0 10px rgba(37, 211, 102, 0.1); }
+}
+
+@keyframes pulse-purple {
+  0%, 100% { box-shadow: 0 8px 25px rgba(156, 39, 176, 0.6); }
+  50% { box-shadow: 0 8px 25px rgba(156, 39, 176, 0.8), 0 0 0 10px rgba(156, 39, 176, 0.1); }
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 8px 25px rgba(255, 0, 0, 0.6); }
+  50% { box-shadow: 0 8px 25px rgba(255, 0, 0, 0.8), 0 0 0 10px rgba(255, 0, 0, 0.1); }
+}
+
+@keyframes pulse-linkedin {
+  0%, 100% { box-shadow: 0 8px 25px rgba(0, 119, 181, 0.6); }
+  50% { box-shadow: 0 8px 25px rgba(0, 119, 181, 0.8), 0 0 0 10px rgba(0, 119, 181, 0.1); }
+}
+
+@keyframes pulse-instagram {
+  0%, 100% { box-shadow: 0 8px 25px rgba(240, 148, 51, 0.6); }
+  50% { box-shadow: 0 8px 25px rgba(240, 148, 51, 0.8), 0 0 0 10px rgba(240, 148, 51, 0.1); }
+}
+
+@keyframes pulse-facebook {
+  0%, 100% { box-shadow: 0 8px 25px rgba(24, 119, 242, 0.6); }
+  50% { box-shadow: 0 8px 25px rgba(24, 119, 242, 0.8), 0 0 0 10px rgba(24, 119, 242, 0.1); }
+}
+
+/* Light theme adjustments */
+[data-theme="light"] .social-icon-compact {
+  color: #fff;
+}
+
+[data-theme="light"] .social-icon-compact.email {
+  background: linear-gradient(135deg, #4a90e2 0%, #5b9bd5 100%);
+  box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+}
+
+[data-theme="light"] .social-icon-compact.whatsapp {
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+}
+
+[data-theme="light"] .social-icon-compact.phone {
+  background: linear-gradient(135deg, #9c27b0 0%, #673ab7 100%);
+  box-shadow: 0 4px 15px rgba(156, 39, 176, 0.3);
+}
+
+[data-theme="light"] .social-icon-compact.youtube {
+  background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+  box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+}
+
+[data-theme="light"] .social-icon-compact.linkedin {
+  background: linear-gradient(135deg, #0077b5 0%, #005885 100%);
+  box-shadow: 0 4px 15px rgba(0, 119, 181, 0.3);
+}
+
+[data-theme="light"] .social-icon-compact.instagram {
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  box-shadow: 0 4px 15px rgba(240, 148, 51, 0.3);
+}
+
+[data-theme="light"] .social-icon-compact.facebook {
+  background: linear-gradient(135deg, #1877f2 0%, #42a5f5 100%);
+  box-shadow: 0 4px 15px rgba(24, 119, 242, 0.3);
+}
