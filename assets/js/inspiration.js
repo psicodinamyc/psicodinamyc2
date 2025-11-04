@@ -1,54 +1,66 @@
 // Sistema de Inspiración
 class SistemaInspiracion {
     constructor() {
+        // Frases con estructura de objetos {text, author}
         this.frases = {
             motivacion: [
-                "El éxito es la suma de pequeños esfuerzos repetidos día tras día.",
-                "Eres más fuerte de lo que imaginas y más capaz de lo que crees.",
-                "Cada nuevo día es una nueva oportunidad para reinventarte.",
-                "Lo imposible es solo una opinión.",
-                "Cree en ti mismo y todo lo demás será posible."
+                { text: "El éxito es la suma de pequeños esfuerzos repetidos día tras día.", author: "Robert Collier" },
+                { text: "Eres más fuerte de lo que imaginas y más capaz de lo que crees.", author: "Anónimo" },
+                { text: "Cada nuevo día es una nueva oportunidad para reinventarte.", author: "Anónimo" },
+                { text: "Lo imposible es solo una opinión.", author: "Paulo Coelho" },
+                { text: "Cree en ti mismo y todo lo demás será posible.", author: "Anónimo" },
+                {text: "No esperes. El tiempo nunca será justo.", author: "Napoleon Hill" },
+                {text: "La única manera de hacer un gran trabajo es amar lo que haces.", author: "Steve Jobs" },
+                {text: "El único lugar donde el éxito viene antes que el trabajo es en el diccionario.", author: "Vidal Sassoon" },
+                {text: "No cuentes los días, haz que los días cuenten.", author: "Muhammad Ali" },
+                {text: "La motivación es lo que te pone en marcha, el hábito es lo que hace que sigas.", author: "Jim Ryun" },
+                {text: "El futuro pertenece a quienes creen en la belleza de sus sueños.", author: "Eleanor Roosevelt" },
+                {text: "No te rindas. Sufre ahora y vive el resto de tu vida como un campeón.", author: "Muhammad Ali" },
+                {text: "La única limitación que tienes es la que te pones a ti mismo.", author: "Anónimo" },
+                {text: "El éxito no es para los que piensan que pueden hacer algo, sino para quienes lo hacen.", author: "Anónimo" },
+                {text: "La diferencia entre lo imposible y lo posible radica en la determinación de una persona.", author: "Tommy Lasorda" }
             ],
             sabiduria: [
-                "La sabiduría no viene de la edad, sino de la educación y el aprendizaje.",
-                "Conocimiento es saber que el tomate es una fruta. Sabiduría es no ponerlo en una ensalada de frutas.",
-                "El sabio aprende de los errores de otros, el tonto ni de los propios.",
-                "La verdadera sabiduría está en reconocer la propia ignorancia.",
-                "Quien planta la semilla de la sabiduría, cosecha los frutos de la felicidad."
+                { text: "La sabiduría no viene de la edad, sino de la educación y el aprendizaje.", author: "Anton Chejov" },
+                { text: "El sabio aprende de los errores de otros, el tonto ni de los propios.", author: "Confucio" },
+                { text: "La verdadera sabiduría está en reconocer la propia ignorancia.", author: "Sócrates" },
+            { text: "Quien planta la semilla de la sabiduría, cosecha los frutos de la felicidad.", author: "Proverbio" },
+            {text: "El conocimiento habla, pero la sabiduría escucha.", author: "Jimi Hendrix" },
+            {text: "La sabiduría comienza en la maravilla.", author: "Sócrates" },
+            {text: "No es sabio el que sabe muchas cosas, sino el que sabe lo que es necesario.", author: "Sócrates" },
+            {text: "La sabiduría es la recompensa que obtienes por toda una vida de escuchar cuando preferirías haber hablado.", author: "Doug Larson" },
+            {text: "Si eres el más inteligente en la habitación, estás en la habitación equivocada.", author: "Lindsay Bukingham" },
+            {text: "Si eres bueno en algo, sabes que puedes hacerlo mejor.", author: "Lindsay Buckingham" }
             ],
             exito: [
-                "El éxito no es el destino, es el viaje.",
-                "El fracaso es solo una oportunidad para empezar de nuevo de forma más inteligente.",
-                "El éxito es 1% inspiración y 99% transpiración.",
-                "El éxito ocurre cuando la preparación se encuentra con la oportunidad.",
-                "No tengas miedo de abandonar lo bueno para ir tras lo excelente."
+                { text: "El éxito no es el destino, es el viaje.", author: "Zig Ziglar" },
+                { text: "El fracaso es solo una oportunidad para empezar de nuevo de forma más inteligente.", author: "Henry Ford" },
+                { text: "El éxito es 1% inspiración y 99% transpiración.", author: "Thomas Edison" },
+                { text: "El éxito ocurre cuando la preparación se encuentra con la oportunidad.", author: "Séneca" }
             ],
             amor: [
-                "El amor no es encontrar a la persona perfecta, sino ver a una persona imperfecta de manera perfecta.",
-                "Donde hay amor, hay vida.",
-                "El amor es el puente entre dos almas.",
-                "Amar es encontrar en la felicidad de otro la propia felicidad.",
-                "El amor verdadero nunca tiene fin."
+                { text: "El amor no es encontrar a la persona perfecta, sino ver a una persona imperfecta de manera perfecta.", author: "Sam Keen" },
+                { text: "Donde hay amor, hay vida.", author: "Mahatma Gandhi" },
+                { text: "El amor es el puente entre dos almas.", author: "Rumi" },
+                { text: "Amar es encontrar en la felicidad de otro la propia felicidad.", author: "Gottfried Leibniz" }
             ],
             vida: [
-                "La vida es 10% lo que te pasa y 90% cómo reaccionas a ello.",
-                "Vive como si fueras a morir mañana. Aprende como si fueras a vivir para siempre.",
-                "La vida no se trata de encontrarte a ti mismo, se trata de crearte a ti mismo.",
-                "Cada día es una nueva vida para un sabio.",
-                "La vida es una aventura audaz o no es nada."
+                { text: "La vida es 10% lo que te pasa y 90% cómo reaccionas a ello.", author: "Charles Swindoll" },
+                { text: "Vive como si fueras a morir mañana. Aprende como si fueras a vivir para siempre.", author: "Mahatma Gandhi" },
+                { text: "La vida no se trata de encontrarte a ti mismo, se trata de crearte a ti mismo.", author: "George Bernard Shaw" },
+                { text: "Cada día es una nueva vida para un sabio.", author: "Séneca" }
             ],
-            budismo: [],  // Se cargará desde localStorage
+            budismo: [
+                { text: "La paz viene de adentro. No la busques afuera.", author: "Buda" },
+                { text: "No creas en nada solo porque lo hayas oído.", author: "Buda" },
+                { text: "El sufrimiento es opcional, el dolor es inevitable.", author: "Buda" },
+                { text: "Tres cosas no pueden permanecer mucho tiempo ocultas: el sol, la luna y la verdad.", author: "Buda" }
+            ],
             catolico: [
-                "Dios no nos quita las dificultades, nos da la fuerza para superarlas.",
-                "La fe puede mover montañas, pero no olvides llevar una pala.",
-                "En las manos de Dios hasta los quebrados pueden ser útiles.",
-                "Ora como si todo dependiera de Dios, actúa como si todo dependiera de ti.",
-                "El amor de Dios no tiene límites ni condiciones.",
-                "Confía en Dios cuando no entiendas Sus planes.",
-                "Dios escribe derecho en renglones torcidos.",
-                "Con Dios todo es posible, sin Él nada tiene sentido.",
-                "La oración es el mejor antídoto contra la ansiedad.",
-                "Dios conoce tu corazón antes de que le hables."
+                { text: "Dios no nos quita las dificultades, nos da la fuerza para superarlas.", author: "San Juan Pablo II" },
+                { text: "La fe puede mover montañas, pero no olvides llevar una pala.", author: "Proverbio" },
+                { text: "En las manos de Dios hasta los quebrados pueden ser útiles.", author: "Santa Teresa de Calcuta" },
+                { text: "Ora como si todo dependiera de Dios, actúa como si todo dependiera de ti.", author: "San Ignacio de Loyola" }
             ]
         };
         
@@ -63,13 +75,13 @@ class SistemaInspiracion {
         this.cargarFrasesPersonalizadas();
         this.configurarEventListeners();
         this.actualizarCategoriaActiva();
-        this.mostrarFrase();
-        this.actualizarEstadisticas();
+        this.mostrarFraseAleatoria(); // Mostrar frase aleatoria inicial
         
         // Agregar animación de aparición al contenido principal
-        document.addEventListener('DOMContentLoaded', () => {
-            document.querySelector('.main-card').classList.add('animate-fade-in');
-        });
+        const mainCard = document.querySelector('.main-card');
+        if (mainCard) {
+            mainCard.classList.add('animate-fade-in');
+        }
     }
 
     cargarFrasesBudistas() {
@@ -92,7 +104,7 @@ class SistemaInspiracion {
         // Botones de categoría
         document.querySelectorAll('.btn-category').forEach(btn => {
             btn.addEventListener('click', (e) => {
-                const categoria = e.target.dataset.category;
+                const categoria = e.currentTarget.dataset.category;
                 this.cambiarCategoria(categoria);
             });
         });
@@ -108,7 +120,30 @@ class SistemaInspiracion {
             shareButton.addEventListener('click', () => this.compartirFrase());
         }
         
-        // Botones de redes sociales
+        // Botones de redes sociales (funcionalidad extendida)
+        const shareButtons = ['shareTwitter', 'shareFacebook', 'shareWhatsApp', 'shareLinkedIn'];
+        shareButtons.forEach(id => {
+            const btn = document.getElementById(id);
+            if (btn) {
+                btn.addEventListener('click', () => {
+                    const quoteText = document.getElementById('quoteText').textContent;
+                    const quoteAuthor = document.getElementById('quoteAuthor').textContent;
+                    const text = `"${quoteText}" - ${quoteAuthor}`;
+                    
+                    if (id === 'shareTwitter') {
+                        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank', 'width=600,height=400');
+                    } else if (id === 'shareFacebook') {
+                        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent(text)}`, '_blank', 'width=600,height=400');
+                    } else if (id === 'shareWhatsApp') {
+                        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'width=600,height=400');
+                    } else if (id === 'shareLinkedIn') {
+                        window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}&summary=${encodeURIComponent(text)}`, '_blank', 'width=600,height=400');
+                    }
+                });
+            }
+        });
+        
+        // Botones de redes sociales (método de clase)
         const socialButtons = {
             'shareTwitter': () => this.compartirEnTwitter(),
             'shareFacebook': () => this.compartirEnFacebook(),
@@ -143,10 +178,8 @@ class SistemaInspiracion {
 
     cambiarCategoria(categoria) {
         this.categoriaActual = categoria;
-        this.fraseActual = 0;
         this.actualizarCategoriaActiva();
-        this.mostrarFrase();
-        this.actualizarEstadisticas();
+        this.mostrarFraseAleatoria(); // Mostrar frase aleatoria al cambiar categoría
     }
 
     actualizarCategoriaActiva() {
@@ -159,27 +192,63 @@ class SistemaInspiracion {
     }
 
     mostrarFrase() {
+        const quoteElement = document.getElementById('quoteText');
+        const authorElement = document.getElementById('quoteAuthor');
+        
+        if (!quoteElement) {
+            // Element doesn't exist on this page, skip silently
+            return;
+        }
+        
         const frases = this.frases[this.categoriaActual];
         if (frases && frases.length > 0) {
             const frase = frases[this.fraseActual];
-            document.getElementById('quoteText').textContent = frase;
+            
+            // Si la frase es un objeto con text y author
+            if (typeof frase === 'object' && frase.text) {
+                quoteElement.textContent = frase.text;
+                if (authorElement) {
+                    authorElement.textContent = frase.author || 'Anónimo';
+                }
+            } else {
+                // Si es una cadena de texto simple (para compatibilidad)
+                quoteElement.textContent = frase;
+                if (authorElement) {
+                    authorElement.textContent = 'Anónimo';
+                }
+            }
         } else {
-            document.getElementById('quoteText').textContent = 'Ninguna frase disponible para esta categoría.';
+            quoteElement.textContent = 'Ninguna frase disponible para esta categoría.';
+            if (authorElement) {
+                authorElement.textContent = '';
+            }
         }
+        
+        // Actualizar estadísticas
+        this.actualizarEstadisticas();
     }
 
     siguienteFrase() {
+        this.mostrarFraseAleatoria();
+    }
+
+    // Método para mostrar una frase aleatoria (como en el script inline)
+    mostrarFraseAleatoria() {
         const frases = this.frases[this.categoriaActual];
         if (frases && frases.length > 0) {
-            this.fraseActual = (this.fraseActual + 1) % frases.length;
+            // Generar índice aleatorio
+            const randomIndex = Math.floor(Math.random() * frases.length);
+            this.fraseActual = randomIndex;
             this.mostrarFrase();
             
             // Agregar efecto de animación
             const elementoFrase = document.getElementById('quoteText');
-            elementoFrase.style.opacity = '0';
-            setTimeout(() => {
-                elementoFrase.style.opacity = '1';
-            }, 150);
+            if (elementoFrase) {
+                elementoFrase.style.opacity = '0';
+                setTimeout(() => {
+                    elementoFrase.style.opacity = '1';
+                }, 150);
+            }
         }
     }
 
@@ -564,10 +633,137 @@ style.textContent = `
 `;
 document.head.appendChild(style);
 
+// ===============================================
+// FUNCIÓN SIMPLE PARA REEMPLAZAR EL SCRIPT INLINE
+// ===============================================
+
+// Función simple que replica la funcionalidad del script inline
+function initSimpleInspiration() {
+    const quotes = {
+        motivacion: [
+            { text: "El éxito es la suma de pequeños esfuerzos repetidos día tras día.", author: "Robert Collier" },
+            { text: "Eres más fuerte de lo que imaginas y más capaz de lo que crees.", author: "Anónimo" },
+            { text: "Cada nuevo día es una nueva oportunidad para reinventarte.", author: "Anónimo" },
+            { text: "Lo imposible es solo una opinión.", author: "Paulo Coelho" },
+            { text: "Cree en ti mismo y todo lo demás será posible.", author: "Anónimo" }
+        ],
+        sabiduria: [
+            { text: "La sabiduría no viene de la edad, sino de la educación y el aprendizaje.", author: "Anton Chejov" },
+            { text: "El sabio aprende de los errores de otros, el tonto ni de los propios.", author: "Confucio" },
+            { text: "La verdadera sabiduría está en reconocer la propia ignorancia.", author: "Sócrates" },
+            { text: "Quien planta la semilla de la sabiduría, cosecha los frutos de la felicidad.", author: "Proverbio" }
+        ],
+        exito: [
+            { text: "El éxito no es el destino, es el viaje.", author: "Zig Ziglar" },
+            { text: "El fracaso es solo una oportunidad para empezar de nuevo de forma más inteligente.", author: "Henry Ford" },
+            { text: "El éxito es 1% inspiración y 99% transpiración.", author: "Thomas Edison" },
+            { text: "El éxito ocurre cuando la preparación se encuentra con la oportunidad.", author: "Séneca" }
+        ],
+        amor: [
+            { text: "El amor no es encontrar a la persona perfecta, sino ver a una persona imperfecta de manera perfecta.", author: "Sam Keen" },
+            { text: "Donde hay amor, hay vida.", author: "Mahatma Gandhi" },
+            { text: "El amor es el puente entre dos almas.", author: "Rumi" },
+            { text: "Amar es encontrar en la felicidad de otro la propia felicidad.", author: "Gottfried Leibniz" }
+        ],
+        vida: [
+            { text: "La vida es 10% lo que te pasa y 90% cómo reaccionas a ello.", author: "Charles Swindoll" },
+            { text: "Vive como si fueras a morir mañana. Aprende como si fueras a vivir para siempre.", author: "Mahatma Gandhi" },
+            { text: "La vida no se trata de encontrarte a ti mismo, se trata de crearte a ti mismo.", author: "George Bernard Shaw" },
+            { text: "Cada día es una nueva vida para un sabio.", author: "Séneca" }
+        ],
+        budismo: [
+            { text: "La paz viene de adentro. No la busques afuera.", author: "Buda" },
+            { text: "No creas en nada solo porque lo hayas oído.", author: "Buda" },
+            { text: "El sufrimiento es opcional, el dolor es inevitable.", author: "Buda" },
+            { text: "Tres cosas no pueden permanecer mucho tiempo ocultas: el sol, la luna y la verdad.", author: "Buda" }
+        ],
+        catolico: [
+            { text: "Dios no nos quita las dificultades, nos da la fuerza para superarlas.", author: "San Juan Pablo II" },
+            { text: "La fe puede mover montañas, pero no olvides llevar una pala.", author: "Proverbio" },
+            { text: "En las manos de Dios hasta los quebrados pueden ser útiles.", author: "Santa Teresa de Calcuta" },
+            { text: "Ora como si todo dependiera de Dios, actúa como si todo dependiera de ti.", author: "San Ignacio de Loyola" }
+        ]
+    };
+
+    let currentCategory = 'motivacion';
+
+    function showQuote(category) {
+        const categoryQuotes = quotes[category];
+        if (!categoryQuotes || categoryQuotes.length === 0) return;
+        
+        const randomIndex = Math.floor(Math.random() * categoryQuotes.length);
+        const quote = categoryQuotes[randomIndex];
+        
+        document.getElementById('quoteText').textContent = quote.text;
+        document.getElementById('quoteAuthor').textContent = quote.author;
+        
+        // Optional: Log category change for debugging
+        console.log(`Showing quote from category: ${category}`);
+    }
+
+    function changeCategory(category) {
+        currentCategory = category;
+        
+        // Update active button
+        document.querySelectorAll('.btn-category').forEach(btn => {
+            btn.classList.remove('active');
+            btn.setAttribute('aria-selected', 'false');
+            if (btn.dataset.category === category) {
+                btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
+            }
+        });
+        
+        showQuote(category);
+    }
+
+    // Category buttons
+    document.querySelectorAll('.btn-category').forEach(btn => {
+        btn.addEventListener('click', function() {
+            changeCategory(this.dataset.category);
+        });
+    });
+    
+    // Next quote button
+    const nextBtn = document.getElementById('nextQuote');
+    if (nextBtn) {
+        nextBtn.addEventListener('click', function() {
+            showQuote(currentCategory);
+        });
+    }
+    
+    // Share buttons
+    const shareButtons = ['shareTwitter', 'shareFacebook', 'shareWhatsApp', 'shareLinkedIn'];
+    shareButtons.forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) {
+            btn.addEventListener('click', function() {
+                const quoteText = document.getElementById('quoteText').textContent;
+                const quoteAuthor = document.getElementById('quoteAuthor').textContent;
+                const text = `"${quoteText}" - ${quoteAuthor}`;
+                
+                if (id === 'shareTwitter') window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank', 'width=600,height=400');
+                else if (id === 'shareFacebook') window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent(text)}`, '_blank', 'width=600,height=400');
+                else if (id === 'shareWhatsApp') window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'width=600,height=400');
+                else if (id === 'shareLinkedIn') window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}&summary=${encodeURIComponent(text)}`, '_blank', 'width=600,height=400');
+            });
+        }
+    });
+    
+    // Show initial quote
+    showQuote(currentCategory);
+}
+
 // Inicializar el sistema de inspiración cuando se carga la página
 let sistemaInspiracion;
 document.addEventListener('DOMContentLoaded', () => {
-    sistemaInspiracion = new SistemaInspiracion();
+    // Inicializar la funcionalidad simple siempre
+    if (document.getElementById('quoteText') || document.querySelector('.btn-category')) {
+        initSimpleInspiration();
+        
+        // También inicializar la clase completa para funcionalidades avanzadas
+        sistemaInspiracion = new SistemaInspiracion();
+    }
     
     // Animaciones adicionales para los botones
     setTimeout(() => {
@@ -580,7 +776,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Actualizar automáticamente las frases budistas cuando cambien en localStorage
     window.addEventListener('storage', (e) => {
-        if (e.key === 'buddhistQuotes') {
+        if (e.key === 'buddhistQuotes' && sistemaInspiracion) {
             sistemaInspiracion.cargarFrasesBudistas();
             if (sistemaInspiracion.categoriaActual === 'budismo') {
                 sistemaInspiracion.mostrarFrase();

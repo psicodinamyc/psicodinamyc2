@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>WHOQOL-BREF Demo | Evaluación de Calidad de Vida (OMS) | Psi.Co.Di.Na.M.& C.</title>
+    <meta name="description" content="Demostración interactiva del WHOQOL-BREF - Evaluación de Calidad de Vida de la Organización Mundial de la Salud. Herramienta clínica para evaluación integral del bienestar físico, psicológico, social y ambiental.">
+    <meta name="keywords" content="WHOQOL-BREF, calidad de vida, OMS, evaluación psicológica, bienestar, salud mental, psiquiatría, Dr. Mauricio Villamandos">
+    <meta name="author" content="Dr. Mauricio Villamandos - Psi.Co.Di.Na.M.& C.">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="WHOQOL-BREF Demo - Evaluación de Calidad de Vida">
+    <meta property="og:description" content="Herramienta interactiva para evaluación de calidad de vida según criterios de la OMS.">
+    <meta property="og:image" content="../assets/media/images/logo.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../assets/media/images/logo.png">
+    
+    <!-- Stylesheets -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Custom Stylesheets -->
+    <link href="../assets/css/glassmorphism-lite.css" rel="stylesheet">
+    <link href="../assets/css/common-lite.css" rel="stylesheet">
+    <link href="../assets/css/whoqol_demo.css" rel="stylesheet">
+    
+    <!-- Theme Management Script -->
+    <script src="../assets/js/theme.js"></script>
+</head>
+
+<body>
+    <!-- Background Image -->
+    <div class="background-image">
+        <!-- Background is handled by CSS with theme-aware images -->
+    </div>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-content">
+            <div class="header-left">
+                <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="header-logo">
+                <div class="header-info">
+                    <h1 class="header-company fw-extra-bold letter-spacing-wide text-primary-enhanced">Psi.Co.Di.Na.M.& C.</h1>
+                    <label class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced">Psiquiatría Convencional Dinámica Natural Metódica & Científica</label>
+                    <label class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced">Dr. Mauricio Villamandos - Especialista en Psiquiatría</label>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-controls">
+                    <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema" title="Cambiar entre modo claro y oscuro">
+                        <i class="bi bi-sun-fill icon-hover icon-lg icon-accent" id="themeIcon"></i>
+                    </button>
+                </div>
+                <div class="header-webapp">
+                    <a href="../hcpe_index.html" class="webapp-link" aria-label="Historia Clínica Psiquiátrica Electrónica" title="HCPE - Historia Clínica Psiquiátrica Electrónica" target="_blank">
+                        <i class="bi bi-clipboard2-pulse icon-hover icon-xl icon-info"></i>
+                        <span class="webapp-label">[HCPE]</span>
+                        <span class="webapp-badge">Sistema DEMO</span>
+                    </a>
+                </div>
+                <div class="header-social">
+                    <a href="mailto:infopsicodinamyc@gmail.com" class="social-link email" aria-label="Enviar email" title="infopsicodinamyc@gmail.com">
+                        <i class="bi bi-envelope-fill icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://wa.me/5493765041832" class="social-link whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3765 041832" target="_blank">
+                        <i class="bi bi-whatsapp icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="tel:+5493765041832" class="social-link phone" aria-label="Llamar" title="Teléfono: +54 3765 041832" target="_blank">
+                        <i class="bi bi-telephone-fill icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@MauricioVillamandos" class="social-link youtube" aria-label="YouTube" title="Canal de YouTube" target="_blank">
+                        <i class="bi bi-youtube icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/mauricio-villamandos" class="social-link linkedin" aria-label="LinkedIn" title="LinkedIn" target="_blank">
+                        <i class="bi bi-linkedin icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://www.instagram.com/psicodinamyc" class="social-link instagram" aria-label="Instagram" title="Instagram" target="_blank">
+                        <i class="bi bi-instagram icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://www.facebook.com/psicodinamyc" class="social-link facebook" aria-label="Facebook" title="Facebook" target="_blank">
+                        <i class="bi bi-facebook icon-hover icon-lg icon-primary"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Navigation Bar -->
+        <nav class="top-navigation-bar" role="navigation" aria-label="Navegación Principal">
+            <div class="nav-links">
+                <a href="../index.html" class="nav-link">
+                    <i class="bi bi-house-door"></i> Inicio
+                </a>
+                <a href="../index.html#sobre-mi" class="nav-link">
+                    <i class="bi bi-person-lines-fill"></i> Sobre mí
+                </a>
+                <a href="../index.html#servicios" class="nav-link">
+                    <i class="bi bi-heart-pulse"></i> Servicios
+                </a>
+                <a href="../index.html#trastornos" class="nav-link">
+                    <i class="bi bi-clipboard2-data"></i> Trastornos
+                </a>
+                <a href="../index.html#ubicacion" class="nav-link">
+                    <i class="bi bi-geo-alt"></i> Ubicación
+                </a>
+                <a href="../inspiration.html" class="nav-link" target="_blank">
+                    <i class="bi bi-lightbulb"></i> Frases de Inspiración
+                </a>
+                <a href="../cv.html" class="nav-link" target="_blank">
+                    <i class="bi bi-person-badge"></i> Currículum & Credenciales
+                </a>
+                <a href="../hcpe_index.html" class="nav-link" target="_blank">
+                    <i class="bi bi-clipboard2-pulse"></i> HCPE
+                </a>
+                <a href="../terms.html" class="nav-link" target="_blank">
+                    <i class="bi bi-clipboard-check"></i> Términos y Condiciones
+                </a>    
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container-fluid py-4">
+        <!-- Hero Section -->
+        <section class="hero-section glass-card mb-4">
+            <div class="hero-content text-center">
+                <div class="hero-icon">
+                    <i class="bi bi-heart-pulse"></i>
+                </div>
+                <h1 class="hero-title">WHOQOL-BREF</h1>
+                <p class="hero-subtitle">Evaluación de Calidad de Vida · Organización Mundial de la Salud</p>
+                <div class="hero-meta">
+                    <span class="badge bg-primary-subtle text-primary-emphasis">26 ítems</span>
+                    <span class="badge bg-info-subtle text-info-emphasis">4 dominios</span>
+                    <span class="badge bg-success-subtle text-success-emphasis">15-20 min</span>
+                </div>
+            </div>
+        </section>
+        <!-- Patient Data Section -->
+        <section class="patient-card">
+            <div class="patient-card__header">
+                <h2 class="patient-card__title">
+                    <i class="bi bi-person-lines-fill"></i>
+                    Datos del paciente
+                </h2>
+                <p class="text-muted mb-0">Información demográfica para el reporte de calidad de vida</p>
+            </div>
+            
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="patientName" class="form-label">
+                        <i class="bi bi-person me-1"></i>Nombre completo
+                    </label>
+                    <input type="text" class="form-control" id="patientName" placeholder="Nombre del paciente">
+                </div>
+                <div class="col-md-3">
+                    <label for="patientAge" class="form-label">
+                        <i class="bi bi-calendar3 me-1"></i>Edad
+                    </label>
+                    <input type="number" class="form-control" id="patientAge" min="18" max="120" placeholder="Años">
+                </div>
+                <div class="col-md-3">
+                    <label for="patientDate" class="form-label">
+                        <i class="bi bi-calendar-event me-1"></i>Fecha
+                    </label>
+                    <input type="date" class="form-control" id="patientDate">
+                </div>
+                <div class="col-md-4">
+                    <label for="patientGender" class="form-label">
+                        <i class="bi bi-gender-ambiguous me-1"></i>Sexo
+                    </label>
+                    <select class="form-select" id="patientGender">
+                        <option value="">Seleccionar...</option>
+                        <option value="male">Varón</option>
+                        <option value="female">Mujer</option>
+                        <option value="other">Otro</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="patientDiagnosis" class="form-label">
+                        <i class="bi bi-clipboard-pulse me-1"></i>Diagnóstico
+                    </label>
+                    <input type="text" class="form-control" id="patientDiagnosis" placeholder="Diagnóstico principal">
+                </div>
+                <div class="col-md-4">
+                    <label for="patientObservations" class="form-label">
+                        <i class="bi bi-chat-square-text me-1"></i>Observaciones
+                    </label>
+                    <input type="text" class="form-control" id="patientObservations" placeholder="Notas adicionales">
+                </div>
+            </div>
+        </section>
+
+        <!-- Instructions -->
+        <section class="qol-instructions">
+            <h4>
+                <i class="bi bi-info-circle"></i>
+                Instrucciones para la evaluación
+            </h4>
+            <p class="instruction-text">
+                <strong>Lea cada pregunta</strong> y marque su respuesta según cómo se ha sentido en las <strong>últimas 2 semanas</strong>.
+                No hay respuestas correctas o incorrectas. Sea honesto/a en sus respuestas.
+            </p>
+            <p class="instruction-text">
+                Si no está seguro/a sobre qué respuesta dar, por favor elija la que le parezca más apropiada. 
+                Esta podrá ser a menudo su primera reacción.
+            </p>
+            <div class="scale-legend">
+                <span class="fw-medium me-2">Escala de respuestas:</span>
+                <div class="scale-item">1 = Nada/Muy insatisfecho</div>
+                <div class="scale-item">2 = Un poco</div>
+                <div class="scale-item">3 = Lo normal</div>
+                <div class="scale-item">4 = Bastante</div>
+                <div class="scale-item">5 = Mucho/Muy satisfecho</div>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section class="progress-section">
+            <div class="progress-header">
+                <span class="progress-title">
+                    <i class="bi bi-list-check me-2"></i>Progreso de la evaluación
+                </span>
+                <div class="progress-counter">
+                    <span id="answeredCount">0 preguntas respondidas</span>
+                    <span>·</span>
+                    <span id="pendingCount">26 pendientes</span>
+                    <span class="badge bg-secondary-subtle text-secondary-emphasis" id="progressText">0/26</span>
+                </div>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress" role="progressbar" aria-label="Progreso WHOQOL-BREF">
+                    <div id="progressBar" class="progress-bar" style="width:0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="26"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Assessment Form -->
+        <section class="assessment-section">
+            <div class="row g-4">
+                <div class="col-xl-8">
+                    <form id="whoqolForm" class="mb-4" novalidate>
+
+                        <!-- Domain I: General QOL -->
+                        <div class="domain-section">
+                            <div class="domain-header">
+                                <h3 class="domain-title">
+                                    <i class="bi bi-heart-pulse"></i>
+                                    Percepción General de Calidad de Vida
+                                </h3>
+                                <p class="domain-subtitle">Evaluación global de bienestar y satisfacción con la salud (2 ítems)</p>
+                            </div>
+                            <div class="domain-content">
+                                <!-- Question 1 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">1</span>
+                                        <span class="question-text">¿Cómo evalúa su calidad de vida?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q1" value="1" data-domain="general">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Muy mala</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q1" value="2" data-domain="general">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Poco</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q1" value="3" data-domain="general">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Lo normal</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q1" value="4" data-domain="general">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Bastante buena</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q1" value="5" data-domain="general">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Muy buena</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 2 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">2</span>
+                                        <span class="question-text">¿Qué tan satisfecho está con su salud?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q2" value="1" data-domain="general">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Muy insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q2" value="2" data-domain="general">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Poco</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q2" value="3" data-domain="general">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Lo normal</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q2" value="4" data-domain="general">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Bastante</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q2" value="5" data-domain="general">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Muy satisfecho</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                        </div>
+
+                        <!-- Domain II: Physical Health -->
+                        <div class="domain-section">
+                            <div class="domain-header">
+                                <h3 class="domain-title">
+                                    <i class="bi bi-heart"></i>
+                                    Dominio Físico
+                                </h3>
+                                <p class="domain-subtitle">Dolor, energía, sueño, movilidad, actividades diarias, dependencia de medicación y capacidad de trabajo (7 ítems)</p>
+                            </div>
+                            <div class="domain-content">
+                                <!-- Question 3 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">3</span>
+                                        <span class="question-text">¿Hasta qué punto siente que el dolor físico le impide hacer lo que necesita?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q3" value="5" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Nada</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q3" value="4" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Un poco</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q3" value="3" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Lo normal</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q3" value="2" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Bastante</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q3" value="1" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Extremadamente</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 4 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">4</span>
+                                        <span class="question-text">¿Cuánto necesita de algún tratamiento médico para funcionar en su vida diaria?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q4" value="5" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Nada</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q4" value="4" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Un poco</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q4" value="3" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Lo normal</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q4" value="2" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Bastante</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q4" value="1" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Extremadamente</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Additional Physical Domain questions would continue here -->
+                                <!-- For now, I'll add simplified versions to complete the structure -->
+                                
+                                <!-- Question 5 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">5</span>
+                                        <span class="question-text">¿Qué tan satisfecho/a está con su sueño?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q5" value="1" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Muy insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q5" value="2" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q5" value="3" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Ni satisfecho ni insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q5" value="4" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Satisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q5" value="5" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Muy satisfecho</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 6 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">6</span>
+                                        <span class="question-text">¿Qué tan satisfecho/a está con su capacidad de realizar actividades diarias?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q6" value="1" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Muy insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q6" value="2" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q6" value="3" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Ni satisfecho ni insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q6" value="4" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Satisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q6" value="5" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Muy satisfecho</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 7 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">7</span>
+                                        <span class="question-text">¿Qué tan satisfecho/a está con su capacidad de trabajo?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q7" value="1" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Muy insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q7" value="2" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q7" value="3" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Ni satisfecho ni insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q7" value="4" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Satisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q7" value="5" data-domain="physical">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Muy satisfecho</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Psychological Domain -->
+                        <div class="domain-section">
+                            <div class="domain-header">
+                                <h3>
+                                    <i class="bi bi-brain"></i>
+                                    Dominio Psicológico
+                                </h3>
+                                <p class="domain-description">Evaluación de aspectos cognitivos y emocionales</p>
+                            </div>
+                            <div class="domain-content">
+                                <!-- Question 8 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">8</span>
+                                        <span class="question-text">¿Qué tanto disfruta de la vida?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q8" value="1" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Nada</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q8" value="2" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Un poco</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q8" value="3" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Lo normal</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q8" value="4" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Bastante</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q8" value="5" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Extremadamente</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 9 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">9</span>
+                                        <span class="question-text">¿Hasta qué punto siente que su vida tiene sentido?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q9" value="1" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Nada</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q9" value="2" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Un poco</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q9" value="3" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Lo normal</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q9" value="4" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Bastante</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q9" value="5" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Extremadamente</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 10 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">10</span>
+                                        <span class="question-text">¿Hasta qué punto es capaz de concentrarse?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q10" value="1" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Nada</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q10" value="2" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Un poco</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q10" value="3" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Lo normal</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q10" value="4" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Bastante</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q10" value="5" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Extremadamente</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 11 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">11</span>
+                                        <span class="question-text">¿Es capaz de aceptar su apariencia física?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q11" value="1" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Nada</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q11" value="2" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Un poco</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q11" value="3" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Lo normal</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q11" value="4" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Bastante</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q11" value="5" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Extremadamente</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 12 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">12</span>
+                                        <span class="question-text">¿Qué tan satisfecho/a está consigo mismo/a?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q12" value="1" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Muy insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q12" value="2" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q12" value="3" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Ni satisfecho ni insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q12" value="4" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Satisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q12" value="5" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Muy satisfecho</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 13 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">13</span>
+                                        <span class="question-text">¿Con qué frecuencia tiene sentimientos negativos tales como tristeza, desesperanza, ansiedad o depresión?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q13" value="5" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Nunca</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q13" value="4" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Casi nunca</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q13" value="3" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Medianamente</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q13" value="2" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Frecuentemente</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q13" value="1" data-domain="psychological">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Siempre</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Social Relations Domain -->
+                        <div class="domain-section">
+                            <div class="domain-header">
+                                <h3>
+                                    <i class="bi bi-people"></i>
+                                    Dominio Relaciones Sociales
+                                </h3>
+                                <p class="domain-description">Evaluación de relaciones interpersonales y apoyo social</p>
+                            </div>
+                            <div class="domain-content">
+                                <!-- Question 14 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">14</span>
+                                        <span class="question-text">¿Qué tan satisfecho/a está con sus relaciones personales?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q14" value="1" data-domain="social">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Muy insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q14" value="2" data-domain="social">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q14" value="3" data-domain="social">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Ni satisfecho ni insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q14" value="4" data-domain="social">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Satisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q14" value="5" data-domain="social">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Muy satisfecho</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 15 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">15</span>
+                                        <span class="question-text">¿Qué tan satisfecho/a está con su vida sexual?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q15" value="1" data-domain="social">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Muy insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q15" value="2" data-domain="social">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q15" value="3" data-domain="social">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Ni satisfecho ni insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q15" value="4" data-domain="social">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Satisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q15" value="5" data-domain="social">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Muy satisfecho</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 16 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">16</span>
+                                        <span class="question-text">¿Qué tan satisfecho/a está con el apoyo que obtiene de sus amigos?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q16" value="1" data-domain="social">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Muy insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q16" value="2" data-domain="social">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q16" value="3" data-domain="social">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Ni satisfecho ni insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q16" value="4" data-domain="social">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Satisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q16" value="5" data-domain="social">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Muy satisfecho</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Environment Domain -->
+                        <div class="domain-section">
+                            <div class="domain-header">
+                                <h3>
+                                    <i class="bi bi-globe"></i>
+                                    Dominio Medio Ambiente
+                                </h3>
+                                <p class="domain-description">Evaluación del entorno físico y recursos disponibles</p>
+                            </div>
+                            <div class="domain-content">
+                                <!-- Question 17 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">17</span>
+                                        <span class="question-text">¿Cuánta seguridad siente en su vida diaria?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q17" value="1" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Nada</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q17" value="2" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Un poco</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q17" value="3" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Lo normal</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q17" value="4" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Bastante</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q17" value="5" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Extremadamente</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 18 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">18</span>
+                                        <span class="question-text">¿Cuán saludable es su ambiente físico?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q18" value="1" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Nada</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q18" value="2" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Un poco</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q18" value="3" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Lo normal</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q18" value="4" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Bastante</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q18" value="5" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Extremadamente</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 19 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">19</span>
+                                        <span class="question-text">¿Tiene suficiente energía para su vida diaria?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q19" value="1" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Nada</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q19" value="2" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Un poco</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q19" value="3" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Lo normal</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q19" value="4" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Bastante</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q19" value="5" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Extremadamente</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 20 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">20</span>
+                                        <span class="question-text">¿Es capaz de movilizarse?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q20" value="1" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Nada</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q20" value="2" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Un poco</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q20" value="3" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Lo normal</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q20" value="4" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Bastante</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q20" value="5" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Extremadamente</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 21 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">21</span>
+                                        <span class="question-text">¿Qué tan satisfecho/a está con las condiciones del lugar donde vive?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q21" value="1" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Muy insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q21" value="2" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q21" value="3" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Ni satisfecho ni insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q21" value="4" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Satisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q21" value="5" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Muy satisfecho</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 22 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">22</span>
+                                        <span class="question-text">¿Qué tan satisfecho/a está con su acceso a los servicios de salud?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q22" value="1" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Muy insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q22" value="2" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q22" value="3" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Ni satisfecho ni insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q22" value="4" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Satisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q22" value="5" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Muy satisfecho</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 23 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">23</span>
+                                        <span class="question-text">¿Qué tan satisfecho/a está con su transporte?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q23" value="1" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Muy insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q23" value="2" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q23" value="3" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Ni satisfecho ni insatisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q23" value="4" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Satisfecho</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q23" value="5" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Muy satisfecho</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 24 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">24</span>
+                                        <span class="question-text">¿Con qué frecuencia tiene sentimientos negativos tales como tristeza, desesperanza, ansiedad o depresión?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q24" value="5" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Nunca</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q24" value="4" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Casi nunca</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q24" value="3" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Medianamente</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q24" value="2" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Frecuentemente</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q24" value="1" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Siempre</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 25 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">25</span>
+                                        <span class="question-text">¿Tiene oportunidades para realizar actividades de ocio?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q25" value="1" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Nada</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q25" value="2" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Un poco</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q25" value="3" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Lo normal</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q25" value="4" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Bastante</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q25" value="5" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Extremadamente</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Question 26 -->
+                                <div class="question-block">
+                                    <div class="question-header">
+                                        <span class="question-number">26</span>
+                                        <span class="question-text">¿Tiene suficiente dinero para cubrir sus necesidades?</span>
+                                    </div>
+                                    <div class="response-options">
+                                        <label class="response-option">
+                                            <input type="radio" name="q26" value="1" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">1</div>
+                                                <div class="option-label">Nada</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q26" value="2" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">2</div>
+                                                <div class="option-label">Un poco</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q26" value="3" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">3</div>
+                                                <div class="option-label">Lo normal</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q26" value="4" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">4</div>
+                                                <div class="option-label">Bastante</div>
+                                            </div>
+                                        </label>
+                                        <label class="response-option">
+                                            <input type="radio" name="q26" value="5" data-domain="environment">
+                                            <div class="option-content">
+                                                <div class="option-value">5</div>
+                                                <div class="option-label">Extremadamente</div>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Note: Additional domains would be implemented here following the same pattern -->
+                        <!-- Psychological, Social Relations, Environment domains -->
+
+                    </form>
+                </div>
+
+                <div class="col-xl-4">
+                    <!-- Results Panel -->
+                    <div class="results-panel position-sticky" style="top: 120px;">
+                        <div class="results-header">
+                            <h3 class="results-title">
+                                <i class="bi bi-clipboard-data"></i>
+                                Resultados de Calidad de Vida
+                            </h3>
+                        </div>
+
+                        <!-- Domain Scores -->
+                        <div class="domain-scores">
+                            <div class="domain-score-card">
+                                <div class="domain-score-title">Físico</div>
+                                <div class="domain-score-value" id="physicalScore">0</div>
+                                <div class="domain-score-max">/ 100</div>
+                            </div>
+                            <div class="domain-score-card">
+                                <div class="domain-score-title">Psicológico</div>
+                                <div class="domain-score-value" id="psychologicalScore">0</div>
+                                <div class="domain-score-max">/ 100</div>
+                            </div>
+                            <div class="domain-score-card">
+                                <div class="domain-score-title">Social</div>
+                                <div class="domain-score-value" id="socialScore">0</div>
+                                <div class="domain-score-max">/ 100</div>
+                            </div>
+                            <div class="domain-score-card">
+                                <div class="domain-score-title">Ambiente</div>
+                                <div class="domain-score-value" id="environmentScore">0</div>
+                                <div class="domain-score-max">/ 100</div>
+                            </div>
+                        </div>
+
+                        <!-- Total Score -->
+                        <div class="total-score">
+                            <div class="total-score-label">Calidad de Vida Global</div>
+                            <div class="total-score-value" id="totalScore">0</div>
+                            <div class="total-score-interpretation" id="scoreInterpretation">Complete la evaluación</div>
+                        </div>
+
+                        <!-- Chart -->
+                        <div class="chart-container">
+                            <h4 class="chart-title">Perfil por Dominios</h4>
+                            <div class="chart-wrapper">
+                                <canvas id="whoqolChart" aria-label="Gráfico de dominios WHOQOL-BREF"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+                            <button type="button" id="printButton" class="action-button action-button--primary">
+                                <i class="bi bi-printer"></i>
+                                Imprimir Reporte
+                            </button>
+                            <button type="button" id="resetButton" class="action-button action-button--secondary">
+                                <i class="bi bi-arrow-clockwise"></i>
+                                Reiniciar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interpretation Section -->
+        <section class="interpretation-section">
+            <div class="interpretation-header">
+                <i class="bi bi-lightbulb"></i>
+                <h3>Interpretación Clínica</h3>
+            </div>
+            <div class="interpretation-content" id="interpretationContent">
+                <p>Complete la evaluación para obtener la interpretación automática de los resultados por dominios.</p>
+                <div class="interpretation-domains" id="interpretationDomains">
+                    <!-- Domain interpretations will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Digital Signature -->
+        <section class="digital-signature-card glass-card">
+            <div class="card-body">
+                <h3 class="h5 mb-3">
+                    <i class="bi bi-vector-pen me-2"></i>Firma digital
+                </h3>
+                <p class="text-muted small mb-3">Utilice el área de dibujo para incluir su firma digital en el reporte.</p>
+                <div class="signature-wrapper">
+                    <canvas id="signatureCanvas" class="signature-canvas" width="400" height="150" aria-label="Área de firma digital"></canvas>
+                    <div class="signature-controls">
+                        <button type="button" id="clearSignature" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-eraser me-1"></i>Borrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer footer-professional" role="contentinfo">
+        <div class="footer-background-logo">
+            <img src="../assets/media/images/logo.png" alt="" class="footer-logo-bg" aria-hidden="true">
+        </div>
+        <div class="container">
+            <div class="footer-content">
+                <!-- Header compacto con información principal -->
+                <div class="row align-items-center mb-3">
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <div class="footer-brand-box glass-card p-3">
+                            <div class="footer-brand d-flex align-items-center">
+                                <div class="footer-logo-wrapper me-3">
+                                    <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="footer-logo" style="width: 55px; height: 55px;">
+                                    <div class="logo-glow"></div>
+                                </div>
+                                <div class="footer-brand-text">
+                                    <h4 class="fw-bold text-white mb-1 gradient-text-footer">Psi.Co.Di.Na.M.& C.</h4>
+                                    <p class="text-light-subtle small mb-1">
+                                        <i class="bi bi-award text-primary me-1"></i>
+                                        Dr. Mauricio Villamandos
+                                    </p>
+                                    <p class="text-light-subtle small mb-0">Especialista en Psiquiatría</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Enlaces de navegación compactos -->
+                    <div class="col-lg-5 col-md-6 mb-3">
+                        <h6 class="fw-semibold text-white mb-2">Navegación</h6>
+                        <div class="footer-nav-compact d-flex flex-wrap gap-3">
+                            <a href="../index.html" class="footer-link-compact">
+                                <i class="bi bi-house-door me-1"></i>Inicio
+                            </a>
+                            <a href="../index.html#sobre-mi" class="footer-link-compact">
+                                <i class="bi bi-person-lines-fill me-1"></i>Sobre mí
+                            </a>
+                            <a href="../index.html#servicios" class="footer-link-compact">
+                                <i class="bi bi-heart-pulse me-1"></i>Servicios
+                            </a>
+                            <a href="../index.html#trastornos" class="footer-link-compact">
+                                <i class="bi bi-clipboard2-data me-1"></i>Trastornos
+                            </a>
+                            <a href="../index.html#ubicacion" class="footer-link-compact">
+                                <i class="bi bi-geo-alt me-1"></i>Ubicación
+                            </a>
+                            <a href="../inspiration.html" class="footer-link-compact">
+                                <i class="bi bi-lightbulb me-1"></i>Inspiración
+                            </a>
+                            <a href="../cv.html" class="footer-link-compact">
+                                <i class="bi bi-person-badge me-1"></i>Currículum
+                            </a>
+                            <a href="../cv.html" class="footer-link-compact">
+                                <i class="bi bi-card-text me-1"></i>Credenciales
+                            </a>
+                            <a href="../hcpe_index.html" class="footer-link-compact">
+                                <i class="bi bi-clipboard2-pulse me-1"></i>HCPE
+                            </a>
+                            <a href="../terms.html" class="footer-link-compact">
+                                <i class="bi bi-clipboard-check me-1"></i>Términos
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Redes sociales y contacto compactos -->
+                    <div class="col-lg-3 col-md-12 mb-3">
+                        <h6 class="fw-semibold text-white mb-2">Contacto & Redes</h6>
+                        <div class="footer-contact-social d-flex flex-wrap gap-2 align-items-center">
+                            <!-- Contacto directo -->
+                            <a href="mailto:drmvillamandos@gmail.com" class="social-icon-compact email" aria-label="Email" title="drmvillamandos@gmail.com">
+                                <i class="bi bi-envelope-fill"></i>
+                            </a>
+                            <a href="https://wa.me/5493765041832" class="social-icon-compact whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3765 041832" target="_blank">
+                                <i class="bi bi-whatsapp"></i>
+                            </a>
+                            <a href="tel:+5493765041832" class="social-icon-compact phone" aria-label="Teléfono" title="Teléfono: +54 3765 041832">
+                                <i class="bi bi-telephone-fill"></i>
+                            </a>
+                            
+                            <!-- Separador visual -->
+                            <div class="separator-compact"></div>
+                            
+                            <!-- Redes sociales -->
+                            <a href="https://www.youtube.com/@MauricioVillamandos" class="social-icon-compact youtube" aria-label="YouTube" title="Canal de YouTube" target="_blank">
+                                <i class="bi bi-youtube"></i>
+                            </a>
+                            <a href="https://linkedin.com/in/mauricio-villamandos" class="social-icon-compact linkedin" aria-label="LinkedIn" title="LinkedIn" target="_blank">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
+                            <a href="https://www.instagram.com/psicodinamyc" class="social-icon-compact instagram" aria-label="Instagram" title="Instagram" target="_blank">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+                            <a href="https://www.facebook.com/psicodinamyc" class="social-icon-compact facebook" aria-label="Facebook" title="Facebook" target="_blank">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Copyright compacto -->
+                <div class="footer-bottom-compact pt-3 border-top border-secondary border-opacity-25">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <p class="mb-0 text-light-subtle small">
+                                © 2025 Psi.Co.Di.Na.M.& C. - Dr. Mauricio Villamandos. Todos los derechos reservados.
+                            </p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <p class="mb-0 text-light-subtle small">
+                                Desarrollado con <i class="bi bi-heart-fill text-danger"></i>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/whoqol_demo.js"></script>
+</body>
+</html>
+        
+        

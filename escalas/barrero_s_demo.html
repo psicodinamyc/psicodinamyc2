@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escala Barrero - Evaluación de Riesgo Suicida | Psi.Co.Di.Na.M.& C.</title>
+    <meta name="description" content="Aplicación clínica de la escala Barrero para estimar el riesgo suicida con interpretación automática y visualizaciones dinámicas.">
+    <meta name="keywords" content="psiquiatría, riesgo suicida, escala barrero, evaluación clínica, Mauricio Villamandos, salud mental, HCPE">
+    <meta name="author" content="Dr. Mauricio Villamandos - Psi.Co.Di.Na.M.& C.">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="es">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://maurix.github.io/psicodinamyc_se/escalas/barrero_s_demo.html">
+    <meta property="og:title" content="Escala Barrero - Evaluación de Riesgo Suicida | Psi.Co.Di.Na.M.& C.">
+    <meta property="og:description" content="Herramienta clínica profesional para estimar el riesgo suicida basada en la escala Barrero con soporte analítico.">
+    <meta property="og:image" content="https://maurix.github.io/psicodinamyc_se/assets/media/images/logo.png">
+    <meta property="og:image:alt" content="Logo Psi.Co.Di.Na.M.& C.">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="Psi.Co.Di.Na.M.& C.">
+    <meta property="og:see_also" content="https://www.instagram.com/psicodinamyc/">
+    <meta property="og:see_also" content="https://www.linkedin.com/in/mauricio-villamandos/">
+    <meta property="og:see_also" content="https://www.youtube.com/@MauricioVillamandos">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://maurix.github.io/psicodinamyc_se/escalas/barrero_s_demo.html">
+    <meta name="twitter:title" content="Escala Barrero - Psi.Co.Di.Na.M.& C.">
+    <meta name="twitter:description" content="Evaluación profesional del riesgo suicida basada en la escala Barrero con análisis visual.">
+    <meta name="twitter:image" content="https://maurix.github.io/psicodinamyc_se/assets/media/images/logo.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../assets/media/images/logo.png">
+    <link rel="apple-touch-icon" href="../assets/media/images/logo.png">
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+    <!-- Stylesheets -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link href="../assets/css/glassmorphism-lite.css" rel="stylesheet">
+    <link href="../assets/css/common-lite.css" rel="stylesheet">
+    <link href="../assets/css/barrero_s_demo.css" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MedicalWebPage",
+      "name": "Escala Barrero - Evaluación de Riesgo Suicida",
+      "description": "Aplicación clínica demostrativa de la escala Barrero desarrollada por el Dr. Mauricio Villamandos.",
+      "url": "https://maurix.github.io/psicodinamyc_se/escalas/barrero_s_demo.html",
+      "author": {
+        "@type": "Person",
+        "name": "Dr. Mauricio Villamandos",
+        "jobTitle": "Médico Especialista en Psiquiatría",
+        "email": "drmvillamandos@gmail.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Psi.Co.Di.Na.M.& C.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://maurix.github.io/psicodinamyc_se/assets/media/images/logo.png"
+        }
+      }
+    }
+    </script>
+</head>
+
+<body>
+    <div class="background-image" aria-hidden="true"></div>
+
+    <header class="header" role="banner">
+        <div class="header-content">
+            <div class="header-left">
+                <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="header-logo">
+                <div class="header-info">
+                    <h1 class="header-company fw-extra-bold letter-spacing-wide text-primary-enhanced mb-1">Psi.Co.Di.Na.M.& C.</h1>
+                    <p class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced mb-0">Psiquiatría Convencional Dinámica Natural Metódica & Científica</p>
+                    <p class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced mb-0">Dr. Mauricio Villamandos · Especialista en Psiquiatría</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-controls">
+                    <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema" title="Cambiar entre modo claro y oscuro">
+                        <i class="bi bi-sun-fill icon-hover icon-lg icon-accent" id="themeIcon"></i>
+                    </button>
+                </div>
+                <div class="header-webapp">
+                    <a href="../hcpe_index.html" class="webapp-link" aria-label="Historia Clínica Psiquiátrica Electrónica" title="HCPE - Historia Clínica Psiquiátrica Electrónica" target="_blank" rel="noopener">
+                        <i class="bi bi-clipboard2-pulse icon-hover icon-xl icon-info"></i>
+                        <span class="webapp-label">[HCPE]</span>
+                        <span class="webapp-badge">Sistema DEMO</span>
+                    </a>
+                </div>
+                <div class="header-social">
+                    <a href="mailto:infopsicodinamyc@gmail.com" class="social-link email" aria-label="Enviar email" title="infopsicodinamyc@gmail.com">
+                        <i class="bi bi-envelope-fill icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://wa.me/5493765041832" class="social-link whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3765041832" target="_blank" rel="noopener">
+                        <i class="bi bi-whatsapp icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="tel:+5493765041832" class="social-link phone" aria-label="Llamar" title="Teléfono: +54 3765041832">
+                        <i class="bi bi-telephone-fill icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@MauricioVillamandos" class="social-link youtube" aria-label="YouTube" title="Canal de YouTube" target="_blank" rel="noopener">
+                        <i class="bi bi-youtube icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/mauricio-villamandos" class="social-link linkedin" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
+                        <i class="bi bi-linkedin icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://www.instagram.com/psicodinamyc" class="social-link instagram" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener">
+                        <i class="bi bi-instagram icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://www.facebook.com/psicodinamyc" class="social-link facebook" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener">
+                        <i class="bi bi-facebook icon-hover icon-lg icon-primary"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="top-navigation-bar" role="navigation" aria-label="Navegación principal">
+            <div class="nav-links">
+                <a href="../index.html#main-content" class="nav-link">
+                    <i class="bi bi-house-door"></i> Inicio
+                </a>
+                <a href="../index.html#sobre-mi" class="nav-link">
+                    <i class="bi bi-person-lines-fill"></i> Sobre mí
+                </a>
+                <a href="../index.html#servicios" class="nav-link">
+                    <i class="bi bi-heart-pulse"></i> Servicios
+                </a>
+                <a href="../index.html#trastornos" class="nav-link">
+                    <i class="bi bi-clipboard2-data"></i> Trastornos
+                </a>
+                <a href="../index.html#ubicacion" class="nav-link">
+                    <i class="bi bi-geo-alt"></i> Ubicación
+                </a>
+                <a href="../inspiration.html" class="nav-link" target="_blank" rel="noopener">
+                    <i class="bi bi-lightbulb"></i> Inspiración
+                </a>
+                <a href="../cv.html" class="nav-link" target="_blank" rel="noopener">
+                    <i class="bi bi-person-badge"></i> Currículum &amp; Credenciales
+                </a>
+                <a href="../hcpe_index.html" class="nav-link" target="_blank" rel="noopener">
+                    <i class="bi bi-clipboard2-pulse"></i> HCPE
+                </a>
+                <a href="../terms.html" class="nav-link" target="_blank" rel="noopener">
+                    <i class="bi bi-clipboard-check"></i> Términos y Condiciones
+                </a>
+                <a href="barrero_s_demo.html" class="nav-link active" aria-current="page">
+                    <i class="bi bi-shield-plus"></i> Barrero / S
+                </a>
+            </div>
+        </nav>
+
+        <nav class="glass-card scales-toolbar" role="navigation" aria-label="Instrumentos de evaluación">
+            <h2 class="scales-toolbar__title">Instrumentos de Evaluación Clínica</h2>
+            <div class="scales-toolbar__grid">
+                <button type="button" class="scale-chip" onclick="window.open('https://gonzalov85.github.io/Inventario-SCL-90-R/', '_blank')">
+                    <i class="fas fa-clipboard-list"></i> SCL-90-R
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('ham_d_demo.html', '_blank')">
+                    <i class="fas fa-brain"></i> HAM-D
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('moca_demo.html', '_blank')">
+                    <i class="fas fa-brain"></i> MoCA
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('mmse_demo.html', '_blank')">
+                    <i class="fas fa-brain"></i> MMSE
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('panss_demo.html', '_blank')">
+                    <i class="fas fa-brain"></i> PANSS
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('bprs_18_demo.html', '_blank')">
+                    <i class="fas fa-brain"></i> BPRS-18
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('whoqol_breef_demo.html', '_blank')">
+                    <i class="fas fa-heartbeat"></i> WHOQOL-BREEF
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('dast_demo.html', '_blank')">
+                    <i class="fas fa-prescription-bottle-alt"></i> DAST-10
+                </button>
+                <button type="button" class="scale-chip active" aria-current="page">
+                    <i class="fas fa-user-shield"></i> Barrero / S
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-5 main-content">
+        <section class="glass-card hero-card mb-4">
+            <div class="hero-card__body">
+                <div class="hero-card__header">
+                    <span class="hero-badge"><i class="bi bi-shield-check me-2"></i>Evaluación especializada</span>
+                    <h1 class="hero-card__title text-gradient">Escala Barrero · Evaluación de Riesgo Suicida</h1>
+                    <p class="hero-card__subtitle text-secondary">Protocolizada para urgencias y seguimiento ambulatorio. Calcula el puntaje total en tiempo real, genera recomendaciones y habilita análisis visual mediante Chart.js.</p>
+                </div>
+                <div class="hero-card__meta">
+                    <span class="info-pill"><i class="bi bi-list-check me-1"></i>10 ítems clave</span>
+                    <span class="info-pill"><i class="bi bi-bar-chart-line me-1"></i>Escala 0 - 20 pts</span>
+                    <span class="info-pill"><i class="bi bi-activity me-1"></i>Alertas ≥ 10 pts</span>
+                </div>
+            </div>
+            <div class="hero-card__aside">
+                <div class="hero-card__quote">
+                    <p class="mb-2"><i class="fas fa-quote-left me-2"></i>Basada en la experiencia clínica del Dr. Sergio Pérez Barrero. Permite detectar con rapidez factores de riesgo suicida críticos en contextos hospitalarios y comunitarios.</p>
+                    <p class="mb-0 text-muted small">Complementa la entrevista clínica y no sustituye el juicio profesional. Integre los resultados con la historia psicodinámica y factores protectores.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="datos-generales" class="glass-card section-block mb-4">
+            <div class="section-heading">
+                <div>
+                    <span class="section-badge">Sección 1</span>
+                    <h2 class="section-title mb-1"><i class="bi bi-person-circle me-2"></i>Datos generales del paciente</h2>
+                    <p class="section-description">Complete la ficha de identificación y contactos de referencia. La información se incorpora al reporte impreso para facilitar continuidad de cuidados.</p>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-geo-alt me-1"></i> Lugar de evaluación</label>
+                    <input type="text" class="form-control" placeholder="Consultorio, domicilio, guardia">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-calendar-date me-1"></i> Fecha</label>
+                    <input type="date" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-laptop me-1"></i> Modalidad</label>
+                    <select class="form-control">
+                        <option value="">Seleccione...</option>
+                        <option value="presencial">Presencial</option>
+                        <option value="virtual">Teleconsulta</option>
+                        <option value="domicilio">Domicilio</option>
+                        <option value="urgencia">Urgencia</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-hash me-1"></i> Código paciente</label>
+                    <input type="text" class="form-control" placeholder="Identificador interno">
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-person me-1"></i> Nombre</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-person me-1"></i> Apellido</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-card-text me-1"></i> DNI</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-flag me-1"></i> Nacionalidad</label>
+                    <select class="form-control">
+                        <option value="">Seleccione...</option>
+                        <option value="Argentina">Argentina</option>
+                        <option value="Paraguay">Paraguay</option>
+                        <option value="Brasil">Brasil</option>
+                        <option value="Uruguay">Uruguay</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-gender-ambiguous me-1"></i> Sexo / género</label>
+                    <select class="form-control" name="sexo" onchange="calculateScore()">
+                        <option value="">Seleccione...</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="femenino">Femenino</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-calendar-event me-1"></i> Fecha de nacimiento</label>
+                    <input type="date" class="form-control" id="fecha-nacimiento" onchange="calcularEdad(this.value)">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-hourglass me-1"></i> Edad actual</label>
+                    <input type="text" class="form-control" id="edad" readonly>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-heart me-1"></i> Estado civil</label>
+                    <select class="form-control">
+                        <option value="">Seleccione...</option>
+                        <option value="soltero">Soltero/a</option>
+                        <option value="casado">Casado/a</option>
+                        <option value="viudo">Viudo/a</option>
+                        <option value="divorciado">Divorciado/a</option>
+                        <option value="concubinato">Concubinato</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label class="form-label fw-medium"><i class="bi bi-house me-1"></i> Domicilio</label>
+                    <input type="text" class="form-control" placeholder="Calle, número, localidad">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-medium"><i class="bi bi-mailbox me-1"></i> Código Postal</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-phone me-1"></i> Teléfono</label>
+                    <input type="tel" class="form-control" placeholder="Ej: +54 376 0000000">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-envelope me-1"></i> Email</label>
+                    <input type="email" class="form-control" placeholder="correo@ejemplo.com">
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-briefcase me-1"></i> Ocupación</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-mortarboard me-1"></i> Escolaridad</label>
+                    <select class="form-control">
+                        <option value="">Seleccione...</option>
+                        <option value="primario">Primario</option>
+                        <option value="secundario">Secundario</option>
+                        <option value="terciario">Terciario</option>
+                        <option value="universitario">Universitario</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-heart-pulse me-1"></i> Obra social</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-person-badge me-1"></i> Nº de afiliado</label>
+                    <input type="text" class="form-control">
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-people me-1"></i> Referente 1</label>
+                    <input type="text" class="form-control" placeholder="Nombre y apellido">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-telephone me-1"></i> Contacto</label>
+                    <input type="tel" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-person-hearts me-1"></i> Relación</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-person-check me-1"></i> Psicólogo/a tratante</label>
+                    <input type="text" class="form-control" placeholder="Nombre y apellido">
+                </div>
+            </div>
+        </section>
+
+        <section id="evaluacion" class="glass-card section-block mb-4">
+            <div class="section-heading">
+                <div>
+                    <span class="section-badge">Sección 2</span>
+                    <h2 class="section-title mb-1"><i class="bi bi-clipboard-check me-2"></i>Evaluación de riesgo suicida</h2>
+                    <p class="section-description">Protocolizada según la escala Barrero para identificar factores de riesgo inmediatos, antecedentes psiquiátricos y precipitantes contextuales.</p>
+                </div>
+            </div>
+
+            <div class="alert alert-info alert-enhanced mb-3" role="note">
+                <h3 class="alert-heading d-flex align-items-center mb-2">
+                    <i class="bi bi-info-circle me-2"></i>
+                    <span class="text-shimmer">Descripción de la escala</span>
+                </h3>
+                <p class="mb-0">La escala Barrero integra 10 indicadores clínicos distribuidos en tres dominios: ideación y planificación, historia psiquiátrica e intentos previos, y contexto psicosocial. Cada ítem positivo incrementa la puntuación total y eleva el nivel de alerta.</p>
+            </div>
+
+            <div class="alert alert-warning alert-enhanced" role="alert">
+                <h3 class="alert-heading d-flex align-items-center mb-2">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    Instrucciones de administración
+                </h3>
+                <p class="mb-2">Seleccione el puntaje correspondiente a cada ítem según la observación clínica y el testimonio del paciente y sus referentes. El sistema recalcula automáticamente la puntuación total.</p>
+                <p class="mb-0"><strong>Advertencia:</strong> puntuaciones <strong class="text-danger">≥ 10 puntos</strong> implican riesgo alto y requieren intervención urgente. Puntuaciones <strong class="text-danger">≥ 18 puntos</strong> ameritan traslado inmediato a una guardia psiquiátrica.</p>
+            </div>
+
+            <div class="mb-4">
+                <div class="tooltip-wrapper">
+                    <label for="observaciones-generales" class="professional-label">
+                        <i class="label-icon bi bi-pencil-square"></i>
+                        Observaciones iniciales (opcional)
+                    </label>
+                    <div class="professional-tooltip">Registre impresiones clínicas, factores protectores o contextuales antes de aplicar la escala.</div>
+                </div>
+                <textarea class="form-control form-control-professional" id="observaciones-generales" rows="3" placeholder="Estado afectivo, conducta observada, antecedentes declarados..."></textarea>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover table-professional align-middle">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="text-center"><i class="bi bi-question-circle me-2"></i>Pregunta clínica</th>
+                            <th scope="col" class="text-center"><i class="bi bi-eye me-2"></i>Observaciones y criterios</th>
+                            <th scope="col" class="text-center"><i class="bi bi-calculator me-2"></i>Puntaje</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-medium"><i class="bi bi-people-fill text-primary me-2"></i>1) ¿Los familiares temen que el sujeto realice un intento de suicidio?</td>
+                            <td class="text-muted small">Percepción de convivientes o referentes acerca de conductas y mensajes que anticipen un acto suicida.</td>
+                            <td class="text-center">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="q1" id="q1_no" value="0" onchange="calculateScore()">
+                                    <label class="form-check-label small" for="q1_no">No (0)</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="q1" id="q1_si" value="3" onchange="calculateScore()">
+                                    <label class="form-check-label small" for="q1_si">Sí (3)</label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-medium"><i class="bi bi-chat-left-dots text-warning me-2"></i>2) ¿Actitud poco colaboradora durante la entrevista?</td>
+                            <td class="text-muted small">Resistencia, ambivalencia o negativismo que dificulten el vínculo terapéutico y la contención.</td>
+                            <td class="text-center">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="q2" id="q2_no" value="0" onchange="calculateScore()">
+                                    <label class="form-check-label small" for="q2_no">No (0)</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="q2" id="q2_si" value="3" onchange="calculateScore()">
+                                    <label class="form-check-label small" for="q2_si">Sí (3)</label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-medium"><i class="bi bi-heart-break text-danger me-2"></i>3) ¿Manifiesta deseos de morir?</td>
+                            <td class="text-muted small">Expresiones directas de deseo de muerte, pérdida de sentido vital o desesperanza extrema.</td>
+                            <td class="text-center">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="q3" id="q3_no" value="0" onchange="calculateScore()">
+                                    <label class="form-check-label small" for="q3_no">No (0)</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="q3" id="q3_si" value="2" onchange="calculateScore()">
+                                    <label class="form-check-label small" for="q3_si">Sí (2)</label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-medium"><i class="bi bi-lightbulb text-info me-2"></i>4) ¿Manifiesta ideas suicidas actuales?</td>
+                            <td class="text-muted small">Explora la ideación suicida vigente, su frecuencia, contenido y grado de rumiación.</td>
+                            <td class="text-center">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="q4" id="q4_no" value="0" onchange="calculateScore()">
+                                    <label class="form-check-label small" for="q4_no">No (0)</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="q4" id="q4_si" value="2" onchange="calculateScore()">
+                                    <label class="form-check-label small" for="q4_si">Sí (2)</label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-medium"><i class="bi bi-file-earmark-text text-secondary me-2"></i>5) ¿Expone un plan suicida concreto?</td>
+                            <td class="text-muted small">Evalúa si existe planificación estructurada (método, momento, preparación de medios).</td>
+                            <td class="text-center">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="planSuicida" id="q5_no" value="no">
+                                    <label class="form-check-label small" for="q5_no">No (0)</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="planSuicida" id="q5_si" value="si">
+                                    <label class="form-check-label small" for="q5_si">Sí (4)</label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-medium"><i class="bi bi-activity text-primary me-2"></i>6) ¿Antecedentes personales de trastornos psiquiátricos?</td>
+                            <td class="text-muted small">Historial de diagnósticos, tratamientos, internaciones, psicofármacos o psicoterapia.</td>
+                            <td class="text-center">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="antecedentesPs" id="q6_no" value="no">
+                                    <label class="form-check-label small" for="q6_no">No (0)</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="antecedentesPs" id="q6_si" value="si">
+                                    <label class="form-check-label small" for="q6_si">Sí (2)</label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-medium"><i class="bi bi-hospital text-info me-2"></i>7) ¿Hospitalización psiquiátrica reciente?</td>
+                            <td class="text-muted small">Mayor riesgo en egresos hospitalarios durante los primeros seis meses.</td>
+                            <td class="text-center">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="acceso" id="q7_no" value="no">
+                                    <label class="form-check-label small" for="q7_no">No (0)</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="acceso" id="q7_si" value="si">
+                                    <label class="form-check-label small" for="q7_si">Sí (2)</label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-medium"><i class="bi bi-exclamation-triangle text-warning me-2"></i>8) ¿Antecedentes de intento de suicidio?</td>
+                            <td class="text-muted small">Intentos previos incrementan hasta un 20% el riesgo de consumación futura.</td>
+                            <td class="text-center">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="aislamiento" id="q8_no" value="no">
+                                    <label class="form-check-label small" for="q8_no">No (0)</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="aislamiento" id="q8_si" value="si">
+                                    <label class="form-check-label small" for="q8_si">Sí (1)</label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-medium"><i class="bi bi-diagram-3 text-danger me-2"></i>9) ¿Antecedentes familiares de conducta suicida?</td>
+                            <td class="text-muted small">Considera actos suicidas en la familia y el impacto imitativo o de vulnerabilidad compartida.</td>
+                            <td class="text-center">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="alcohol" id="q9_no" value="no">
+                                    <label class="form-check-label small" for="q9_no">No (0)</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="alcohol" id="q9_si" value="si">
+                                    <label class="form-check-label small" for="q9_si">Sí (1)</label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-medium"><i class="bi bi-house-heart text-secondary me-2"></i>10) ¿Conflicto familiar o de pareja actual?</td>
+                            <td class="text-muted small">Críticas vinculares agudas, violencia, separaciones o pérdidas recientes como precipitantes del intento.</td>
+                            <td class="text-center">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="ira" id="q10_no" value="no">
+                                    <label class="form-check-label small" for="q10_no">No (0)</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="ira" id="q10_si" value="si">
+                                    <label class="form-check-label small" for="q10_si">Sí (1)</label>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="risk-guidelines mt-4">
+                <div class="risk-guidelines__card">
+                    <h3 class="risk-guidelines__title"><i class="bi bi-lifepreserver me-2"></i>Interpretación clínica sugerida</h3>
+                    <ul class="risk-guidelines__list">
+                        <li><strong>0 - 4 pts:</strong> Riesgo bajo. Continuar seguimiento habitual y reforzar factores protectores.</li>
+                        <li><strong>5 - 9 pts:</strong> Riesgo moderado. Intensificar controles, elaborar plan de seguridad y considerar intervención psicoterapéutica focal.</li>
+                        <li><strong>10 - 17 pts:</strong> Riesgo alto. Intervención urgente, supervisión estrecha, evaluar internación o acompañamiento intensivo.</li>
+                        <li><strong>≥ 18 pts:</strong> Emergencia. Traslado inmediato a guardia psiquiátrica. Activar protocolos institucionales.</li>
+                    </ul>
+                    <p class="risk-guidelines__note"><i class="bi bi-flag-fill me-2"></i>Líneas de crisis Argentina: 135 (nacional) | 911 (emergencias). Coordine contención familiar mientras llega ayuda especializada.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="resultados" class="glass-card evaluation-section mb-4">
+            <div class="section-heading d-flex flex-wrap align-items-start justify-content-between gap-3">
+                <div>
+                    <span class="section-badge">Sección 3</span>
+                    <h2 class="section-title mb-1"><i class="bi bi-graph-up-arrow me-2"></i>Resultados e interpretación</h2>
+                    <p class="section-description">Monitoriza la puntuación acumulada y obtén recomendaciones inmediatas según los umbrales de la escala Barrero.</p>
+                </div>
+                <div class="result-tags d-flex flex-wrap gap-2">
+                    <span class="info-pill"><i class="bi bi-file-earmark-text me-1"></i>Reporte imprimible</span>
+                    <span class="info-pill"><i class="bi bi-pie-chart me-1"></i>Visualización Chart.js</span>
+                </div>
+            </div>
+
+            <div class="progress-indicator mb-4">
+                <div class="progress-bar-animated" id="progressBar" style="width: 0%"></div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="risk-indicator" id="scoreCard">
+                        <div class="text-center p-3">
+                            <div class="d-flex align-items-center justify-content-center mb-3">
+                                <i class="bi bi-calculator me-3 text-primary" style="font-size: 2rem;"></i>
+                                <div>
+                                    <h5 class="mb-1 text-shimmer">Puntuación total</h5>
+                                    <small class="text-muted">Suma ponderada de factores (máx. 20 pts)</small>
+                                </div>
+                            </div>
+                            <h2 class="display-2 fw-bold text-gradient mb-2" id="totalScore">0</h2>
+                            <p class="text-muted mb-0">Actualiza automáticamente al completar cada ítem.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="risk-indicator" id="riskCard">
+                        <div class="p-3">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-shield-check me-3 text-success" style="font-size: 2rem;" id="riskIcon"></i>
+                                <div>
+                                    <h5 class="mb-1 text-shimmer">Nivel de riesgo</h5>
+                                    <small class="text-muted">Clasificación automática por umbrales</small>
+                                </div>
+                            </div>
+                            <div id="recommendation" class="alert alert-enhanced alert-success mb-0">
+                                <h6 class="alert-heading mb-2">
+                                    <i class="bi bi-info-circle me-2"></i>
+                                    <span id="riskLevel">Riesgo Bajo</span>
+                                </h6>
+                                <p class="mb-0" id="riskDescription">Complete la evaluación para visualizar recomendaciones personalizadas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="risk-support mt-4">
+                <div class="risk-support__card">
+                    <h3 class="risk-guidelines__title"><i class="bi bi-compass me-2"></i>Pasos sugeridos tras la evaluación</h3>
+                    <ol class="risk-support__list">
+                        <li>Corrobore factores protectores y active la red de apoyo inmediata (familia, pares, dispositivos comunitarios).</li>
+                        <li>Documente observaciones críticas y coordine seguimiento clínico dentro de las próximas 24-72 horas según el nivel de riesgo.</li>
+                        <li>Considere interconsulta psiquiátrica, internación o acompañamiento terapéutico intensivo si el riesgo es moderado/alto.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-3 mt-4 justify-content-center">
+                <button type="button" class="btn-professional btn-primary" onclick="printEvaluation()" title="Generar e imprimir evaluación completa">
+                    <i class="bi bi-printer me-2"></i>Imprimir evaluación
+                </button>
+                <button type="button" id="toggle-chart" class="btn-professional btn-success" title="Mostrar/ocultar análisis visual de riesgo">
+                    <i class="fas fa-chart-line me-2"></i>Análisis visual
+                </button>
+                <button type="button" class="btn-professional btn-warning" onclick="clearForm()" title="Limpiar formulario y comenzar nueva evaluación">
+                    <i class="bi bi-arrow-clockwise me-2"></i>Nueva evaluación
+                </button>
+            </div>
+
+            <div id="chart-container" class="analysis-visual mt-4" style="display: none;">
+                <div class="glass-card">
+                    <div class="card-body">
+                        <h3 class="card-title text-center mb-4"><i class="fas fa-chart-area me-2"></i>Distribución de factores de riesgo</h3>
+                        <div class="chart-wrapper" style="position: relative; height: 400px;">
+                            <canvas id="riskChart"></canvas>
+                        </div>
+                        <p class="text-muted small mt-3 mb-0"><i class="fas fa-info-circle me-2"></i>El gráfico identifica qué dominios concentran mayor proporción de factores presentes (ideas/planes, historia clínica, contexto social).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-info mt-4 mb-0" role="status">
+                <i class="bi bi-info-circle me-2"></i>
+                <strong>Nota:</strong> esta herramienta refuerza el juicio clínico, no lo reemplaza. Integre el resultado con la entrevista completa, comorbilidades y recursos psicosociales disponibles.
+            </div>
+        </section>
+
+        <section id="profesional" class="glass-card section-block">
+            <div class="section-heading">
+                <div>
+                    <span class="section-badge">Sección 4</span>
+                    <h2 class="section-title mb-1"><i class="bi bi-person-check me-2"></i>Datos del profesional evaluador</h2>
+                    <p class="section-description">Complete estos campos para dejar constancia en el reporte impreso y facilitar la articulación con otros profesionales.</p>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label class="form-label fw-medium"><i class="bi bi-person-badge me-1"></i> Nombre completo</label>
+                    <input type="text" class="form-control" id="profesional-nombre" value="Dr. Mauricio Villamandos">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-medium"><i class="bi bi-award me-1"></i> Especialidad</label>
+                    <input type="text" class="form-control" id="profesional-especialidad" value="Psiquiatría">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-medium"><i class="bi bi-card-text me-1"></i> Matrícula profesional</label>
+                    <input type="text" class="form-control" id="profesional-matricula" value="M.P.: 07489">
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label class="form-label fw-medium"><i class="bi bi-building me-1"></i> Institución / Consultorio</label>
+                    <input type="text" class="form-control" id="profesional-institucion" placeholder="Nombre de la institución o consultorio">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-medium"><i class="bi bi-telephone me-1"></i> Teléfono profesional</label>
+                    <input type="tel" class="form-control" id="profesional-telefono" placeholder="+54 376 5041832">
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-12">
+                    <label class="form-label fw-medium"><i class="bi bi-pencil-square me-1"></i> Observaciones adicionales del profesional</label>
+                    <textarea class="form-control" id="profesional-observaciones" rows="3" placeholder="Estrategias terapéuticas sugeridas, coordinación interdisciplinaria, plan de seguimiento..."></textarea>
+                </div>
+            </div>
+
+            <div class="signature-block text-center mt-5 pt-4 border-top">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="signature-area p-4 border border-2 border-dashed rounded">
+                            <p class="text-muted mb-2">Espacio para firma y sello profesional</p>
+                            <div class="signature-space" aria-hidden="true">
+                                <i class="bi bi-pen text-muted" style="font-size: 2rem;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-3 g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-medium"><i class="bi bi-calendar-date me-1"></i> Fecha de evaluación</label>
+                        <input type="date" class="form-control" id="fecha-firma">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-medium"><i class="bi bi-geo-alt me-1"></i> Lugar</label>
+                        <input type="text" class="form-control" id="lugar-firma" placeholder="Ciudad, provincia">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer footer-professional" role="contentinfo">
+        <div class="footer-background-logo">
+            <img src="../assets/media/images/logo.png" alt="" class="footer-logo-bg" aria-hidden="true">
+        </div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="row align-items-center mb-3">
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <div class="footer-brand-box glass-card p-3">
+                            <div class="footer-brand d-flex align-items-center">
+                                <div class="footer-logo-wrapper me-3">
+                                    <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="footer-logo" style="width: 55px; height: 55px;">
+                                    <div class="logo-glow"></div>
+                                </div>
+                                <div class="footer-brand-text">
+                                    <h4 class="fw-bold text-white mb-1 gradient-text-footer">Psi.Co.Di.Na.M.& C.</h4>
+                                    <p class="text-light-subtle small mb-1"><i class="bi bi-award text-primary me-1"></i>Dr. Mauricio Villamandos</p>
+                                    <p class="text-light-subtle small mb-0">Especialista en Psiquiatría</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-md-6 mb-3">
+                        <h6 class="fw-semibold text-white mb-2">Navegación</h6>
+                        <div class="footer-nav-compact d-flex flex-wrap gap-3">
+                            <a href="../index.html" class="footer-link-compact"><i class="bi bi-house-door me-1"></i>Inicio</a>
+                            <a href="../inspiration.html" class="footer-link-compact"><i class="bi bi-lightbulb me-1"></i>Inspiración</a>
+                            <a href="../cv.html" class="footer-link-compact"><i class="bi bi-person-badge me-1"></i>Currículum</a>
+                            <a href="../terms.html" class="footer-link-compact"><i class="bi bi-clipboard-check me-1"></i>Términos</a>
+                            <a href="../hcpe_index.html" class="footer-link-compact"><i class="bi bi-clipboard2-pulse me-1"></i>HCPE</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-12 mb-3">
+                        <h6 class="fw-semibold text-white mb-2">Contacto & Redes</h6>
+                        <div class="footer-contact-social d-flex flex-wrap gap-2 align-items-center">
+                            <a href="mailto:drmvillamandos@gmail.com" class="social-icon-compact email" aria-label="Email" title="drmvillamandos@gmail.com"><i class="bi bi-envelope-fill"></i></a>
+                            <a href="https://wa.me/5493765041832" class="social-icon-compact whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3765041832" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>
+                            <a href="tel:+5493765041832" class="social-icon-compact phone" aria-label="Teléfono" title="Teléfono: +54 3765041832"><i class="bi bi-telephone-fill"></i></a>
+                            <div class="separator-compact"></div>
+                            <a href="https://www.youtube.com/@MauricioVillamandos" class="social-icon-compact youtube" aria-label="YouTube" title="Canal de YouTube" target="_blank" rel="noopener"><i class="bi bi-youtube"></i></a>
+                            <a href="https://linkedin.com/in/mauricio-villamandos" class="social-icon-compact linkedin" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+                            <a href="https://www.instagram.com/psicodinamyc" class="social-icon-compact instagram" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
+                            <a href="https://www.facebook.com/psicodinamyc" class="social-icon-compact facebook" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom-compact pt-3 border-top border-secondary border-opacity-25">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <p class="mb-0 text-light-subtle small">© 2025 Psi.Co.Di.Na.M.& C. - Dr. Mauricio Villamandos. Todos los derechos reservados.</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <p class="mb-0 text-light-subtle small">Desarrollado con <i class="bi bi-heart-fill text-danger"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast-container" class="position-fixed top-0 end-0 p-3" style="z-index: 11;"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/navigation.js"></script>
+    
+    <script src="../assets/js/barrero_s_demo.js"></script>
+</body>
+</html>

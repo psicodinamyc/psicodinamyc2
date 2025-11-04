@@ -1,11 +1,8 @@
- make a page to add with my Curriculum vitae:
-use the file C:\Users\Mauricio\Desktop\inspiration\prompts\cv_instructions.txt; there is all my information.
-Add a button for redirect to that page
-
 Curriculum Vitae
 
 •	Mauricio Villamandos
 Médico Especialista en Psiquiatría
+MN: 134131 ; MP: M0789
 Ubicación: Posadas, Misiones, Argentina
 Celular: +54 3625 314001 / 3765 041832 
 Email: drmvillamandos@gmail.com
@@ -27,16 +24,16 @@ Matrículas Profesionales
 •	M.P.: M07489 (Misiones) | 6469 (Chaco) | 6119 (Corrientes)
 ________________________________________
 Experiencia Profesional
-Médico Psiquiatra | Hospital Escuela de Agudos R. Madariaga, Posadas, Misiones (Abril 2024 – Diciembre 2024)
+Médico Psiquiatra | Hospital Escuela de Agudos R. Madariaga, Posadas, Misiones (abril 2024 – diciembre 2024)
 •	Prestación de servicios psiquiátricos bajo contrato anual.
 •	Abordaje interdisciplinario en patologías de alta complejidad.
 •	Consultorios externos.
-Médico Psiquiatra | Hospital Julio C. Perrando, Resistencia, Chaco (Julio 2019 – Diciembre 2023)
+Médico Psiquiatra | Hospital Julio C. Perrando, Resistencia, Chaco (Julio 2019 – diciembre 2023)
 •	Prestación de servicios psiquiátricos bajo contrato anual.
 •	Estrategias terapéuticas en patologías psiquiátricas agudas y crónicas.
 •	Atención domiciliaria programada y seguimiento clínico.
 •	Consultorios externos.
-Médico Psiquiatra | Clínica de Día Atenea SRL, CABA (colaboración de Enero a Mayo 2019)
+Médico Psiquiatra | Clínica de Día Atenea SRL, CABA (colaboración de enero a mayo 2019)
 •	Atención de pacientes en hospital de día y consultas ambulatorias.
 •	Evaluación y seguimiento domiciliario de pacientes con patología severa.
 Médico Psiquiatra | Consultorios Externos Clínica Abrines, Quilmes (2017 - 2018)
@@ -54,6 +51,7 @@ Competencias y Habilidades
 •	Abordaje interdisciplinario y enfoque biopsicosocial.
 •	Atención ambulatoria y domiciliaria.
 •	Manejo avanzado de herramientas informáticas y software de historia clínica.
+•	Manejo de RISMI. Curso aprobado de manejo del Software y un año de practica.
 ________________________________________
 Idiomas
 •	Inglés: Avanzado (oral, escrito y lectura)

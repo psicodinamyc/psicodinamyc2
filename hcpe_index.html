@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HCPE | Portal de Acceso | Psi.Co.Di.Na.M.& C. - Dr. Mauricio Villamandos</title>
+    <meta name="description" content="Ingreso al sistema HCPE - Historia Clínica Psiquiátrica Electrónica del Dr. Mauricio Villamandos. Acceso seguro, roles clínicos y herramientas digitales para la práctica psiquiátrica.">
+    <meta name="keywords" content="HCPE, historia clínica psiquiátrica electrónica, Mauricio Villamandos, psiquiatría digital, acceso seguro, telepsiquiatría, salud mental">
+    <meta name="author" content="Psi.Co.Di.Na.M.& C. - Dr. Mauricio Villamandos">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="es">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://maurix.github.io/psicodinamyc_se/hcpe_index.html">
+    <meta property="og:title" content="HCPE - Historia Clínica Psiquiátrica Electrónica">
+    <meta property="og:description" content="Portal profesional del Dr. Mauricio Villamandos para acceder al sistema HCPE, con autenticación segura y herramientas clínicas digitales.">
+    <meta property="og:image" content="https://maurix.github.io/psicodinamyc_se/assets/media/images/logo.png">
+    <meta property="og:image:alt" content="Logo Psi.Co.Di.Na.M.& C.">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="Psi.Co.Di.Na.M.& C.">
+    <meta property="og:see_also" content="https://www.instagram.com/psicodinamyc/">
+    <meta property="og:see_also" content="https://www.youtube.com/@MauricioVillamandos">
+    <meta property="og:see_also" content="https://www.linkedin.com/in/mauricio-villamandos/">
+    <meta property="og:see_also" content="https://www.facebook.com/psicodinamyc/">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://maurix.github.io/psicodinamyc_se/hcpe_index.html">
+    <meta name="twitter:title" content="HCPE - Portal de Acceso Profesional">
+    <meta name="twitter:description" content="Accedé al sistema HCPE del Dr. Mauricio Villamandos con autenticación segura y herramientas de evaluación psiquiátrica.">
+    <meta name="twitter:image" content="https://maurix.github.io/psicodinamyc_se/assets/media/images/logo.png">
+    <meta name="twitter:image:alt" content="Logo Psi.Co.Di.Na.M.& C.">
+    <meta name="twitter:site" content="@psicodinamyc">
+    <meta name="twitter:creator" content="@psicodinamyc">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/media/images/logo.png">
+    <link rel="apple-touch-icon" href="assets/media/images/logo.png">
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+    <!-- Stylesheets -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+
+    <!-- Custom Stylesheets -->
+    <link href="assets/css/glassmorphism-lite.css" rel="stylesheet">
+    <link href="assets/css/common-lite.css" rel="stylesheet">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "HCPE - Historia Clínica Psiquiátrica Electrónica",
+      "url": "https://maurix.github.io/psicodinamyc_se/hcpe_index.html",
+      "description": "Portal de autenticación para profesionales autorizados del sistema HCPE del Dr. Mauricio Villamandos.",
+      "applicationCategory": "HealthApplication",
+      "creator": {
+        "@type": "Person",
+        "name": "Dr. Mauricio Villamandos",
+        "jobTitle": "Médico Especialista en Psiquiatría",
+        "email": "drmvillamandos@gmail.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Psi.Co.Di.Na.M.& C.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://maurix.github.io/psicodinamyc_se/assets/media/images/logo.png"
+        }
+      }
+    }
+    </script>
+
+    <script src="assets/js/theme.js"></script>
+</head>
+
+<body>
+    <div class="background-image"></div>
+
+    <header class="header" role="banner">
+        <div class="header-content">
+            <div class="header-left">
+                <img src="assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="header-logo">
+                <div class="header-info">
+                    <h1 class="header-company fw-extra-bold letter-spacing-wide text-primary-enhanced">Psi.Co.Di.Na.M.& C.</h1>
+                    <label class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced">Psiquiatría Convencional Dinámica Natural Metódica &amp; Científica</label>
+                    <label class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced">Dr. Mauricio Villamandos - Especialista en Psiquiatría</label>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-controls">
+                    <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema" title="Cambiar entre modo claro y oscuro">
+                        <i class="bi bi-sun-fill icon-hover icon-lg icon-accent" id="themeIcon"></i>
+                    </button>
+                </div>
+                <div class="header-webapp">
+                    <a href="hcpe_demo.html" class="webapp-link" aria-label="Ingresar al demo HCPE" title="HCPE - Historia Clínica Psiquiátrica Electrónica" target="_blank">
+                        <i class="bi bi-clipboard2-pulse icon-hover icon-xl icon-info"></i>
+                        <span class="webapp-label">[HCPE]</span>
+                        <span class="webapp-badge">Sistema DEMO</span>
+                    </a>
+                </div>
+                <div class="header-social">
+                    <a href="mailto:infopsicodinamyc@gmail.com" class="social-link email" aria-label="Enviar email" title="infopsicodinamyc@gmail.com">
+                        <i class="bi bi-envelope-fill icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://wa.me/5493765041832" class="social-link whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3765 041832" target="_blank">
+                        <i class="bi bi-whatsapp icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="tel:+5493765041832" class="social-link phone" aria-label="Llamar" title="Teléfono: +54 3765 041832">
+                        <i class="bi bi-telephone-fill icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@MauricioVillamandos" class="social-link youtube" aria-label="YouTube" title="Canal de YouTube" target="_blank">
+                        <i class="bi bi-youtube icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/mauricio-villamandos" class="social-link linkedin" aria-label="LinkedIn" title="LinkedIn" target="_blank">
+                        <i class="bi bi-linkedin icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://www.instagram.com/psicodinamyc" class="social-link instagram" aria-label="Instagram" title="Instagram" target="_blank">
+                        <i class="bi bi-instagram icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://www.facebook.com/psicodinamyc" class="social-link facebook" aria-label="Facebook" title="Facebook" target="_blank">
+                        <i class="bi bi-facebook icon-hover icon-lg icon-primary"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="top-navigation-bar" role="navigation" aria-label="Navegación principal">
+        <div class="nav-links">
+            <a href="index.html#main-content" class="nav-link">
+                <i class="bi bi-house-door"></i> Inicio
+            </a>
+            <a href="index.html#sobre-mi" class="nav-link">
+                <i class="bi bi-person-lines-fill"></i> Sobre mí
+            </a>
+            <a href="index.html#servicios" class="nav-link">
+                <i class="bi bi-heart-pulse"></i> Servicios
+            </a>
+            <a href="index.html#trastornos" class="nav-link">
+                <i class="bi bi-clipboard2-data"></i> Trastornos
+            </a>
+            <a href="index.html#ubicacion" class="nav-link">
+                <i class="bi bi-geo-alt"></i> Ubicación
+            </a>
+            <a href="inspiration.html" class="nav-link" target="_blank" rel="noopener">
+                <i class="bi bi-lightbulb"></i> Inspiración
+            </a>
+            <a href="cv.html" class="nav-link" rel="noopener">
+                <i class="bi bi-person-badge"></i> Currículum
+            </a>
+            <a href="hcpe_index.html" class="nav-link active" aria-current="page">
+                <i class="bi bi-clipboard2-pulse"></i> HCPE
+            </a>
+            <a href="terms.html" class="nav-link">
+                <i class="bi bi-clipboard-check"></i> Términos
+            </a>
+        </div>
+    </nav>
+
+    <main id="main-content" class="main-content" role="main">
+        <!-- Hero de autenticación -->
+        <section class="hcpe-hero py-5">
+            <div class="container">
+                <div class="row g-4 align-items-stretch">
+                    <div class="col-xl-6">
+                        <div class="glass-card-enhanced p-5 h-100 animate__animated animate__fadeInLeft">
+                            <span class="badge bg-info-subtle text-info fw-semibold text-uppercase mb-3">Portal de acceso</span>
+                            <h1 class="header-company fw-extra-bold letter-spacing-wide text-gradient mb-3">HCPE · Historia Clínica Psiquiátrica Electrónica</h1>
+                            <p class="text-white-50-enhanced fs-5 lh-lg mb-4">
+                                Accedé al entorno seguro diseñado por el <strong class="text-primary-enhanced">Dr. Mauricio Villamandos</strong> para gestionar información clínica psiquiátrica con enfoque integral, protocolos éticos y herramientas digitales de última generación.
+                            </p>
+                            <div class="row g-3 mb-4">
+                                <div class="col-sm-6">
+                                    <div class="glass-card p-4 h-100">
+                                        <span class="text-white-50-enhanced d-block">Roles disponibles</span>
+                                        <h3 class="text-white-enhanced fs-4 fw-semibold mb-0">Psiquiatría · Psicología · Staff clínico</h3>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="glass-card p-4 h-100">
+                                        <span class="text-white-50-enhanced d-block">Cumplimiento normativo</span>
+                                        <h3 class="text-white-enhanced fs-4 fw-semibold mb-0">Ley 25.326 · Ley 26.529 · Ética médica</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-wrap gap-3">
+                                <a href="hcpe_demo.html" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg">
+                                    <i class="bi bi-display me-2"></i>Explorar demo clínica
+                                </a>
+                                <a href="#hcpe-beneficios" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-shield-lock-fill me-2"></i>Ver protocolos de seguridad
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-6">
+                        <div id="authContainer" class="glass-card p-4 p-lg-5 h-100 animate__animated animate__fadeInRight">
+                            <div class="text-center mb-4">
+                                <img src="assets/media/images/medical-logo.png" alt="Logo HCPE" class="hcpe-logo mb-3" onerror="this.style.display='none'">
+                                <h2 class="hcpe-title fs-2 mb-2" id="formTitle">Historia Clínica Psiquiátrica Electrónica</h2>
+                                <p class="hcpe-subtitle mb-0" id="formSubtitle">Sistema de demostración · Iniciá sesión</p>
+                            </div>
+                            <div class="alert alert-info border-0 bg-info bg-opacity-10 d-flex align-items-center gap-3 mb-4">
+                                <i class="bi bi-lightning-charge-fill text-info fs-3"></i>
+                                <div>
+                                    <p class="mb-1 text-white-50-enhanced">Credenciales demo</p>
+                                    <p class="mb-0 text-white-enhanced fw-semibold">Usuario: <span class="text-primary-enhanced">hcpe</span> · Contraseña: <span class="text-primary-enhanced">123456</span></p>
+                                </div>
+                            </div>
+
+                            <form id="loginForm" class="needs-validation" novalidate>
+                                <div class="mb-3">
+                                    <label for="loginUsername" class="form-label">Usuario</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                        <input type="text" class="form-control" id="loginUsername" placeholder="Ingrese su usuario" required>
+                                        <div class="invalid-feedback">Por favor ingrese su usuario</div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="loginPassword" class="form-label">Contraseña</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                        <input type="password" class="form-control" id="loginPassword" placeholder="Ingrese su contraseña" required>
+                                        <button type="button" class="input-group-text toggle-password" onclick="toggleLoginPassword()">
+                                            <i class="fas fa-eye" id="loginPasswordIcon"></i>
+                                        </button>
+                                        <div class="invalid-feedback">Por favor ingrese su contraseña</div>
+                                    </div>
+                                </div>
+
+                                <div class="d-grid gap-2 mb-3">
+                                    <button type="submit" class="hcpe-btn">
+                                        <i class="fas fa-sign-in-alt me-2"></i>Ingresar al sistema
+                                    </button>
+                                </div>
+
+                                <div class="alert alert-danger d-none" id="loginErrorMessage"></div>
+
+                                <div class="text-center">
+                                    <a href="#" class="text-decoration-none small">¿Necesitás restablecer tu contraseña? Contactá al administrador.</a>
+                                </div>
+                            </form>
+
+                            <form id="registerForm" class="needs-validation" style="display: none;" novalidate>
+                                <div class="mb-3">
+                                    <label for="registerName" class="form-label">Nombre completo</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                        <input type="text" class="form-control" id="registerName" placeholder="Ingrese su nombre completo" required>
+                                        <div class="invalid-feedback">Por favor ingrese su nombre completo</div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="registerEmail" class="form-label">Correo institucional</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                        <input type="email" class="form-control" id="registerEmail" placeholder="correo@institucion.com" required>
+                                        <div class="invalid-feedback">Ingrese un correo válido</div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="registerPassword" class="form-label">Contraseña</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                        <input type="password" class="form-control" id="registerPassword" placeholder="Mínimo 6 caracteres" required minlength="6">
+                                        <button type="button" class="input-group-text toggle-password" onclick="toggleRegisterPassword()">
+                                            <i class="fas fa-eye" id="registerPasswordIcon"></i>
+                                        </button>
+                                        <div class="invalid-feedback">La contraseña debe tener al menos 6 caracteres</div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="confirmPassword" class="form-label">Confirmar contraseña</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                        <input type="password" class="form-control" id="confirmPassword" placeholder="Repita la contraseña" required>
+                                        <button type="button" class="input-group-text toggle-password" onclick="toggleConfirmPassword()">
+                                            <i class="fas fa-eye" id="confirmPasswordIcon"></i>
+                                        </button>
+                                        <div class="invalid-feedback">Las contraseñas no coinciden</div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Profesión</label>
+                                    <div class="profession-grid">
+                                        <div class="profession-option">
+                                            <input type="radio" id="psiquiatra" name="profession" value="psiquiatra" required>
+                                            <label for="psiquiatra">
+                                                <i class="fas fa-user-md profession-icon"></i>
+                                                <span>Psiquiatra</span>
+                                            </label>
+                                        </div>
+                                        <div class="profession-option">
+                                            <input type="radio" id="psicologo" name="profession" value="psicologo">
+                                            <label for="psicologo">
+                                                <i class="fas fa-brain profession-icon"></i>
+                                                <span>Psicólogo/a</span>
+                                            </label>
+                                        </div>
+                                        <div class="profession-option">
+                                            <input type="radio" id="trabajador-social" name="profession" value="trabajador-social">
+                                            <label for="trabajador-social">
+                                                <i class="fas fa-hands-helping profession-icon"></i>
+                                                <span>Equipo psicosocial</span>
+                                            </label>
+                                        </div>
+                                        <div class="profession-option">
+                                            <input type="radio" id="administrativo" name="profession" value="administrativo">
+                                            <label for="administrativo">
+                                                <i class="fas fa-clipboard profession-icon"></i>
+                                                <span>Gestión administrativa</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="invalid-feedback">Seleccione su rol profesional</div>
+                                </div>
+
+                                <div class="d-grid gap-2 mb-3">
+                                    <button type="submit" class="hcpe-btn">
+                                        <i class="fas fa-user-plus me-2"></i>Registrarse (demo)
+                                    </button>
+                                </div>
+
+                                <div class="alert alert-danger d-none" id="registerErrorMessage"></div>
+                            </form>
+
+                            <div class="switch-mode text-center pt-3 border-top border-secondary border-opacity-25">
+                                <span id="switchText" class="text-white-50-enhanced me-2">¿No tenés cuenta?</span>
+                                <a href="#" id="switchLink" onclick="switchMode()">Registrate aquí</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Beneficios y características -->
+        <section id="hcpe-beneficios" class="py-5">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <span class="badge bg-primary-subtle text-primary fw-semibold text-uppercase mb-3">Beneficios clave</span>
+                    <h2 class="text-white-enhanced fw-bold mb-2">Una plataforma clínica integral para equipos de salud mental</h2>
+                    <p class="text-white-50-enhanced fs-5 mb-0">Gestión segura, colaborativa y alineada a estándares internacionales</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="glass-card p-4 h-100">
+                            <div class="icon-circle mb-3 bg-primary bg-opacity-10 text-primary">
+                                <i class="bi bi-lock-fill"></i>
+                            </div>
+                            <h3 class="fs-5 text-white-enhanced fw-semibold">Seguridad avanzada</h3>
+                            <p class="text-white-50-enhanced mb-0">Sesiones cifradas, control de accesos y auditoría de eventos críticos.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="glass-card p-4 h-100">
+                            <div class="icon-circle mb-3 bg-success bg-opacity-10 text-success">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+                            <h3 class="fs-5 text-white-enhanced fw-semibold">Trabajo interdisciplinario</h3>
+                            <p class="text-white-50-enhanced mb-0">Roles diferenciados para psiquiatría, psicología y profesionales asociados.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="glass-card p-4 h-100">
+                            <div class="icon-circle mb-3 bg-info bg-opacity-10 text-info">
+                                <i class="bi bi-bar-chart-line-fill"></i>
+                            </div>
+                            <h3 class="fs-5 text-white-enhanced fw-semibold">Evaluación integral</h3>
+                            <p class="text-white-50-enhanced mb-0">Integración con escalas estandarizadas y seguimiento longitudinal.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="glass-card p-4 h-100">
+                            <div class="icon-circle mb-3 bg-warning bg-opacity-10 text-warning">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <h3 class="fs-5 text-white-enhanced fw-semibold">Confidencialidad</h3>
+                            <p class="text-white-50-enhanced mb-0">Alineado a las leyes argentinas de protección de datos y secreto profesional.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Protocolos y soporte -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="glass-card p-4 p-lg-5 h-100">
+                            <h2 class="text-white-enhanced fw-bold mb-3">Protocolos clínicos y tecnológicos</h2>
+                            <p class="text-white-50-enhanced mb-4">HCPE se fundamenta en estándares médicos y prácticas seguras para proteger cada interacción clínica.</p>
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="d-flex gap-3">
+                                        <div class="icon-badge bg-primary bg-opacity-10 text-primary">
+                                            <i class="bi bi-shield-lock"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="fs-6 text-white fw-semibold mb-1">Autenticación robusta</h3>
+                                            <p class="text-white-50-enhanced mb-0">Controles biométricos opcionales, políticas de contraseñas y sesiones supervisadas.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex gap-3">
+                                        <div class="icon-badge bg-success bg-opacity-10 text-success">
+                                            <i class="bi bi-clipboard2-data"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="fs-6 text-white fw-semibold mb-1">Historia clínica estructurada</h3>
+                                            <p class="text-white-50-enhanced mb-0">Registro integral multiaxial, voice-to-text y seguimiento psicopatológico.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex gap-3">
+                                        <div class="icon-badge bg-info bg-opacity-10 text-info">
+                                            <i class="bi bi-cloud-arrow-down"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="fs-6 text-white fw-semibold mb-1">Backups y auditoría</h3>
+                                            <p class="text-white-50-enhanced mb-0">Respaldos periódicos, bitácoras de acceso y cumplimiento interno.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="d-flex gap-3">
+                                        <div class="icon-badge bg-warning bg-opacity-10 text-warning">
+                                            <i class="bi bi-person-vcard"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="fs-6 text-white fw-semibold mb-1">Consentimiento informado</h3>
+                                            <p class="text-white-50-enhanced mb-0">Gestión digital de consentimientos, anexos legales y notificaciones.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="glass-card p-4 p-lg-5 h-100">
+                            <h2 class="text-white-enhanced fw-bold mb-3">Soporte y acompañamiento</h2>
+                            <p class="text-white-50-enhanced mb-4">¿Necesitás ayuda para acceder o explorar el sistema? Estamos disponibles para acompañarte.</p>
+                            <div class="d-flex flex-column gap-3">
+                                <a href="mailto:drmvillamandos@gmail.com" class="glass-card p-3 d-flex align-items-center gap-3 text-decoration-none">
+                                    <i class="bi bi-envelope-fill text-primary fs-4"></i>
+                                    <div>
+                                        <span class="text-white-50-enhanced d-block small">Correo directo</span>
+                                        <span class="text-white-enhanced fw-semibold">drmvillamandos@gmail.com</span>
+                                    </div>
+                                </a>
+                                <a href="https://wa.me/5493765041832" target="_blank" rel="noopener" class="glass-card p-3 d-flex align-items-center gap-3 text-decoration-none">
+                                    <i class="bi bi-whatsapp text-success fs-4"></i>
+                                    <div>
+                                        <span class="text-white-50-enhanced d-block small">WhatsApp profesional</span>
+                                        <span class="text-white-enhanced fw-semibold">+54 3765 041832</span>
+                                    </div>
+                                </a>
+                                <div class="glass-card p-3">
+                                    <p class="text-white-50-enhanced mb-2">Soporte administrativo</p>
+                                    <p class="text-white-enhanced mb-1">Solicitá incorporación de usuarios, recuperación de accesos y auditorías personalizadas.</p>
+                                    <small class="text-white-50-enhanced">Tiempo de respuesta: 24-48 hs hábiles</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Accesos rápidos a herramientas -->
+        <section class="py-5">
+            <div class="container">
+                <div class="glass-card p-4 p-lg-5">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-lg-6">
+                            <h2 class="text-white-enhanced fw-bold mb-3">Instrumentos complementarios</h2>
+                            <p class="text-white-50-enhanced mb-4">Complementá la evaluación clínica con escalas estandarizadas disponibles en nuestro ecosistema digital.</p>
+                            <ul class="text-white-50-enhanced mb-0">
+                                <li class="mb-2">HAM-D · HAM-A · PANSS · WHOQOL-BREEF</li>
+                                <li class="mb-2">MMSE · MoCA · Barrero/S · AUDIT</li>
+                                <li class="mb-2">Integración con voice-to-text y lectura asistida</li>
+                                <li class="mb-0">Resultados exportables y compatibles con HCPE</li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="scales-toolbar d-flex flex-wrap gap-3 justify-content-lg-end">
+                                <button class="btn btn-outline-primary" onclick="window.open('escalas/ham_d_demo.html', '_blank')">
+                                    <i class="fas fa-brain me-2"></i>HAM-D
+                                </button>
+                                <button class="btn btn-outline-primary" onclick="window.open('escalas/moca_demo.html', '_blank')">
+                                    <i class="fas fa-brain me-2"></i>MoCA
+                                </button>
+                                <button class="btn btn-outline-primary" onclick="window.open('escalas/mmse_demo.html', '_blank')">
+                                    <i class="fas fa-brain me-2"></i>MMSE
+                                </button>
+                                <button class="btn btn-outline-primary" onclick="window.open('escalas/panss_demo.html', '_blank')">
+                                    <i class="fas fa-brain me-2"></i>PANSS
+                                </button>
+                                <button class="btn btn-outline-primary" onclick="window.open('escalas/whoqol_breef_demo.html', '_blank')">
+                                    <i class="fas fa-brain me-2"></i>WHOQOL-BREEF
+                                </button>
+                                <button class="btn btn-outline-primary" onclick="window.open('escalas/barrero_s_demo.html', '_blank')">
+                                    <i class="fas fa-brain me-2"></i>Barrero/S
+                                </button>
+                                <button class="btn btn-outline-primary" onclick="window.open('https://gonzalov85.github.io/Inventario-SCL-90-R/', '_blank')">
+                                    <i class="fas fa-clipboard-list me-2"></i>SCL-90-R
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard placeholder (demo) -->
+        <section class="py-5" id="dashboardContainer" style="display: none;">
+            <div class="container">
+                <div class="glass-card p-5 text-center">
+                    <div class="construction-icon mb-3">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h2 class="text-white-enhanced fw-bold mb-2">Panel clínico en construcción</h2>
+                    <p class="text-white-50-enhanced mb-4">Estamos trabajando para ofrecerte una experiencia integral con tableros analíticos, gestión de turnos y visualización dinámica de historiales.</p>
+                    <a href="#" class="btn btn-outline-light" onclick="goBack()">
+                        <i class="fas fa-arrow-left me-2"></i>Volver al inicio
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer footer-professional" role="contentinfo">
+        <div class="footer-background-logo">
+            <img src="assets/media/images/logo.png" alt="" class="footer-logo-bg" aria-hidden="true">
+        </div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="row align-items-center mb-3">
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <div class="footer-brand-box glass-card p-3">
+                            <div class="footer-brand d-flex align-items-center">
+                                <div class="footer-logo-wrapper me-3">
+                                    <img src="assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="footer-logo" style="width: 55px; height: 55px;">
+                                    <div class="logo-glow"></div>
+                                </div>
+                                <div class="footer-brand-text">
+                                    <h4 class="fw-bold text-white mb-1 gradient-text-footer">Psi.Co.Di.Na.M.& C.</h4>
+                                    <p class="text-light-subtle small mb-1">
+                                        <i class="bi bi-award text-primary me-1"></i>
+                                        Dr. Mauricio Villamandos
+                                    </p>
+                                    <p class="text-light-subtle small mb-0">Especialista en Psiquiatría</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-md-6 mb-3">
+                        <h6 class="fw-semibold text-white mb-2">Navegación</h6>
+                        <div class="footer-nav-compact d-flex flex-wrap gap-3">
+                            <a href="index.html#main-content" class="footer-link-compact"><i class="bi bi-house-door me-1"></i>Inicio</a>
+                            <a href="index.html#sobre-mi" class="footer-link-compact"><i class="bi bi-person-lines-fill me-1"></i>Sobre mí</a>
+                            <a href="index.html#servicios" class="footer-link-compact"><i class="bi bi-heart-pulse me-1"></i>Servicios</a>
+                            <a href="index.html#trastornos" class="footer-link-compact"><i class="bi bi-clipboard2-data me-1"></i>Trastornos</a>
+                            <a href="index.html#ubicacion" class="footer-link-compact"><i class="bi bi-geo-alt me-1"></i>Ubicación</a>
+                            <a href="inspiration.html" class="footer-link-compact" target="_blank" rel="noopener"><i class="bi bi-lightbulb me-1"></i>Inspiración</a>
+                            <a href="cv.html" class="footer-link-compact"><i class="bi bi-person-badge me-1"></i>Currículum</a>
+                            <a href="hcpe_index.html" class="footer-link-compact"><i class="bi bi-clipboard2-pulse me-1"></i>HCPE</a>
+                            <a href="terms.html" class="footer-link-compact"><i class="bi bi-clipboard-check me-1"></i>Términos</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-12 mb-3">
+                        <h6 class="fw-semibold text-white mb-2">Contacto &amp; Redes</h6>
+                        <div class="footer-contact-social d-flex flex-wrap gap-2 align-items-center">
+                            <a href="mailto:drmvillamandos@gmail.com" class="social-icon-compact email" aria-label="Email" title="drmvillamandos@gmail.com"><i class="bi bi-envelope-fill"></i></a>
+                            <a href="https://wa.me/5493765041832" class="social-icon-compact whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3765 041832" target="_blank"><i class="bi bi-whatsapp"></i></a>
+                            <a href="tel:+5493765041832" class="social-icon-compact phone" aria-label="Teléfono" title="Teléfono: +54 3765 041832"><i class="bi bi-telephone-fill"></i></a>
+                            <div class="separator-compact"></div>
+                            <a href="https://www.youtube.com/@MauricioVillamandos" class="social-icon-compact youtube" aria-label="YouTube" title="Canal de YouTube" target="_blank"><i class="bi bi-youtube"></i></a>
+                            <a href="https://linkedin.com/in/mauricio-villamandos" class="social-icon-compact linkedin" aria-label="LinkedIn" title="LinkedIn" target="_blank"><i class="bi bi-linkedin"></i></a>
+                            <a href="https://www.instagram.com/psicodinamyc" class="social-icon-compact instagram" aria-label="Instagram" title="Instagram" target="_blank"><i class="bi bi-instagram"></i></a>
+                            <a href="https://www.facebook.com/psicodinamyc" class="social-icon-compact facebook" aria-label="Facebook" title="Facebook" target="_blank"><i class="bi bi-facebook"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom-compact pt-3 border-top border-secondary border-opacity-25">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <p class="mb-0 text-light-subtle small">© 2025 Psi.Co.Di.Na.M.& C. - Dr. Mauricio Villamandos. Todos los derechos reservados.</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <p class="mb-0 text-light-subtle small">Desarrollado con <i class="bi bi-heart-fill text-danger"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollToTop" class="scroll-to-top" aria-label="Volver al inicio">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+    <div id="scroll-progress" class="scroll-progress"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+
+    <script src="assets/js/init.js"></script>
+    <script src="assets/js/navigation.js"></script>
+    <script src="assets/js/hcpe_login.js"></script>
+</body>
+</html>

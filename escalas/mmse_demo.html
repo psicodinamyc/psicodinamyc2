@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MMSE - Mini Examen del Estado Mental | Psi.Co.Di.Na.M.& C.</title>
+    <meta name="description" content="Herramienta clínica digital para administrar el Mini Examen del Estado Mental (MMSE) con cálculo automático, interpretación y reporte imprimible.">
+    <meta name="keywords" content="MMSE, Mini Mental, deterioro cognitivo, tamizaje, evaluación neurocognitiva, psiquiatría">
+    <meta name="author" content="Dr. Mauricio Villamandos - Psi.Co.Di.Na.M.& C.">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="es">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://maurix.github.io/psicodinamyc_se/escalas/mmse_demo.html">
+    <meta property="og:title" content="MMSE - Mini Examen del Estado Mental | Psi.Co.Di.Na.M.& C.">
+    <meta property="og:description" content="Evaluación cognitiva digital con interpretación automática y reporte profesional.">
+    <meta property="og:image" content="https://maurix.github.io/psicodinamyc_se/assets/media/images/logo.png">
+    <meta property="og:image:alt" content="Logo Psi.Co.Di.Na.M.& C.">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="Psi.Co.Di.Na.M.& C.">
+    <meta property="og:see_also" content="https://www.instagram.com/psicodinamyc/">
+    <meta property="og:see_also" content="https://www.linkedin.com/in/mauricio-villamandos/">
+    <meta property="og:see_also" content="https://www.youtube.com/@MauricioVillamandos">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://maurix.github.io/psicodinamyc_se/escalas/mmse_demo.html">
+    <meta name="twitter:title" content="MMSE - Psi.Co.Di.Na.M.& C.">
+    <meta name="twitter:description" content="Aplicación digital para el Mini Examen del Estado Mental con resultados automatizados.">
+    <meta name="twitter:image" content="https://maurix.github.io/psicodinamyc_se/assets/media/images/logo.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../assets/media/images/logo.png">
+    <link rel="apple-touch-icon" href="../assets/media/images/logo.png">
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+    <!-- Stylesheets -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link href="../assets/css/glassmorphism-lite.css" rel="stylesheet">
+    <link href="../assets/css/common-lite.css" rel="stylesheet">
+    <link href="../assets/css/mmse_demo.css" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MedicalWebPage",
+      "name": "Escala MMSE - Evaluación Cognitiva",
+      "description": "Aplicación clínica demostrativa de la escala de depresión de Hamilton desarrollada por el Dr. Mauricio Villamandos.",
+      "url": "https://maurix.github.io/psicodinamyc_se/escalas/mmse_demo.html",
+      "author": {
+        "@type": "Person",
+        "name": "Dr. Mauricio Villamandos",
+        "jobTitle": "Médico Especialista en Psiquiatría",
+        "email": "drmvillamandos@gmail.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Psi.Co.Di.Na.M.& C.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://maurix.github.io/psicodinamyc_se/assets/media/images/logo.png"
+        }
+      }
+    }
+    </script>
+</head>
+
+<body>
+    <div class="background-image" aria-hidden="true"></div>
+
+    <header class="header" role="banner">
+        <div class="header-content">
+            <div class="header-left">
+                <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="header-logo">
+                <div class="header-info">
+                    <h1 class="header-company fw-extra-bold letter-spacing-wide text-primary-enhanced mb-1">Psi.Co.Di.Na.M.& C.</h1>
+                    <p class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced mb-0">Psiquiatría Convencional Dinámica Natural Metódica & Científica</p>
+                    <p class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced mb-0">Dr. Mauricio Villamandos · Especialista en Psiquiatría</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-controls">
+                    <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema" title="Cambiar entre modo claro y oscuro">
+                        <i class="bi bi-sun-fill icon-hover icon-lg icon-accent" id="themeIcon"></i>
+                    </button>
+                </div>
+                <div class="header-webapp">
+                    <a href="../hcpe_index.html" class="webapp-link" aria-label="Historia Clínica Psiquiátrica Electrónica" title="HCPE - Historia Clínica Psiquiátrica Electrónica" target="_blank" rel="noopener">
+                        <i class="bi bi-clipboard2-pulse icon-hover icon-xl icon-info"></i>
+                        <span class="webapp-label">[HCPE]</span>
+                        <span class="webapp-badge">Sistema DEMO</span>
+                    </a>
+                </div>
+                <div class="header-social">
+                    <a href="mailto:infopsicodinamyc@gmail.com" class="social-link email" aria-label="Enviar email" title="infopsicodinamyc@gmail.com">
+                        <i class="bi bi-envelope-fill icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://wa.me/5493765041832" class="social-link whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3765041832" target="_blank" rel="noopener">
+                        <i class="bi bi-whatsapp icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="tel:+5493765041832" class="social-link phone" aria-label="Llamar" title="Teléfono: +54 3765041832">
+                        <i class="bi bi-telephone-fill icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@MauricioVillamandos" class="social-link youtube" aria-label="YouTube" title="Canal de YouTube" target="_blank" rel="noopener">
+                        <i class="bi bi-youtube icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/mauricio-villamandos" class="social-link linkedin" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
+                        <i class="bi bi-linkedin icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://www.instagram.com/psicodinamyc" class="social-link instagram" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener">
+                        <i class="bi bi-instagram icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://www.facebook.com/psicodinamyc" class="social-link facebook" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener">
+                        <i class="bi bi-facebook icon-hover icon-lg icon-primary"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="top-navigation-bar" role="navigation" aria-label="Navegación principal">
+            <div class="nav-links">
+                <a href="../index.html#main-content" class="nav-link">
+                    <i class="bi bi-house-door"></i> Inicio
+                </a>
+                <a href="../index.html#sobre-mi" class="nav-link">
+                    <i class="bi bi-person-lines-fill"></i> Sobre mí
+                </a>
+                <a href="../index.html#servicios" class="nav-link">
+                    <i class="bi bi-heart-pulse"></i> Servicios
+                </a>
+                <a href="../index.html#trastornos" class="nav-link">
+                    <i class="bi bi-clipboard2-data"></i> Trastornos
+                </a>
+                <a href="../index.html#ubicacion" class="nav-link">
+                    <i class="bi bi-geo-alt"></i> Ubicación
+                </a>
+                <a href="../inspiration.html" class="nav-link" target="_blank" rel="noopener">
+                    <i class="bi bi-lightbulb"></i> Inspiración
+                </a>
+                <a href="../cv.html" class="nav-link" target="_blank" rel="noopener">
+                    <i class="bi bi-person-badge"></i> Currículum & Credenciales
+                </a>
+                <a href="../hcpe_index.html" class="nav-link" target="_blank" rel="noopener">
+                    <i class="bi bi-clipboard2-pulse"></i> HCPE
+                </a>
+                <a href="../terms.html" class="nav-link" target="_blank" rel="noopener">
+                    <i class="bi bi-clipboard-check"></i> Términos y Condiciones
+                </a>
+                <a href="mmse_demo.html" class="nav-link active" aria-current="page">
+                    <i class="bi bi-brain"></i> MMSE
+                </a>
+            </div>
+        </nav>
+
+        <nav class="glass-card scales-toolbar" role="navigation" aria-label="Instrumentos de evaluación">
+            <h2 class="scales-toolbar__title">Instrumentos de Evaluación Clínica</h2>
+            <div class="scales-toolbar__grid">
+                <button type="button" class="scale-chip" onclick="window.open('https://gonzalov85.github.io/Inventario-SCL-90-R/', '_blank')">
+                    <i class="fas fa-clipboard-list"></i> SCL-90-R
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('ham_d_demo.html', '_blank')">
+                    <i class="fas fa-brain"></i> HAM-D
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('moca_demo.html', '_blank')">
+                    <i class="fas fa-brain"></i> MoCA
+                </button>
+                <button type="button" class="scale-chip active" aria-current="page">
+                    <i class="fas fa-brain"></i> MMSE
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('panss_demo.html', '_blank')">
+                    <i class="fas fa-brain"></i> PANSS
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('bprs_18_demo.html', '_blank')">
+                    <i class="fas fa-brain"></i> BPRS-18
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('whoqol_breef_demo.html', '_blank')">
+                    <i class="fas fa-heartbeat"></i> WHOQOL-BREEF
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('dast_demo.html', '_blank')">
+                    <i class="fas fa-prescription-bottle-alt"></i> DAST-10
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('barrero_s_demo.html', '_blank')">
+                    <i class="fas fa-user-shield"></i> Barrero / S
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-5 main-content">
+        <section class="glass-card hero-card mb-4">
+            <div class="hero-card__body">
+                <div class="hero-card__header">
+                    <span class="hero-badge"><i class="bi bi-brain me-2"></i>Evaluación cognitiva</span>
+                    <h1 class="hero-card__title text-gradient">Mini Examen del Estado Mental (MMSE)</h1>
+                    <p class="hero-card__subtitle text-secondary">Tamizaje estandarizado de 30 puntos para valorar orientación, atención, memoria y lenguaje con interpretación clínica instantánea.</p>
+                </div>
+                <div class="hero-card__meta">
+                    <span class="info-pill"><i class="bi bi-list-ol me-1"></i>30 ítems</span>
+                    <span class="info-pill"><i class="bi bi-graph-up-arrow me-1"></i>Escala 0 - 30 pts</span>
+                    <span class="info-pill"><i class="bi bi-clock-history me-1"></i>Administración ~7 minutos</span>
+                </div>
+            </div>
+            <div class="hero-card__aside">
+                <div class="hero-card__quote">
+                    <p class="mb-2"><i class="fas fa-quote-left me-2"></i>Correlacione siempre el resultado del MMSE con la historia clínica, funcionalidad y evaluación neuropsicológica ampliada cuando sea necesario.</p>
+                    <p class="mb-0 text-muted small">Adaptación digital basada en Folstein et al. 1975, validaciones locales de Lobo y colaboradores, con lineamientos DSM-5 para deterioro neurocognitivo.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="datos-paciente" class="glass-card section-block mb-4">
+            <div class="section-heading">
+                <div>
+                    <span class="section-badge">Sección 1</span>
+                    <h2 class="section-title mb-1"><i class="bi bi-person-vcard me-2"></i>Ficha de evaluación</h2>
+                    <p class="section-description">Los datos se sincronizan con el informe imprimible y pueden vincularse con la HCPE demostrativa.</p>
+                </div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-medium" for="patientName"><i class="bi bi-person me-1"></i>Nombre del paciente</label>
+                    <input type="text" class="form-control glass-input" id="patientName" placeholder="Paciente evaluado">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-medium" for="patientBirth"><i class="bi bi-calendar-heart me-1"></i>Fecha de nacimiento</label>
+                    <input type="date" class="form-control glass-input" id="patientBirth">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-medium" for="patientDate"><i class="bi bi-calendar-event me-1"></i>Fecha de evaluación</label>
+                    <input type="date" class="form-control glass-input" id="patientDate">
+                </div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-medium" for="patientGender"><i class="bi bi-gender-ambiguous me-1"></i>Género</label>
+                    <select class="form-select glass-input" id="patientGender">
+                        <option value="">Seleccione...</option>
+                        <option value="Femenino">Femenino</option>
+                        <option value="Masculino">Masculino</option>
+                        <option value="No binario">No binario</option>
+                        <option value="Prefiere no informar">Prefiere no informar</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-medium" for="patientEducation"><i class="bi bi-mortarboard-fill me-1"></i>Escolaridad</label>
+                    <select class="form-select glass-input" id="patientEducation">
+                        <option value="">Seleccione...</option>
+                        <option value="Sin escolaridad formal">Sin escolaridad formal</option>
+                        <option value="Primaria incompleta">Primaria incompleta</option>
+                        <option value="Primaria completa">Primaria completa</option>
+                        <option value="Secundaria incompleta">Secundaria incompleta</option>
+                        <option value="Secundaria completa">Secundaria completa</option>
+                        <option value="Terciario/Universitario">Terciario / Universitario</option>
+                        <option value="Posgrado">Posgrado</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-medium" for="patientSetting"><i class="bi bi-geo-alt me-1"></i>Ámbito</label>
+                    <select class="form-select glass-input" id="patientSetting">
+                        <option value="">Seleccione...</option>
+                        <option value="consultorio">Consultorio externo</option>
+                        <option value="hospital-dia">Hospital de día</option>
+                        <option value="internacion">Internación</option>
+                        <option value="urgencia">Guardia / Urgencias</option>
+                        <option value="domicilio">Visita domiciliaria</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-medium" for="patientProfessional"><i class="bi bi-person-badge me-1"></i>Profesional responsable</label>
+                    <input type="text" class="form-control glass-input" id="patientProfessional" placeholder="Nombre y matrícula">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-medium" for="patientNotes"><i class="bi bi-journal-text me-1"></i>Observaciones clínicas</label>
+                    <textarea class="form-control glass-input" id="patientNotes" rows="2" placeholder="Motivo, antecedentes relevantes, notas breves"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <div class="progress-container glass-card no-print mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-clipboard-data"></i>
+                    <span class="fw-medium">Progreso de la administración</span>
+                </div>
+                <div class="d-flex gap-3 small text-muted align-items-center">
+                    <span id="answeredCount">0 ítems puntuados</span>
+                    <span>·</span>
+                    <span id="pendingCount">30 sin completar</span>
+                    <span class="badge bg-secondary-subtle text-secondary-emphasis" id="progressText">0/30</span>
+                </div>
+            </div>
+            <div class="progress" role="progressbar" aria-label="Progreso MMSE">
+                <div id="progressBar" class="progress-bar" style="width:0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="30"></div>
+            </div>
+        </div>
+
+        <!-- Assessment form and results -->
+        <section class="assessment-section">
+            <div class="row g-4">
+                <div class="col-xxl-8">
+                    <form id="mmseForm" class="glass-card assessment-card" novalidate>
+                        <div class="assessment-card__header">
+                            <h2 class="h4 mb-1"><i class="bi bi-ui-checks-grid me-2"></i>Cuestionario estructurado</h2>
+                            <p class="text-muted mb-0">Asigne 1 punto cuando la respuesta sea correcta sin ayuda. Asigne 0 puntos cuando la respuesta sea incorrecta, se requieran pistas o no exista respuesta.</p>
+                        </div>
+
+                        <!-- Orientation Temporal -->
+                        <div class="question-section">
+                            <header class="section-label">
+                                <span class="section-indicator">Bloque A</span>
+                                <h3 class="section-title">Orientación temporal</h3>
+                                <p class="section-subtitle">Contexto temporal inmediato (máx. 5 puntos).</p>
+                            </header>
+                            <div class="question-grid">
+                                <article class="question-block" data-item="year" data-domain="orientacionTemporal">
+                                    <header class="question-header">
+                                        <div class="question-meta"><span class="question-index">A1</span><span class="question-hint">Correcto = 1 · Incorrecto = 0</span></div>
+                                        <h4 class="question-title">¿En qué año nos encontramos?</h4>
+                                    </header>
+                                    <div class="options-group">
+                                        <label class="option">
+                                            <input type="radio" name="year" value="1" class="option-input" data-score="1">
+                                            <span class="option-content"><span class="option-text">Responde correctamente</span><span class="option-score">1 punto</span></span>
+                                        </label>
+                                        <label class="option">
+                                            <input type="radio" name="year" value="0" class="option-input" data-score="0">
+                                            <span class="option-content"><span class="option-text">Error / no recuerda</span><span class="option-score text-muted">0 puntos</span></span>
+                                        </label>
+                                    </div>
+                                </article>
+
+                                <article class="question-block" data-item="season" data-domain="orientacionTemporal">
+                                    <header class="question-header">
+                                        <div class="question-meta"><span class="question-index">A2</span><span class="question-hint">Correcto = 1 · Incorrecto = 0</span></div>
+                                        <h4 class="question-title">¿En qué estación del año estamos?</h4>
+                                    </header>
+                                    <div class="options-group">
+                                        <label class="option">
+                                            <input type="radio" name="season" value="1" class="option-input" data-score="1">
+                                            <span class="option-content"><span class="option-text">Respuesta correcta</span><span class="option-score">1 punto</span></span>
+                                        </label>
+                                        <label class="option">
+                                            <input type="radio" name="season" value="0" class="option-input" data-score="0">
+                                            <span class="option-content"><span class="option-text">Incorrecto / duda</span><span class="option-score text-muted">0 puntos</span></span>
+                                        </label>
+                                    </div>
+                                </article>
+
+                                <article class="question-block" data-item="day" data-domain="orientacionTemporal">
+                                    <header class="question-header">
+                                        <div class="question-meta"><span class="question-index">A3</span><span class="question-hint">Correcto = 1 · Incorrecto = 0</span></div>
+                                        <h4 class="question-title">¿Cuál es la fecha de hoy?</h4>
+                                        <p class="question-note text-muted small">Se puntúa 1 si el paciente indica el día del mes correctamente.</p>
+                                    </header>
+                                    <div class="options-group">
+                                        <label class="option">
+                                            <input type="radio" name="day" value="1" class="option-input" data-score="1">
+                                            <span class="option-content"><span class="option-text">Fecha exacta</span><span class="option-score">1 punto</span></span>
+                                        </label>
+                                        <label class="option">
+                                            <input type="radio" name="day" value="0" class="option-input" data-score="0">
+                                            <span class="option-content"><span class="option-text">Error / no responde</span><span class="option-score text-muted">0 puntos</span></span>
+                                        </label>
+                                    </div>
+                                </article>
+
+                                <article class="question-block" data-item="month" data-domain="orientacionTemporal">
+                                    <header class="question-header">
+                                        <div class="question-meta"><span class="question-index">A4</span><span class="question-hint">Correcto = 1 · Incorrecto = 0</span></div>
+                                        <h4 class="question-title">¿Qué mes es actualmente?</h4>
+                                    </header>
+                                    <div class="options-group">
+                                        <label class="option">
+                                            <input type="radio" name="month" value="1" class="option-input" data-score="1">
+                                            <span class="option-content"><span class="option-text">Identifica el mes</span><span class="option-score">1 punto</span></span>
+                                        </label>
+                                        <label class="option">
+                                            <input type="radio" name="month" value="0" class="option-input" data-score="0">
+                                            <span class="option-content"><span class="option-text">Incorrecto / no sabe</span><span class="option-score text-muted">0 puntos</span></span>
+                                        </label>
+                                    </div>
+                                </article>
+
+                                <article class="question-block" data-item="weekday" data-domain="orientacionTemporal">
+                                    <header class="question-header">
+                                        <div class="question-meta"><span class="question-index">A5</span><span class="question-hint">Correcto = 1 · Incorrecto = 0</span></div>
+                                        <h4 class="question-title">¿Qué día de la semana es hoy?</h4>
+                                    </header>
+                                    <div class="options-group">
+                                        <label class="option">
+                                            <input type="radio" name="weekday" value="1" class="option-input" data-score="1">
+                                            <span class="option-content"><span class="option-text">Responde correctamente</span><span class="option-score">1 punto</span></span>
+                                        </label>
+                                        <label class="option">
+                                            <input type="radio" name="weekday" value="0" class="option-input" data-score="0">
+                                            <span class="option-content"><span class="option-text">Error / no responde</span><span class="option-score text-muted">0 puntos</span></span>
+                                        </label>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+
+                        <!-- Orientation Spatial -->
+                        <div class="question-section">
+                            <header class="section-label">
+                                <span class="section-indicator">Bloque B</span>
+                                <h3 class="section-title">Orientación espacial</h3>
+                                <p class="section-subtitle">Ubicación física del paciente (máx. 5 puntos).</p>
+                            </header>
+                            <div class="question-grid">
+                                <article class="question-block" data-item="place" data-domain="orientacionEspacial">
+                                    <header class="question-header">
+                                        <div class="question-meta"><span class="question-index">B1</span><span class="question-hint">Correcto = 1 · Incorrecto = 0</span></div>
+                                        <h4 class="question-title">¿En qué lugar o institución estamos?</h4>
+                                    </header>
+                                    <div class="options-group">
+                                        <label class="option">
+                                            <input type="radio" name="place" value="1" class="option-input" data-score="1">
+                                            <span class="option-content"><span class="option-text">Identifica correctamente</span><span class="option-score">1 punto</span></span>
+                                        </label>
+                                        <label class="option">
+                                            <input type="radio" name="place" value="0" class="option-input" data-score="0">
+                                            <span class="option-content"><span class="option-text">Error / no sabe</span><span class="option-score text-muted">0 puntos</span></span>
+                                        </label>
+                                    </div>
+                                </article>
+
+                                <article class="question-block" data-item="floor" data-domain="orientacionEspacial">
+                                    <header class="question-header">
+                                        <div class="question-meta"><span class="question-index">B2</span><span class="question-hint">Correcto = 1 · Incorrecto = 0</span></div>
+                                        <h4 class="question-title">¿En qué piso (o planta, sala, servicio) estamos?</h4>
+                                    </header>
+                                    <div class="options-group">
+                                        <label class="option">
+                                            <input type="radio" name="floor" value="1" class="option-input" data-score="1">
+                                            <span class="option-content"><span class="option-text">Respuesta correcta</span><span class="option-score">1 punto</span></span>
+                                        </label>
+                                        <label class="option">
+                                            <input type="radio" name="floor" value="0" class="option-input" data-score="0">
+                                            <span class="option-content"><span class="option-text">Incorrecto / no responde</span><span class="option-score text-muted">0 puntos</span></span>
+                                        </label>
+                                    </div>
+                                </article>
+
+                                <article class="question-block" data-item="city" data-domain="orientacionEspacial">
+                                    <header class="question-header">
+                                        <div class="question-meta"><span class="question-index">B3</span><span class="question-hint">Correcto = 1 · Incorrecto = 0</span></div>
+                                        <h4 class="question-title">¿En qué ciudad (o pueblo) estamos?</h4>
+                                    </header>
+                                    <div class="options-group">
+                                        <label class="option">
+                                            <input type="radio" name="city" value="1" class="option-input" data-score="1">
+                                            <span class="option-content"><span class="option-text">Identifica la ciudad</span><span class="option-score">1 punto</span></span>
+                                        </label>
+                                        <label class="option">
+                                            <input type="radio" name="city" value="0" class="option-input" data-score="0">
+                                            <span class="option-content"><span class="option-text">Error / duda</span><span class="option-score text-muted">0 puntos</span></span>
+                                        </label>
+                                    </div>
+                                </article>
+
+                                <article class="question-block" data-item="province" data-domain="orientacionEspacial">
+                                    <header class="question-header">
+                                        <div class="question-meta"><span class="question-index">B4</span><span class="question-hint">Correcto = 1 · Incorrecto = 0</span></div>
+                                        <h4 class="question-title">¿En qué provincia (o estado) estamos?</h4>
+                                    </header>
+                                    <div class="options-group">
+                                        <label class="option">
+                                            <input type="radio" name="province" value="1" class="option-input" data-score="1">
+                                            <span class="option-content"><span class="option-text">Responde correctamente</span><span class="option-score">1 punto</span></span>
+                                        </label>
+                                        <label class="option">
+                                            <input type="radio" name="province" value="0" class="option-input" data-score="0">
+                                            <span class="option-content"><span class="option-text">Incorrecto / no sabe</span><span class="option-score text-muted">0 puntos</span></span>
+                                        </label>
+                                    </div>
+                                </article>
+
+                                <article class="question-block" data-item="country" data-domain="orientacionEspacial">
+                                    <header class="question-header">
+                                        <div class="question-meta"><span class="question-index">B5</span><span class="question-hint">Correcto = 1 · Incorrecto = 0</span></div>
+                                        <h4 class="question-title">¿En qué país (o nación) estamos?</h4>
+                                    </header>
+                                    <div class="options-group">
+                                        <label class="option">
+                                            <input type="radio" name="country" value="1" class="option-input" data-score="1">
+                                            <span class="option-content"><span class="option-text">Identifica el país</span><span class="option-score">1 punto</span></span>
+                                        </label>
+                                        <label class="option">
+                                            <input type="radio" name="country" value="0" class="option-input" data-score="0">
+                                            <span class="option-content"><span class="option-text">Error / no responde</span><span class="option-score text-muted">0 puntos</span></span>
+                                        </label>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+
+                        <!-- Immediate Memory -->
+                        <div class="question-section">
+                            <header class="section-label">
+                                <span class="section-indicator">Bloque C</span>
+                                <h3 class="section-title">Memoria inmediata</h3>
+                                <p class="section-subtitle">Registro de palabras (máx. 3 puntos). Elija una serie y léala a razón de 1 palabra por segundo.</p>
+                            </header>
+                            <div class="word-series">
+                                <div class="series-card">
+                                    <h4 class="series-title">Serie A: Tradicional</h4>
+                                    <p class="text-muted small mb-3">Diga: "Le voy a decir tres palabras. Cuando termine, repítalas"</p>
+                                    <div class="series-options">
+                                        <div class="score-choice">
+                                            <span class="score-choice__label">Peseta</span>
+                                            <div class="score-choice__buttons">
+                                                <label class="option option-compact">
+                                                    <input type="radio" name="peseta" value="1" class="option-input" data-score="1">
+                                                    <span class="option-content"><span class="option-text">Correcta</span><span class="option-score">1 pt</span></span>
+                                                </label>
+                                                <label class="option option-compact option-zero">
+                                                    <input type="radio" name="peseta" value="0" class="option-input" data-score="0">
+                                                    <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="score-choice">
+                                            <span class="score-choice__label">Caballo</span>
+                                            <div class="score-choice__buttons">
+                                                <label class="option option-compact">
+                                                    <input type="radio" name="caballo" value="1" class="option-input" data-score="1">
+                                                    <span class="option-content"><span class="option-text">Correcta</span><span class="option-score">1 pt</span></span>
+                                                </label>
+                                                <label class="option option-compact option-zero">
+                                                    <input type="radio" name="caballo" value="0" class="option-input" data-score="0">
+                                                    <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="score-choice">
+                                            <span class="score-choice__label">Manzana</span>
+                                            <div class="score-choice__buttons">
+                                                <label class="option option-compact">
+                                                    <input type="radio" name="manzana" value="1" class="option-input" data-score="1">
+                                                    <span class="option-content"><span class="option-text">Correcta</span><span class="option-score">1 pt</span></span>
+                                                </label>
+                                                <label class="option option-compact option-zero">
+                                                    <input type="radio" name="manzana" value="0" class="option-input" data-score="0">
+                                                    <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="series-card">
+                                    <h4 class="series-title">Serie B: Alternativa</h4>
+                                    <p class="text-muted small mb-3">Use esta serie si es necesario repetir el ejercicio</p>
+                                    <div class="series-options">
+                                        <div class="score-choice">
+                                            <span class="score-choice__label">Balón</span>
+                                            <div class="score-choice__buttons">
+                                                <label class="option option-compact">
+                                                    <input type="radio" name="balon" value="1" class="option-input" data-score="1">
+                                                    <span class="option-content"><span class="option-text">Correcta</span><span class="option-score">1 pt</span></span>
+                                                </label>
+                                                <label class="option option-compact option-zero">
+                                                    <input type="radio" name="balon" value="0" class="option-input" data-score="0">
+                                                    <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="score-choice">
+                                            <span class="score-choice__label">Bandera</span>
+                                            <div class="score-choice__buttons">
+                                                <label class="option option-compact">
+                                                    <input type="radio" name="bandera" value="1" class="option-input" data-score="1">
+                                                    <span class="option-content"><span class="option-text">Correcta</span><span class="option-score">1 pt</span></span>
+                                                </label>
+                                                <label class="option option-compact option-zero">
+                                                    <input type="radio" name="bandera" value="0" class="option-input" data-score="0">
+                                                    <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="score-choice">
+                                            <span class="score-choice__label">Árbol</span>
+                                            <div class="score-choice__buttons">
+                                                <label class="option option-compact">
+                                                    <input type="radio" name="arbol" value="1" class="option-input" data-score="1">
+                                                    <span class="option-content"><span class="option-text">Correcta</span><span class="option-score">1 pt</span></span>
+                                                </label>
+                                                <label class="option option-compact option-zero">
+                                                    <input type="radio" name="arbol" value="0" class="option-input" data-score="0">
+                                                    <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Attention and Calculation -->
+                        <div class="question-section">
+                            <header class="section-label">
+                                <span class="section-indicator">Bloque D</span>
+                                <h3 class="section-title">Atención y cálculo</h3>
+                                <p class="section-subtitle">Capacidad de concentración (máx. 5 puntos). Elija una tarea según la escolaridad del paciente.</p>
+                            </header>
+                            <div class="attention-grid">
+                                <div class="series-card">
+                                    <h4 class="series-title">Opción A: Serie de 7</h4>
+                                    <p class="text-muted small mb-3">Diga: "Reste 7 de 100 y continúe restando 7 de cada resultado"</p>
+                                    <div class="series-options compact">
+                                        <div class="score-choice">
+                                            <span class="score-choice__label">100 - 7 = 93</span>
+                                            <div class="score-choice__buttons">
+                                                <label class="option option-compact">
+                                                    <input type="radio" name="calc100" value="1" class="option-input" data-score="1">
+                                                    <span class="option-content"><span class="option-text">Correcto</span><span class="option-score">1 pt</span></span>
+                                                </label>
+                                                <label class="option option-compact option-zero">
+                                                    <input type="radio" name="calc100" value="0" class="option-input" data-score="0">
+                                                    <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="score-choice">
+                                            <span class="score-choice__label">93 - 7 = 86</span>
+                                            <div class="score-choice__buttons">
+                                                <label class="option option-compact">
+                                                    <input type="radio" name="calc93" value="1" class="option-input" data-score="1">
+                                                    <span class="option-content"><span class="option-text">Correcto</span><span class="option-score">1 pt</span></span>
+                                                </label>
+                                                <label class="option option-compact option-zero">
+                                                    <input type="radio" name="calc93" value="0" class="option-input" data-score="0">
+                                                    <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="score-choice">
+                                            <span class="score-choice__label">86 - 7 = 79</span>
+                                            <div class="score-choice__buttons">
+                                                <label class="option option-compact">
+                                                    <input type="radio" name="calc86" value="1" class="option-input" data-score="1">
+                                                    <span class="option-content"><span class="option-text">Correcto</span><span class="option-score">1 pt</span></span>
+                                                </label>
+                                                <label class="option option-compact option-zero">
+                                                    <input type="radio" name="calc86" value="0" class="option-input" data-score="0">
+                                                    <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="score-choice">
+                                            <span class="score-choice__label">79 - 7 = 72</span>
+                                            <div class="score-choice__buttons">
+                                                <label class="option option-compact">
+                                                    <input type="radio" name="calc79" value="1" class="option-input" data-score="1">
+                                                    <span class="option-content"><span class="option-text">Correcto</span><span class="option-score">1 pt</span></span>
+                                                </label>
+                                                <label class="option option-compact option-zero">
+                                                    <input type="radio" name="calc79" value="0" class="option-input" data-score="0">
+                                                    <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="score-choice">
+                                            <span class="score-choice__label">72 - 7 = 65</span>
+                                            <div class="score-choice__buttons">
+                                                <label class="option option-compact">
+                                                    <input type="radio" name="calc72" value="1" class="option-input" data-score="1">
+                                                    <span class="option-content"><span class="option-text">Correcto</span><span class="option-score">1 pt</span></span>
+                                                </label>
+                                                <label class="option option-compact option-zero">
+                                                    <input type="radio" name="calc72" value="0" class="option-input" data-score="0">
+                                                    <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="series-card">
+                                    <h4 class="series-title">Opción B: Deletreo</h4>
+                                    <p class="text-muted small mb-3">Diga: "Deletree la palabra MUNDO al revés"</p>
+                                    <div class="series-options compact">
+                                        <div class="score-choice">
+                                            <span class="score-choice__label">O (1ª letra)</span>
+                                            <div class="score-choice__buttons">
+                                                <label class="option option-compact">
+                                                    <input type="radio" name="spellO" value="1" class="option-input" data-score="1">
+                                                    <span class="option-content"><span class="option-text">Correcto</span><span class="option-score">1 pt</span></span>
+                                                </label>
+                                                <label class="option option-compact option-zero">
+                                                    <input type="radio" name="spellO" value="0" class="option-input" data-score="0">
+                                                    <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="score-choice">
+                                            <span class="score-choice__label">D (2ª letra)</span>
+                                            <div class="score-choice__buttons">
+                                                <label class="option option-compact">
+                                                    <input type="radio" name="spellD" value="1" class="option-input" data-score="1">
+                                                    <span class="option-content"><span class="option-text">Correcto</span><span class="option-score">1 pt</span></span>
+                                                </label>
+                                                <label class="option option-compact option-zero">
+                                                    <input type="radio" name="spellD" value="0" class="option-input" data-score="0">
+                                                    <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="score-choice">
+                                            <span class="score-choice__label">N (3ª letra)</span>
+                                            <div class="score-choice__buttons">
+                                                <label class="option option-compact">
+                                                    <input type="radio" name="spellN" value="1" class="option-input" data-score="1">
+                                                    <span class="option-content"><span class="option-text">Correcto</span><span class="option-score">1 pt</span></span>
+                                                </label>
+                                                <label class="option option-compact option-zero">
+                                                    <input type="radio" name="spellN" value="0" class="option-input" data-score="0">
+                                                    <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="score-choice">
+                                            <span class="score-choice__label">U (4ª letra)</span>
+                                            <div class="score-choice__buttons">
+                                                <label class="option option-compact">
+                                                    <input type="radio" name="spellU" value="1" class="option-input" data-score="1">
+                                                    <span class="option-content"><span class="option-text">Correcto</span><span class="option-score">1 pt</span></span>
+                                                </label>
+                                                <label class="option option-compact option-zero">
+                                                    <input type="radio" name="spellU" value="0" class="option-input" data-score="0">
+                                                    <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="score-choice">
+                                            <span class="score-choice__label">M (5ª letra)</span>
+                                            <div class="score-choice__buttons">
+                                                <label class="option option-compact">
+                                                    <input type="radio" name="spellM" value="1" class="option-input" data-score="1">
+                                                    <span class="option-content"><span class="option-text">Correcto</span><span class="option-score">1 pt</span></span>
+                                                </label>
+                                                <label class="option option-compact option-zero">
+                                                    <input type="radio" name="spellM" value="0" class="option-input" data-score="0">
+                                                    <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Delayed Recall -->
+                        <div class="question-section">
+                            <header class="section-label">
+                                <span class="section-indicator">Bloque E</span>
+                                <h3 class="section-title">Recuerdo diferido</h3>
+                                <p class="section-subtitle">Memoria a corto plazo (máx. 3 puntos). Pregunte por las palabras que se dijeron anteriormente.</p>
+                            </header>
+                            <div class="recall-instructions">
+                                <p class="text-muted small mb-3">Diga: "¿Recuerda las tres palabras que le dije antes? ¿Puede repetirlas?"</p>
+                            </div>
+                            <div class="word-recall">
+                                <div class="recall-options">
+                                    <div class="score-choice">
+                                        <span class="score-choice__label">Primera palabra (peseta/balón)</span>
+                                        <div class="score-choice__buttons">
+                                            <label class="option option-compact">
+                                                <input type="radio" name="recPeseta" value="1" class="option-input" data-score="1">
+                                                <span class="option-content"><span class="option-text">Recordó</span><span class="option-score">1 pt</span></span>
+                                            </label>
+                                            <label class="option option-compact option-zero">
+                                                <input type="radio" name="recPeseta" value="0" class="option-input" data-score="0">
+                                                <span class="option-content"><span class="option-text">No recordó</span><span class="option-score text-muted">0 pt</span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="score-choice">
+                                        <span class="score-choice__label">Segunda palabra (caballo/bandera)</span>
+                                        <div class="score-choice__buttons">
+                                            <label class="option option-compact">
+                                                <input type="radio" name="recCaballo" value="1" class="option-input" data-score="1">
+                                                <span class="option-content"><span class="option-text">Recordó</span><span class="option-score">1 pt</span></span>
+                                            </label>
+                                            <label class="option option-compact option-zero">
+                                                <input type="radio" name="recCaballo" value="0" class="option-input" data-score="0">
+                                                <span class="option-content"><span class="option-text">No recordó</span><span class="option-score text-muted">0 pt</span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="score-choice">
+                                        <span class="score-choice__label">Tercera palabra (manzana/árbol)</span>
+                                        <div class="score-choice__buttons">
+                                            <label class="option option-compact">
+                                                <input type="radio" name="recManzana" value="1" class="option-input" data-score="1">
+                                                <span class="option-content"><span class="option-text">Recordó</span><span class="option-score">1 pt</span></span>
+                                            </label>
+                                            <label class="option option-compact option-zero">
+                                                <input type="radio" name="recManzana" value="0" class="option-input" data-score="0">
+                                                <span class="option-content"><span class="option-text">No recordó</span><span class="option-score text-muted">0 pt</span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Language: Naming -->
+                        <div class="question-section">
+                            <header class="section-label">
+                                <span class="section-indicator">Bloque F</span>
+                                <h3 class="section-title">Lenguaje: Denominación</h3>
+                                <p class="section-subtitle">Capacidad de nombrar objetos (máx. 2 puntos).</p>
+                            </header>
+                            <div class="naming-tasks">
+                                <div class="task-instructions">
+                                    <p class="text-muted small mb-3">Muestre los objetos y pregunte: "¿Qué es esto?"</p>
+                                </div>
+                                <div class="naming-options">
+                                    <div class="score-choice">
+                                        <span class="score-choice__label">Reloj</span>
+                                        <div class="score-choice__buttons">
+                                            <label class="option option-compact">
+                                                <input type="radio" name="namingWatch" value="1" class="option-input" data-score="1">
+                                                <span class="option-content"><span class="option-text">Correcto</span><span class="option-score">1 pt</span></span>
+                                            </label>
+                                            <label class="option option-compact option-zero">
+                                                <input type="radio" name="namingWatch" value="0" class="option-input" data-score="0">
+                                                <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="score-choice">
+                                        <span class="score-choice__label">Lápiz</span>
+                                        <div class="score-choice__buttons">
+                                            <label class="option option-compact">
+                                                <input type="radio" name="namingPencil" value="1" class="option-input" data-score="1">
+                                                <span class="option-content"><span class="option-text">Correcto</span><span class="option-score">1 pt</span></span>
+                                            </label>
+                                            <label class="option option-compact option-zero">
+                                                <input type="radio" name="namingPencil" value="0" class="option-input" data-score="0">
+                                                <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Language: Repetition -->
+                        <div class="question-section">
+                            <header class="section-label">
+                                <span class="section-indicator">Bloque G</span>
+                                <h3 class="section-title">Lenguaje: Repetición</h3>
+                                <p class="section-subtitle">Repetir frase compleja (máx. 1 punto).</p>
+                            </header>
+                            <div class="repetition-task">
+                                <div class="task-instructions">
+                                    <p class="text-muted small mb-3">Diga: "Repita exactamente lo que voy a decir"</p>
+                                    <p class="task-phrase">"En un trigal había cinco perros"</p>
+                                </div>
+                                <div class="repetition-options">
+                                    <div class="score-choice">
+                                        <span class="score-choice__label">Repetición exacta</span>
+                                        <div class="score-choice__buttons">
+                                            <label class="option option-compact">
+                                                <input type="radio" name="repetition" value="1" class="option-input" data-score="1">
+                                                <span class="option-content"><span class="option-text">Exacta</span><span class="option-score">1 pt</span></span>
+                                            </label>
+                                            <label class="option option-compact option-zero">
+                                                <input type="radio" name="repetition" value="0" class="option-input" data-score="0">
+                                                <span class="option-content"><span class="option-text">Inexacta/Error</span><span class="option-score text-muted">0 pt</span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Language: Three-Step Command -->
+                        <div class="question-section">
+                            <header class="section-label">
+                                <span class="section-indicator">Bloque H</span>
+                                <h3 class="section-title">Lenguaje: Órdenes verbales</h3>
+                                <p class="section-subtitle">Seguir comando de 3 pasos (máx. 3 puntos).</p>
+                            </header>
+                            <div class="command-task">
+                                <div class="task-instructions">
+                                    <p class="text-muted small mb-3">Entregue una hoja de papel y diga: "Haga lo que le voy a decir"</p>
+                                    <p class="task-phrase">"Tome el papel con la mano derecha, dóblelo por la mitad y póngalo en el suelo"</p>
+                                </div>
+                                <div class="command-options">
+                                    <div class="score-choice">
+                                        <span class="score-choice__label">Toma con mano derecha</span>
+                                        <div class="score-choice__buttons">
+                                            <label class="option option-compact">
+                                                <input type="radio" name="command1" value="1" class="option-input" data-score="1">
+                                                <span class="option-content"><span class="option-text">Correcto</span><span class="option-score">1 pt</span></span>
+                                            </label>
+                                            <label class="option option-compact option-zero">
+                                                <input type="radio" name="command1" value="0" class="option-input" data-score="0">
+                                                <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="score-choice">
+                                        <span class="score-choice__label">Dobla por la mitad</span>
+                                        <div class="score-choice__buttons">
+                                            <label class="option option-compact">
+                                                <input type="radio" name="command2" value="1" class="option-input" data-score="1">
+                                                <span class="option-content"><span class="option-text">Correcto</span><span class="option-score">1 pt</span></span>
+                                            </label>
+                                            <label class="option option-compact option-zero">
+                                                <input type="radio" name="command2" value="0" class="option-input" data-score="0">
+                                                <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="score-choice">
+                                        <span class="score-choice__label">Pone en el suelo</span>
+                                        <div class="score-choice__buttons">
+                                            <label class="option option-compact">
+                                                <input type="radio" name="command3" value="1" class="option-input" data-score="1">
+                                                <span class="option-content"><span class="option-text">Correcto</span><span class="option-score">1 pt</span></span>
+                                            </label>
+                                            <label class="option option-compact option-zero">
+                                                <input type="radio" name="command3" value="0" class="option-input" data-score="0">
+                                                <span class="option-content"><span class="option-text">Error</span><span class="option-score text-muted">0 pt</span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Language: Reading -->
+                        <div class="question-section">
+                            <header class="section-label">
+                                <span class="section-indicator">Bloque I</span>
+                                <h3 class="section-title">Lenguaje: Lectura</h3>
+                                <p class="section-subtitle">Comprensión de lectura (máx. 1 punto).</p>
+                            </header>
+                            <div class="reading-task">
+                                <div class="task-instructions">
+                                    <p class="text-muted small mb-3">Muestre la frase escrita y diga: "Lea esto y haga lo que dice"</p>
+                                    <div class="reading-phrase">"CIERRE LOS OJOS"</div>
+                                </div>
+                                <div class="reading-options">
+                                    <div class="score-choice">
+                                        <span class="score-choice__label">Cierra los ojos</span>
+                                        <div class="score-choice__buttons">
+                                            <label class="option option-compact">
+                                                <input type="radio" name="reading" value="1" class="option-input" data-score="1">
+                                                <span class="option-content"><span class="option-text">Cumple orden</span><span class="option-score">1 pt</span></span>
+                                            </label>
+                                            <label class="option option-compact option-zero">
+                                                <input type="radio" name="reading" value="0" class="option-input" data-score="0">
+                                                <span class="option-content"><span class="option-text">No cumple</span><span class="option-score text-muted">0 pt</span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Language: Writing -->
+                        <div class="question-section">
+                            <header class="section-label">
+                                <span class="section-indicator">Bloque J</span>
+                                <h3 class="section-title">Lenguaje: Escritura</h3>
+                                <p class="section-subtitle">Escritura espontánea (máx. 1 punto).</p>
+                            </header>
+                            <div class="writing-task">
+                                <div class="task-instructions">
+                                    <p class="text-muted small mb-3">Diga: "Escriba una frase completa. Debe tener sujeto y verbo"</p>
+                                </div>
+                                <div class="writing-options">
+                                    <div class="score-choice">
+                                        <span class="score-choice__label">Frase con sentido</span>
+                                        <div class="score-choice__buttons">
+                                            <label class="option option-compact">
+                                                <input type="radio" name="writing" value="1" class="option-input" data-score="1">
+                                                <span class="option-content"><span class="option-text">Correcta</span><span class="option-score">1 pt</span></span>
+                                            </label>
+                                            <label class="option option-compact option-zero">
+                                                <input type="radio" name="writing" value="0" class="option-input" data-score="0">
+                                                <span class="option-content"><span class="option-text">Incorrecta</span><span class="option-score text-muted">0 pt</span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Praxis: Copying -->
+                        <div class="question-section">
+                            <header class="section-label">
+                                <span class="section-indicator">Bloque K</span>
+                                <h3 class="section-title">Praxias: Copia</h3>
+                                <p class="section-subtitle">Habilidad visuoconstructiva (máx. 1 punto).</p>
+                            </header>
+                            <div class="copying-task">
+                                <div class="task-instructions">
+                                    <p class="text-muted small mb-3">Muestre el dibujo y diga: "Copie exactamente este dibujo"</p>
+                                    <div class="pentagon-figure">
+                                        <svg width="120" height="80" viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polygon points="30,15 45,5 65,15 60,35 35,35" fill="none"/>
+                                            <polygon points="55,25 70,15 90,25 85,45 60,45" fill="none"/>
+                                        </svg>
+                                        <p class="small text-muted mt-2">Dos pentágonos entrelazados</p>
+                                    </div>
+                                </div>
+                                <div class="copying-options">
+                                    <div class="score-choice">
+                                        <span class="score-choice__label">Copia correcta</span>
+                                        <div class="score-choice__buttons">
+                                            <label class="option option-compact">
+                                                <input type="radio" name="copy" value="1" class="option-input" data-score="1">
+                                                <span class="option-content"><span class="option-text">Correcta</span><span class="option-score">1 pt</span></span>
+                                            </label>
+                                            <label class="option option-compact option-zero">
+                                                <input type="radio" name="copy" value="0" class="option-input" data-score="0">
+                                                <span class="option-content"><span class="option-text">Incorrecta</span><span class="option-score text-muted">0 pt</span></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="col-xxl-4">
+                    <div class="glass-card results-panel position-sticky" style="top: 120px;">
+                        <div class="results-header">
+                            <h3 class="results-title"><i class="bi bi-clipboard-data me-2"></i>Resultados</h3>
+                        </div>
+                        
+                        <div class="score-summary">
+                            <div class="score-info">
+                                <span class="score-label">Puntaje total</span>
+                                <span class="score-value" id="totalScore">0</span>
+                                <span class="score-max">/ 30</span>
+                            </div>
+                            <div class="score-donut">
+                                <canvas id="mmseChart" aria-label="Gráfico de progreso MMSE"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="severity-display">
+                            <span id="severityBadge" class="severity-badge severity-neutral">Sin puntuar</span>
+                        </div>
+
+                        <div class="interpretation-text">
+                            <p id="interpretationText">Complete la escala para generar la interpretación automática.</p>
+                            <div id="interpretationDetails"></div>
+                        </div>
+
+                        <div class="domain-summary">
+                            <h4 class="domain-title">Rendimiento por dominio</h4>
+                            <ul id="domainList" class="domain-list"></ul>
+                        </div>
+
+                        <div class="results-actions">
+                            <button type="button" id="printButton" class="btn btn-outline-primary"><i class="bi bi-printer me-2"></i>Imprimir</button>
+                            <button type="button" id="resetButton" class="btn btn-outline-secondary"><i class="bi bi-arrow-clockwise me-2"></i>Reiniciar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="digital-signature-card glass-card">
+            <div class="card-body">
+                <h3 class="h5 mb-3"><i class="bi bi-vector-pen me-2"></i>Firma digital</h3>
+                <p class="text-muted small mb-3">Utilice el área de dibujo para incluir su firma digital en el reporte.</p>
+                <div class="signature-wrapper">
+                    <canvas id="signatureCanvas" class="signature-canvas" width="400" height="150" aria-label="Área de firma digital"></canvas>
+                    <div class="signature-controls">
+                        <button type="button" id="clearSignature" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-eraser me-1"></i>Borrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+                
+
+            <div id="interpretation" class="interpretation alert alert-dark" role="status">
+                Complete todos los ítems para obtener la interpretación clínica automatizada.
+            </div>
+
+            <div class="severity-container">
+                <p class="fw-medium text-secondary mb-2"><i class="bi bi-thermometer-half me-2"></i>Índice de severidad</p>
+                <div class="severity-progress">
+                    <div id="severityBar" class="progress-bar bg-success" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div class="glass-card mt-4">
+                <div class="card-body">
+                    <h3 class="card-title mb-3 d-flex align-items-center gap-2">
+                        <i class="bi bi-radar"></i>
+                        Perfil clínico por dominios
+                    </h3>
+                    <div class="chart-wrapper" style="position: relative; height: 360px;">
+                        <canvas id="radarChart" aria-label="Radar de dominios HAM-D" role="img"></canvas>
+                    </div>
+                    <p class="text-muted small mt-3 mb-0">
+                        Este radar compara la severidad relativa en los dominios principales: humor y cognición, sueño, actividad, ansiedad y síntomas somáticos.
+                    </p>
+                </div>
+            </div>
+
+            
+                <button type="button" class="action-btn btn-print" onclick="imprimirDocumento()">
+                    <i class="bi bi-printer"></i> Imprimir
+                </button>
+                
+            </div>
+
+            <div class="alert alert-info mt-4" role="note">
+                <i class="bi bi-info-circle me-2"></i>
+                La interpretación automática complementa el juicio clínico. Considere comorbilidades, evolución terapéutica y factores psicosociales antes de tomar decisiones.
+            </div>
+        </section>
+
+        <section id="profesional" class="glass-card section-block mb-4">
+            <div class="section-heading">
+                <div>
+                    <span class="section-badge">Sección 4</span>
+                    <h2 class="section-title mb-1"><i class="bi bi-person-check me-2"></i>Datos del profesional evaluador</h2>
+                    <p class="section-description">Registre la información del responsable de la evaluación para integrarla al reporte y facilitar la continuidad asistencial.</p>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label class="form-label fw-medium"><i class="bi bi-person-badge me-1"></i> Nombre completo</label>
+                    <input type="text" class="form-control" value="Dr. Mauricio Villamandos">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-medium"><i class="bi bi-award me-1"></i> Especialidad</label>
+                    <input type="text" class="form-control" value="Psiquiatría">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-medium"><i class="bi bi-card-text me-1"></i> Matrícula profesional</label>
+                    <input type="text" class="form-control" value="M.P.: 07489">
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label class="form-label fw-medium"><i class="bi bi-building me-1"></i> Institución / Consultorio</label>
+                    <input type="text" class="form-control" placeholder="Nombre de la institución o consultorio">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-medium"><i class="bi bi-telephone me-1"></i> Teléfono profesional</label>
+                    <input type="tel" class="form-control" placeholder="Ej: +54 376 5041832">
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-12">
+                    <label class="form-label fw-medium"><i class="bi bi-pencil-square me-1"></i> Observaciones del profesional</label>
+                    <textarea class="form-control" rows="3" placeholder="Plan terapéutico, coordinación interdisciplinaria, pautas de alarma para la familia..."></textarea>
+                </div>
+            </div>
+
+            <div class="signature-block text-center mt-5 pt-4 border-top">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="signature-area p-4 border border-2 border-dashed rounded">
+                            <p class="text-muted mb-2">Espacio para firma y sello profesional</p>
+                            <div class="signature-space" aria-hidden="true">
+                                <i class="bi bi-pen text-muted" style="font-size: 2rem;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-3 g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-medium"><i class="bi bi-calendar-date me-1"></i> Fecha de evaluación</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-medium"><i class="bi bi-geo-alt me-1"></i> Lugar</label>
+                        <input type="text" class="form-control" placeholder="Ciudad, provincia">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card section-block">
+            <div class="section-heading">
+                <div>
+                    <span class="section-badge">Sección 5</span>
+                    <h2 class="section-title mb-1"><i class="bi bi-shield-plus me-2"></i>Protocolos y recomendaciones</h2>
+                    <p class="section-description">Integre el resultado con la entrevista clínica completa, antecedentes psiquiátricos, factores de riesgo y red de apoyo del paciente.</p>
+                </div>
+            </div>
+
+            
+    </main>
+
+    <footer class="footer footer-professional" role="contentinfo">
+        <div class="footer-background-logo">
+            <img src="../assets/media/images/logo.png" alt="" class="footer-logo-bg" aria-hidden="true">
+        </div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="row align-items-center mb-3">
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <div class="footer-brand-box glass-card p-3">
+                            <div class="footer-brand d-flex align-items-center">
+                                <div class="footer-logo-wrapper me-3">
+                                    <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.&amp; C." class="footer-logo" style="width: 55px; height: 55px;">
+                                    <div class="logo-glow"></div>
+                                </div>
+                                <div class="footer-brand-text">
+                                    <h4 class="fw-bold text-white mb-1 gradient-text-footer">Psi.Co.Di.Na.M.&amp; C.</h4>
+                                    <p class="text-light-subtle small mb-1"><i class="bi bi-award text-primary me-1"></i>Dr. Mauricio Villamandos</p>
+                                    <p class="text-light-subtle small mb-0">Especialista en Psiquiatría</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-md-6 mb-3">
+                        <h6 class="fw-semibold text-white mb-2">Navegación</h6>
+                        <div class="footer-nav-compact d-flex flex-wrap gap-3">
+                            <a href="../index.html" class="footer-link-compact"><i class="bi bi-house-door me-1"></i>Inicio</a>
+                            <a href="../inspiration.html" class="footer-link-compact"><i class="bi bi-lightbulb me-1"></i>Inspiración</a>
+                            <a href="../cv.html" class="footer-link-compact"><i class="bi bi-person-badge me-1"></i>Currículum</a>
+                            <a href="../terms.html" class="footer-link-compact"><i class="bi bi-clipboard-check me-1"></i>Términos</a>
+                            <a href="../hcpe_index.html" class="footer-link-compact"><i class="bi bi-clipboard2-pulse me-1"></i>HCPE</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-12 mb-3">
+                        <h6 class="fw-semibold text-white mb-2">Contacto &amp; Redes</h6>
+                        <div class="footer-contact-social d-flex flex-wrap gap-2 align-items-center">
+                            <a href="mailto:infopsicodinamyc@gmail.com" class="social-icon-compact email" aria-label="Email" title="infopsicodinamyc@gmail.com"><i class="bi bi-envelope-fill"></i></a>
+                            <a href="https://wa.me/5493765041832" class="social-icon-compact whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3765041832" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>
+                            <a href="tel:+5493765041832" class="social-icon-compact phone" aria-label="Teléfono" title="Teléfono: +54 3765041832"><i class="bi bi-telephone-fill"></i></a>
+                            <div class="separator-compact"></div>
+                            <a href="https://www.youtube.com/@MauricioVillamandos" class="social-icon-compact youtube" aria-label="YouTube" title="Canal de YouTube" target="_blank" rel="noopener"><i class="bi bi-youtube"></i></a>
+                            <a href="https://linkedin.com/in/mauricio-villamandos" class="social-icon-compact linkedin" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+                            <a href="https://www.instagram.com/psicodinamyc" class="social-icon-compact instagram" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
+                            <a href="https://www.facebook.com/psicodinamyc" class="social-icon-compact facebook" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom-compact pt-3 border-top border-secondary border-opacity-25">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <p class="mb-0 text-light-subtle small">© 2025 Psi.Co.Di.Na.M.&amp; C. - Dr. Mauricio Villamandos. Todos los derechos reservados.</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <p class="mb-0 text-light-subtle small">Desarrollado con <i class="bi bi-heart-fill text-danger"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast-container" class="position-fixed top-0 end-0 p-3" style="z-index: 11;"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/mmse_demo.js"></script>
+    <script>
+        const fechaNacimientoInput = document.getElementById('fecha-nacimiento');
+        const edadOutput = document.getElementById('edad');
+
+        if (fechaNacimientoInput && edadOutput) {
+            fechaNacimientoInput.addEventListener('change', function () {
+                const value = this.value;
+                if (!value) {
+                    edadOutput.value = '';
+                    return;
+                }
+
+                const hoy = new Date();
+                const nacimiento = new Date(value);
+                let edadCalculada = hoy.getFullYear() - nacimiento.getFullYear();
+                const diferenciaMes = hoy.getMonth() - nacimiento.getMonth();
+
+                if (diferenciaMes < 0 || (diferenciaMes === 0 && hoy.getDate() < nacimiento.getDate())) {
+                    edadCalculada--;
+                }
+
+                edadOutput.value = edadCalculada >= 0 && Number.isFinite(edadCalculada) ? `${edadCalculada} años` : '';
+            });
+        }
+    </script>
+</body>
+</html>

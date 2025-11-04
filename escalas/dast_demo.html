@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Escala DAST-10 - Evaluación de Consumo de Drogas | Psi.Co.Di.Na.M.&amp; C.</title>
+    <meta name="description" content="Herramienta clínica digital para la escala DAST-10 con cálculo automático, interpretación y reporte listos para impresión.">
+    <meta name="keywords" content="DAST, consumo de drogas, adicciones, screening, psiquiatría, Mauricio Villamandos, HCPE, evaluación clínica">
+    <meta name="author" content="Dr. Mauricio Villamandos - Psi.Co.Di.Na.M.&amp; C.">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="es">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://maurix.github.io/psicodinamyc_se/escalas/dast_demo.html">
+    <meta property="og:title" content="Escala DAST-10 - Evaluación de Consumo de Drogas | Psi.Co.Di.Na.M.&amp; C.">
+    <meta property="og:description" content="Herramienta profesional para evaluar el riesgo por consumo de drogas con la escala DAST-10.">
+    <meta property="og:image" content="https://maurix.github.io/psicodinamyc_se/assets/media/images/logo.png">
+    <meta property="og:image:alt" content="Logo Psi.Co.Di.Na.M.&amp; C.">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="Psi.Co.Di.Na.M.&amp; C.">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://maurix.github.io/psicodinamyc_se/escalas/dast_demo.html">
+    <meta name="twitter:title" content="Escala DAST-10 - Psi.Co.Di.Na.M.&amp; C.">
+    <meta name="twitter:description" content="Aplicación demostrativa del cuestionario DAST con interpretación clínica automatizada.">
+    <meta name="twitter:image" content="https://maurix.github.io/psicodinamyc_se/assets/media/images/logo.png">
+
+    <link rel="icon" type="image/png" href="../assets/media/images/logo.png">
+    <link rel="apple-touch-icon" href="../assets/media/images/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="../assets/css/glassmorphism-lite.css" rel="stylesheet">
+    <link href="../assets/css/common-lite.css" rel="stylesheet">
+    <link href="../assets/css/dast_demo.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+</head>
+
+<body>
+    <div class="background-image" aria-hidden="true"></div>
+
+    <header class="header" role="banner">
+        <div class="header-content">
+            <div class="header-left">
+                <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.&amp; C." class="header-logo">
+                <div class="header-info">
+                    <h1 class="header-company fw-extra-bold letter-spacing-wide text-primary-enhanced mb-1">Psi.Co.Di.Na.M.&amp; C.</h1>
+                    <p class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced mb-0">Psiquiatría Convencional Dinámica Natural Metódica &amp; Científica</p>
+                    <p class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced mb-0">Dr. Mauricio Villamandos · Especialista en Psiquiatría</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-controls">
+                    <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema" title="Cambiar entre modo claro y oscuro">
+                        <i class="bi bi-sun-fill icon-hover icon-lg icon-accent" id="themeIcon"></i>
+                    </button>
+                </div>
+                <div class="header-webapp">
+                    <a href="../hcpe_index.html" class="webapp-link" aria-label="Historia Clínica Psiquiátrica Electrónica" title="HCPE - Historia Clínica Psiquiátrica Electrónica" target="_blank" rel="noopener">
+                        <i class="bi bi-clipboard2-pulse icon-hover icon-xl icon-info"></i>
+                        <span class="webapp-label">[HCPE]</span>
+                        <span class="webapp-badge">Sistema DEMO</span>
+                    </a>
+                </div>
+                <div class="header-social">
+                    <a href="mailto:infopsicodinamyc@gmail.com" class="social-link email" aria-label="Enviar email" title="infopsicodinamyc@gmail.com">
+                        <i class="bi bi-envelope-fill icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://wa.me/5493765041832" class="social-link whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3765041832" target="_blank" rel="noopener">
+                        <i class="bi bi-whatsapp icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="tel:+5493765041832" class="social-link phone" aria-label="Llamar" title="Teléfono: +54 3765041832">
+                        <i class="bi bi-telephone-fill icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@MauricioVillamandos" class="social-link youtube" aria-label="YouTube" title="Canal de YouTube" target="_blank" rel="noopener">
+                        <i class="bi bi-youtube icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/mauricio-villamandos" class="social-link linkedin" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
+                        <i class="bi bi-linkedin icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://www.instagram.com/psicodinamyc" class="social-link instagram" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener">
+                        <i class="bi bi-instagram icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://www.facebook.com/psicodinamyc" class="social-link facebook" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener">
+                        <i class="bi bi-facebook icon-hover icon-lg icon-primary"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="top-navigation-bar" role="navigation" aria-label="Navegación principal">
+            <div class="nav-links">
+                <a href="../index.html#main-content" class="nav-link">
+                    <i class="bi bi-house-door"></i> Inicio
+                </a>
+                <a href="../index.html#sobre-mi" class="nav-link">
+                    <i class="bi bi-person-lines-fill"></i> Sobre mí
+                </a>
+                <a href="../index.html#servicios" class="nav-link">
+                    <i class="bi bi-heart-pulse"></i> Servicios
+                </a>
+                <a href="../index.html#trastornos" class="nav-link">
+                    <i class="bi bi-clipboard2-data"></i> Trastornos
+                </a>
+                <a href="../index.html#ubicacion" class="nav-link">
+                    <i class="bi bi-geo-alt"></i> Ubicación
+                </a>
+                <a href="../inspiration.html" class="nav-link" target="_blank" rel="noopener">
+                    <i class="bi bi-lightbulb"></i> Inspiración
+                </a>
+                <a href="../cv.html" class="nav-link" target="_blank" rel="noopener">
+                    <i class="bi bi-person-badge"></i> Currículum &amp; Credenciales
+                </a>
+                <a href="../hcpe_index.html" class="nav-link" target="_blank" rel="noopener">
+                    <i class="bi bi-clipboard2-pulse"></i> HCPE
+                </a>
+                <a href="../terms.html" class="nav-link" target="_blank" rel="noopener">
+                    <i class="bi bi-clipboard-check"></i> Términos y Condiciones
+                </a>
+                <a href="dast_demo.html" class="nav-link active" aria-current="page">
+                    <i class="bi bi-bezier2"></i> DAST-10
+                </a>
+            </div>
+        </nav>
+
+        <nav class="glass-card scales-toolbar" role="navigation" aria-label="Instrumentos de evaluación">
+            <h2 class="scales-toolbar__title">Instrumentos de Evaluación Clínica</h2>
+            <div class="scales-toolbar__grid">
+                <button type="button" class="scale-chip" onclick="window.open('https://gonzalov85.github.io/Inventario-SCL-90-R/', '_blank')">
+                    <i class="fas fa-clipboard-list"></i> SCL-90-R
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('ham_d_demo.html', '_blank')">
+                    <i class="fas fa-brain"></i> HAM-D
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('moca_demo.html', '_blank')">
+                    <i class="fas fa-brain"></i> MoCA
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('mmse_demo.html', '_blank')">
+                    <i class="fas fa-brain"></i> MMSE
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('panss_demo.html', '_blank')">
+                    <i class="fas fa-brain"></i> PANSS
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('bprs_18_demo.html', '_blank')">
+                    <i class="fas fa-brain"></i> BPRS-18
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('whoqol_breef_demo.html', '_blank')">
+                    <i class="fas fa-heartbeat"></i> WHOQOL-BREEF
+                </button>
+                <button type="button" class="scale-chip active" aria-current="page">
+                    <i class="fas fa-prescription-bottle"></i> DAST-10
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('barrero_s_demo.html', '_blank')">
+                    <i class="fas fa-user-shield"></i> Barrero / S
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-5 main-content">
+        <section class="glass-card hero-card mb-4">
+            <div class="hero-card__body">
+                <div class="hero-card__header">
+                    <span class="hero-badge"><i class="bi bi-prescription2 me-2"></i>Screening de consumo</span>
+                    <h1 class="hero-card__title text-gradient">Cuestionario de Detección de Abuso de Drogas (DAST-10)</h1>
+                    <p class="hero-card__subtitle text-secondary">Integra la entrevista breve sobre consumo de sustancias con análisis automático, métricas visuales y recomendaciones clínicas.</p>
+                </div>
+                <div class="hero-card__meta">
+                    <span class="info-pill"><i class="bi bi-list-ol me-1"></i>10 ítems</span>
+                    <span class="info-pill"><i class="bi bi-graph-up-arrow me-1"></i>Escala 0 - 10 pts</span>
+                    <span class="info-pill"><i class="bi bi-clipboard-check me-1"></i>Cribado y seguimiento</span>
+                </div>
+            </div>
+            <div class="hero-card__aside">
+                <div class="hero-card__quote">
+                    <p class="mb-2"><i class="fas fa-quote-left me-2"></i>Utilice el DAST-10 para identificar tempranamente patrones de uso problemático, orientar intervenciones breves y decidir derivaciones especializadas.</p>
+                    <p class="mb-0 text-muted small">Basado en lineamientos NIDA y OMS. El cuestionario no reemplaza la historia clínica completa ni la evaluación diagnóstica formal.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="datos-generales" class="glass-card section-block mb-4">
+            <div class="section-heading">
+                <div>
+                    <span class="section-badge">Sección 1</span>
+                    <h2 class="section-title mb-1"><i class="bi bi-person-vcard me-2"></i>Ficha del paciente</h2>
+                    <p class="section-description">Los datos completados se incluyen automáticamente en el informe imprimible y se sincronizan con la HCPE demostrativa.</p>
+                </div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-medium" for="patientName"><i class="bi bi-person me-1"></i>Nombre</label>
+                    <input type="text" class="form-control glass-input" id="patientName" placeholder="Nombre y apellido">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-medium" for="patientDni"><i class="bi bi-card-text me-1"></i>DNI / ID</label>
+                    <input type="text" class="form-control glass-input" id="patientDni" placeholder="Número de documento">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-medium" for="patientDate"><i class="bi bi-calendar-event me-1"></i>Fecha de evaluación</label>
+                    <input type="date" class="form-control glass-input" id="patientDate">
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-medium" for="patientProfessional"><i class="bi bi-person-badge me-1"></i>Profesional responsable</label>
+                    <input type="text" class="form-control glass-input" id="patientProfessional" placeholder="Nombre del evaluador/a">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-medium" for="patientSetting"><i class="bi bi-geo-alt me-1"></i>Ámbito</label>
+                    <select class="form-select glass-input" id="patientSetting">
+                        <option value="">Seleccione...</option>
+                        <option value="consultorio">Consultorio</option>
+                        <option value="urgencia">Guardia / Urgencias</option>
+                        <option value="hospital-dia">Hospital de día</option>
+                        <option value="internacion">Internación</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section id="instrucciones" class="glass-card section-block mb-4">
+            <div class="section-heading">
+                <div>
+                    <span class="section-badge">Sección 2</span>
+                    <h2 class="section-title mb-1"><i class="bi bi-info-circle me-2"></i>Guía de administración</h2>
+                    <p class="section-description">Realice una entrevista breve centrada en hechos del último año. Registre la respuesta que mejor refleje la situación del paciente.</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <ul class="guidelines-list">
+                        <li>Explicar el objetivo del cuestionario y garantizar confidencialidad clínica.</li>
+                        <li>Registrar la respuesta afirmativa si hubo al menos un episodio durante los últimos 12 meses.</li>
+                        <li>Indagar con ejemplos concretos cuando el paciente dude o minimice el consumo.</li>
+                        <li>Complementar con historia médica, tratamientos previos y consumo de alcohol.</li>
+                    </ul>
+                </div>
+                <div class="col-lg-5">
+                    <div class="glass-subcard info-highlight">
+                        <h3 class="subcard-title"><i class="bi bi-lightning-charge me-2"></i>Puntaje y severidad</h3>
+                        <ul class="mb-0 small">
+                            <li>0 puntos · Zona I · Sin indicios de consumo problemático.</li>
+                            <li>1 - 2 puntos · Zona II · Riesgo bajo, educación preventiva.</li>
+                            <li>3 - 5 puntos · Zona III · Riesgo moderado, intervención breve.</li>
+                            <li>&ge; 6 puntos · Zona IV · Riesgo alto, evaluación especializada.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="progress-container glass-card no-print mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-clipboard-data"></i>
+                    <span class="fw-medium">Progreso del cuestionario</span>
+                </div>
+                <span class="badge bg-secondary-subtle text-secondary-emphasis" id="progressText">0/10</span>
+            </div>
+            <div class="progress" role="progressbar" aria-label="Progreso DAST">
+                <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <section id="evaluacion" class="assessment-section">
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <form id="dastForm" class="glass-card assessment-card" novalidate>
+                        <div class="assessment-card__header">
+                            <h2 class="h4 mb-1"><i class="bi bi-ui-checks-grid me-2"></i>Cuestionario DAST-10</h2>
+                            <p class="text-muted mb-0">Seleccione la respuesta que describa mejor la situación del paciente en los últimos 12 meses.</p>
+                        </div>
+                        <div class="question-grid">
+                            <article class="question-block" data-question="1">
+                                <header class="question-header">
+                                    <div class="question-meta">
+                                        <span class="question-index">Ítem 1</span>
+                                        <span class="question-hint">Sí = 1 · No = 0</span>
+                                    </div>
+                                    <h3 class="question-title">¿Ha consumido drogas distintas a las requeridas por razones médicas?</h3>
+                                </header>
+                                <div class="options-group">
+                                    <label class="option" for="q1-si">
+                                        <input type="radio" id="q1-si" name="q1" value="1" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">Sí</span>
+                                            <span class="option-score">1 punto</span>
+                                        </span>
+                                    </label>
+                                    <label class="option" for="q1-no">
+                                        <input type="radio" id="q1-no" name="q1" value="0" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">No</span>
+                                            <span class="option-score">0 puntos</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </article>
+
+                            <article class="question-block" data-question="2">
+                                <header class="question-header">
+                                    <div class="question-meta">
+                                        <span class="question-index">Ítem 2</span>
+                                        <span class="question-hint">Sí = 1 · No = 0</span>
+                                    </div>
+                                    <h3 class="question-title">¿Abusa de más de un tipo de droga en un mismo día?</h3>
+                                </header>
+                                <div class="options-group">
+                                    <label class="option" for="q2-si">
+                                        <input type="radio" id="q2-si" name="q2" value="1" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">Sí</span>
+                                            <span class="option-score">1 punto</span>
+                                        </span>
+                                    </label>
+                                    <label class="option" for="q2-no">
+                                        <input type="radio" id="q2-no" name="q2" value="0" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">No</span>
+                                            <span class="option-score">0 puntos</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </article>
+
+                            <article class="question-block" data-question="3">
+                                <header class="question-header">
+                                    <div class="question-meta">
+                                        <span class="question-index">Ítem 3</span>
+                                        <span class="question-hint">No = 1 · Sí = 0</span>
+                                    </div>
+                                    <h3 class="question-title">¿Es capaz de dejar de consumir drogas cuando lo desea?</h3>
+                                </header>
+                                <p class="question-note text-warning"><i class="bi bi-exclamation-diamond me-1"></i>Puntuación invertida: sume 1 punto solo cuando la respuesta sea «No».</p>
+                                <div class="options-group">
+                                    <label class="option" for="q3-si">
+                                        <input type="radio" id="q3-si" name="q3" value="0" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">Sí</span>
+                                            <span class="option-score">0 puntos</span>
+                                        </span>
+                                    </label>
+                                    <label class="option" for="q3-no">
+                                        <input type="radio" id="q3-no" name="q3" value="1" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">No</span>
+                                            <span class="option-score">1 punto</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </article>
+
+                            <article class="question-block" data-question="4">
+                                <header class="question-header">
+                                    <div class="question-meta">
+                                        <span class="question-index">Ítem 4</span>
+                                        <span class="question-hint">Sí = 1 · No = 0</span>
+                                    </div>
+                                    <h3 class="question-title">¿Ha tenido lagunas mentales o pérdidas de memoria como resultado del consumo de drogas?</h3>
+                                </header>
+                                <div class="options-group">
+                                    <label class="option" for="q4-si">
+                                        <input type="radio" id="q4-si" name="q4" value="1" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">Sí</span>
+                                            <span class="option-score">1 punto</span>
+                                        </span>
+                                    </label>
+                                    <label class="option" for="q4-no">
+                                        <input type="radio" id="q4-no" name="q4" value="0" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">No</span>
+                                            <span class="option-score">0 puntos</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </article>
+
+                            <article class="question-block" data-question="5">
+                                <header class="question-header">
+                                    <div class="question-meta">
+                                        <span class="question-index">Ítem 5</span>
+                                        <span class="question-hint">Sí = 1 · No = 0</span>
+                                    </div>
+                                    <h3 class="question-title">¿Sus familiares o amigos alguna vez se han preocupado o quejado por su consumo de drogas?</h3>
+                                </header>
+                                <div class="options-group">
+                                    <label class="option" for="q5-si">
+                                        <input type="radio" id="q5-si" name="q5" value="1" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">Sí</span>
+                                            <span class="option-score">1 punto</span>
+                                        </span>
+                                    </label>
+                                    <label class="option" for="q5-no">
+                                        <input type="radio" id="q5-no" name="q5" value="0" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">No</span>
+                                            <span class="option-score">0 puntos</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </article>
+
+                            <article class="question-block" data-question="6">
+                                <header class="question-header">
+                                    <div class="question-meta">
+                                        <span class="question-index">Ítem 6</span>
+                                        <span class="question-hint">Sí = 1 · No = 0</span>
+                                    </div>
+                                    <h3 class="question-title">¿Ha tenido problemas financieros como resultado de su consumo de drogas?</h3>
+                                </header>
+                                <div class="options-group">
+                                    <label class="option" for="q6-si">
+                                        <input type="radio" id="q6-si" name="q6" value="1" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">Sí</span>
+                                            <span class="option-score">1 punto</span>
+                                        </span>
+                                    </label>
+                                    <label class="option" for="q6-no">
+                                        <input type="radio" id="q6-no" name="q6" value="0" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">No</span>
+                                            <span class="option-score">0 puntos</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </article>
+
+                            <article class="question-block" data-question="7">
+                                <header class="question-header">
+                                    <div class="question-meta">
+                                        <span class="question-index">Ítem 7</span>
+                                        <span class="question-hint">Sí = 1 · No = 0</span>
+                                    </div>
+                                    <h3 class="question-title">¿Ha intentado alguna vez reducir o dejar el consumo de drogas y no lo ha logrado?</h3>
+                                </header>
+                                <div class="options-group">
+                                    <label class="option" for="q7-si">
+                                        <input type="radio" id="q7-si" name="q7" value="1" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">Sí</span>
+                                            <span class="option-score">1 punto</span>
+                                        </span>
+                                    </label>
+                                    <label class="option" for="q7-no">
+                                        <input type="radio" id="q7-no" name="q7" value="0" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">No</span>
+                                            <span class="option-score">0 puntos</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </article>
+
+                            <article class="question-block" data-question="8">
+                                <header class="question-header">
+                                    <div class="question-meta">
+                                        <span class="question-index">Ítem 8</span>
+                                        <span class="question-hint">Sí = 1 · No = 0</span>
+                                    </div>
+                                    <h3 class="question-title">¿Ha consumido drogas por vía intravenosa?</h3>
+                                </header>
+                                <p class="question-note text-muted small"><i class="bi bi-info-circle me-1"></i>Incluye cualquier sustancia administrada con jeringa fuera de indicaciones médicas.</p>
+                                <div class="options-group">
+                                    <label class="option" for="q8-si">
+                                        <input type="radio" id="q8-si" name="q8" value="1" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">Sí</span>
+                                            <span class="option-score">1 punto</span>
+                                        </span>
+                                    </label>
+                                    <label class="option" for="q8-no">
+                                        <input type="radio" id="q8-no" name="q8" value="0" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">No</span>
+                                            <span class="option-score">0 puntos</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </article>
+
+                            <article class="question-block" data-question="9">
+                                <header class="question-header">
+                                    <div class="question-meta">
+                                        <span class="question-index">Ítem 9</span>
+                                        <span class="question-hint">Sí = 1 · No = 0</span>
+                                    </div>
+                                    <h3 class="question-title">¿Ha tenido síntomas de abstinencia cuando ha dejado de consumir drogas?</h3>
+                                </header>
+                                <div class="options-group">
+                                    <label class="option" for="q9-si">
+                                        <input type="radio" id="q9-si" name="q9" value="1" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">Sí</span>
+                                            <span class="option-score">1 punto</span>
+                                        </span>
+                                    </label>
+                                    <label class="option" for="q9-no">
+                                        <input type="radio" id="q9-no" name="q9" value="0" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">No</span>
+                                            <span class="option-score">0 puntos</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </article>
+
+                            <article class="question-block" data-question="10">
+                                <header class="question-header">
+                                    <div class="question-meta">
+                                        <span class="question-index">Ítem 10</span>
+                                        <span class="question-hint">Sí = 1 · No = 0</span>
+                                    </div>
+                                    <h3 class="question-title">¿Ha tenido problemas legales relacionados con su consumo de drogas?</h3>
+                                </header>
+                                <div class="options-group">
+                                    <label class="option" for="q10-si">
+                                        <input type="radio" id="q10-si" name="q10" value="1" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">Sí</span>
+                                            <span class="option-score">1 punto</span>
+                                        </span>
+                                    </label>
+                                    <label class="option" for="q10-no">
+                                        <input type="radio" id="q10-no" name="q10" value="0" class="option-input">
+                                        <span class="option-content">
+                                            <span class="option-text">No</span>
+                                            <span class="option-score">0 puntos</span>
+                                        </span>
+                                    </label>
+                                </div>
+                            </article>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="col-lg-4">
+                    <aside class="glass-card results-panel sticky-lg-top" id="resultsPanel">
+                        <div class="results-panel__header d-flex justify-content-between align-items-center">
+                            <h2 class="results-title mb-0"><i class="bi bi-activity me-2"></i>Resultados DAST</h2>
+                            <span id="severityBadge" class="severity-badge severity-none">Sin riesgo</span>
+                        </div>
+                        <div class="score-summary">
+                            <span class="score-label text-muted">Puntuación total</span>
+                            <span id="dastScore" class="score-value">0</span>
+                        </div>
+                        <div class="trend-badges">
+                            <span class="trend-pill" id="answeredCount">0 respondidas</span>
+                            <span class="trend-pill" id="pendingCount">10 pendientes</span>
+                        </div>
+
+                        <div class="interpretation-block glass-subcard">
+                            <h3 class="subcard-title mb-3"><i class="bi bi-bullseye me-2"></i>Interpretación clínica</h3>
+                            <p id="interpretationText" class="text-muted mb-3">Complete el cuestionario para generar la interpretación automática.</p>
+                            <div id="risk-level-0" class="risk-level risk-none d-none">
+                                <strong>Zona I · Sin riesgo</strong>
+                                <p class="mb-0 small">Consumo experimental o ausente. Mantener educación preventiva.</p>
+                            </div>
+                            <div id="risk-level-1" class="risk-level risk-low d-none">
+                                <strong>Zona II · Riesgo bajo</strong>
+                                <p class="mb-0 small">Uso ocasional con potencial de impacto. Reforzar motivación al cambio.</p>
+                            </div>
+                            <div id="risk-level-2" class="risk-level risk-moderate d-none">
+                                <strong>Zona III · Riesgo moderado</strong>
+                                <p class="mb-0 small">Probable trastorno leve-moderado. Recomendar intervención breve estructurada.</p>
+                            </div>
+                            <div id="risk-level-3" class="risk-level risk-high d-none">
+                                <strong>Zona IV · Riesgo alto</strong>
+                                <p class="mb-0 small">Alta probabilidad de trastorno grave. Requiere evaluación especializada urgente.</p>
+                            </div>
+                        </div>
+
+                        <div class="action-block glass-subcard">
+                            <h3 class="subcard-title mb-3"><i class="bi bi-compass me-2"></i>Sugerencia inicial</h3>
+                            <p id="actionText" class="text-muted mb-3">La recomendación aparecerá según la puntuación obtenida.</p>
+                            <div id="action-0" class="action-level d-none">
+                                <ul class="list-unstyled mb-0 small">
+                                    <li><i class="bi bi-check2-circle me-1 text-success"></i>Reforzar hábitos saludables y monitorear en controles futuros.</li>
+                                </ul>
+                            </div>
+                            <div id="action-1" class="action-level d-none">
+                                <ul class="list-unstyled mb-0 small">
+                                    <li><i class="bi bi-chat-dots me-1 text-warning"></i>Realizar intervención breve basada en entrevista motivacional.</li>
+                                    <li><i class="bi bi-journal-medical me-1 text-warning"></i>Proporcionar material educativo y concertar reevaluación.</li>
+                                </ul>
+                            </div>
+                            <div id="action-2" class="action-level d-none">
+                                <ul class="list-unstyled mb-0 small">
+                                    <li><i class="bi bi-people me-1 text-danger"></i>Planificar derivación a tratamiento especializado y seguimiento conjunto.</li>
+                                    <li><i class="bi bi-calendar2-check me-1 text-danger"></i>Monitorear síntomas de abstinencia y comorbilidades.</li>
+                                </ul>
+                            </div>
+                            <div id="action-3" class="action-level d-none">
+                                <ul class="list-unstyled mb-0 small">
+                                    <li><i class="bi bi-hospital me-1 text-danger"></i>Evaluación integral inmediata por equipo interdisciplinario.</li>
+                                    <li><i class="bi bi-shield-exclamation me-1 text-danger"></i>Diseñar plan de seguridad y considerar dispositivos de mayor complejidad.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="chart-wrapper glass-subcard">
+                            <h3 class="subcard-title mb-3"><i class="bi bi-graph-up"></i>Visualización de riesgo</h3>
+                            <div class="chart-container">
+                                <canvas id="dastChart"></canvas>
+                            </div>
+                            <p class="chart-hint text-muted small mt-2 mb-0">El color del gráfico se adapta al tema activo para maximizar el contraste.</p>
+                        </div>
+
+                        <div class="button-group">
+                            <button type="button" id="printButton" class="btn btn-primary w-100">
+                                <i class="bi bi-printer-fill me-1"></i>Imprimir o guardar PDF
+                            </button>
+                            <button type="button" id="resetButton" class="btn btn-outline-light w-100">
+                                <i class="bi bi-arrow-counterclockwise me-1"></i>Reiniciar cuestionario
+                            </button>
+                        </div>
+
+                        <p class="disclaimer small text-muted text-center mt-3 mb-0">Uso demostrativo. Correlacionar con evaluación clínica integral y criterios DSM-5 / ICD-10.</p>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card reference-card no-print mt-4">
+            <div class="section-heading">
+                <div>
+                    <span class="section-badge">Sección 3</span>
+                    <h2 class="section-title mb-1"><i class="bi bi-bookmark-heart me-2"></i>Recomendaciones complementarias</h2>
+                    <p class="section-description mb-0">Combine el resultado con la entrevista clínica, antecedentes familiares y comorbilidades.</p>
+                </div>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="glass-subcard">
+                        <h3 class="subcard-title"><i class="bi bi-person-raised-hand me-2"></i>Seguimiento inmediato</h3>
+                        <ul class="small mb-0">
+                            <li>Registrar consumo de alcohol y tabaco para un abordaje integral.</li>
+                            <li>Evaluar motivación al cambio usando técnicas de entrevista motivacional.</li>
+                            <li>Considerar pruebas toxicológicas cuando el contexto clínico lo requiera.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-subcard">
+                        <h3 class="subcard-title"><i class="bi bi-diagram-3 me-2"></i>Articulación con red</h3>
+                        <ul class="small mb-0">
+                            <li>Coordinar derivaciones con dispositivos comunitarios y programas de reducción de daños.</li>
+                            <li>Involucrar a la familia o referentes afectivos cuando exista consentimiento informado.</li>
+                            <li>Documentar el plan terapéutico en la HCPE para asegurar continuidad asistencial.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <section class="print-sheet d-print-block">
+        <div class="container">
+            <div class="print-sheet__header">
+                <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.&amp; C." class="print-logo">
+                <div>
+                    <h2 class="mb-1">DAST-10 · Reporte Clínico</h2>
+                    <p class="mb-0 small">Psi.Co.Di.Na.M.&amp; C. · Dr. Mauricio Villamandos · Especialista en Psiquiatría</p>
+                </div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <p class="mb-1"><strong>Paciente:</strong> <span id="printName">________________</span></p>
+                    <p class="mb-1"><strong>DNI / ID:</strong> <span id="printDni">________________</span></p>
+                </div>
+                <div class="col-md-4">
+                    <p class="mb-1"><strong>Fecha:</strong> <span id="printDate">__/__/____</span></p>
+                    <p class="mb-1"><strong>Ámbito:</strong> <span id="printSetting">________________</span></p>
+                </div>
+                <div class="col-md-4">
+                    <p class="mb-1"><strong>Profesional:</strong> <span id="printProfessional">________________</span></p>
+                    <p class="mb-1"><strong>Puntuación DAST:</strong> <span id="printScore">0</span></p>
+                    <p class="mb-1"><strong>Severidad:</strong> <span id="printSeverity">Sin riesgo</span></p>
+                </div>
+            </div>
+            <div class="print-interpretation mb-3">
+                <p class="mb-1"><strong>Interpretación resumida:</strong></p>
+                <p id="printInterpretation" class="mb-0">Complete el cuestionario para generar la interpretación.</p>
+            </div>
+            <div class="signature-block mt-4">
+                <div class="signature-line"></div>
+                <p class="small mb-0">Firma profesional</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer footer-professional" role="contentinfo">
+        <div class="footer-background-logo">
+            <img src="../assets/media/images/logo.png" alt="" class="footer-logo-bg" aria-hidden="true">
+        </div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="row align-items-center mb-3">
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <div class="footer-brand-box glass-card p-3">
+                            <div class="footer-brand d-flex align-items-center">
+                                <div class="footer-logo-wrapper me-3">
+                                    <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.&amp; C." class="footer-logo" style="width: 55px; height: 55px;">
+                                    <div class="logo-glow"></div>
+                                </div>
+                                <div class="footer-brand-text">
+                                    <h4 class="fw-bold text-white mb-1 gradient-text-footer">Psi.Co.Di.Na.M.&amp; C.</h4>
+                                    <p class="text-light-subtle small mb-1"><i class="bi bi-award text-primary me-1"></i>Dr. Mauricio Villamandos</p>
+                                    <p class="text-light-subtle small mb-0">Especialista en Psiquiatría</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-md-6 mb-3">
+                        <h6 class="fw-semibold text-white mb-2">Navegación</h6>
+                        <div class="footer-nav-compact d-flex flex-wrap gap-3">
+                            <a href="../index.html" class="footer-link-compact"><i class="bi bi-house-door me-1"></i>Inicio</a>
+                            <a href="../inspiration.html" class="footer-link-compact"><i class="bi bi-lightbulb me-1"></i>Inspiración</a>
+                            <a href="../cv.html" class="footer-link-compact"><i class="bi bi-person-badge me-1"></i>Currículum</a>
+                            <a href="../terms.html" class="footer-link-compact"><i class="bi bi-clipboard-check me-1"></i>Términos</a>
+                            <a href="../hcpe_index.html" class="footer-link-compact"><i class="bi bi-clipboard2-pulse me-1"></i>HCPE</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-12 mb-3">
+                        <h6 class="fw-semibold text-white mb-2">Contacto &amp; Redes</h6>
+                        <div class="footer-contact-social d-flex flex-wrap gap-2 align-items-center">
+                            <a href="mailto:infopsicodinamyc@gmail.com" class="social-icon-compact email" aria-label="Email" title="infopsicodinamyc@gmail.com"><i class="bi bi-envelope-fill"></i></a>
+                            <a href="https://wa.me/5493765041832" class="social-icon-compact whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3765041832" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>
+                            <a href="tel:+5493765041832" class="social-icon-compact phone" aria-label="Teléfono" title="Teléfono: +54 3765041832"><i class="bi bi-telephone-fill"></i></a>
+                            <div class="separator-compact"></div>
+                            <a href="https://www.youtube.com/@MauricioVillamandos" class="social-icon-compact youtube" aria-label="YouTube" title="Canal de YouTube" target="_blank" rel="noopener"><i class="bi bi-youtube"></i></a>
+                            <a href="https://linkedin.com/in/mauricio-villamandos" class="social-icon-compact linkedin" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+                            <a href="https://www.instagram.com/psicodinamyc" class="social-icon-compact instagram" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
+                            <a href="https://www.facebook.com/psicodinamyc" class="social-icon-compact facebook" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom-compact pt-3 border-top border-secondary border-opacity-25">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <p class="mb-0 text-light-subtle small">© 2025 Psi.Co.Di.Na.M.&amp; C. - Dr. Mauricio Villamandos. Todos los derechos reservados.</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <p class="mb-0 text-light-subtle small">Desarrollado con <i class="bi bi-heart-fill text-danger"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast-container" class="position-fixed top-0 end-0 p-3" style="z-index: 11;"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/dast_demo.js"></script>
+</body>
+</html>

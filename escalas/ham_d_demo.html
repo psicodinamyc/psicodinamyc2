@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escala HAM-D - Evaluación de Depresión | Psi.Co.Di.Na.M.& C.</title>
+    <meta name="description" content="Aplicación clínica demostrativa de la escala de depresión de Hamilton con interpretación automática y análisis visual.">
+    <meta name="keywords" content="psiquiatría, depresión, escala HAM-D, Hamilton, evaluación clínica, Mauricio Villamandos, salud mental, HCPE">
+    <meta name="author" content="Dr. Mauricio Villamandos - Psi.Co.Di.Na.M.& C.">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="es">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://maurix.github.io/psicodinamyc_se/escalas/ham_d_demo.html">
+    <meta property="og:title" content="Escala HAM-D - Evaluación de Depresión | Psi.Co.Di.Na.M.& C.">
+    <meta property="og:description" content="Herramienta profesional basada en la escala de depresión de Hamilton con resultados automáticos y radar clínico.">
+    <meta property="og:image" content="https://maurix.github.io/psicodinamyc_se/assets/media/images/logo.png">
+    <meta property="og:image:alt" content="Logo Psi.Co.Di.Na.M.& C.">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="Psi.Co.Di.Na.M.& C.">
+    <meta property="og:see_also" content="https://www.instagram.com/psicodinamyc/">
+    <meta property="og:see_also" content="https://www.linkedin.com/in/mauricio-villamandos/">
+    <meta property="og:see_also" content="https://www.youtube.com/@MauricioVillamandos">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://maurix.github.io/psicodinamyc_se/escalas/ham_d_demo.html">
+    <meta name="twitter:title" content="Escala HAM-D - Psi.Co.Di.Na.M.& C.">
+    <meta name="twitter:description" content="Evaluación clínica demostrativa de la escala de Hamilton con interpretación automatizada.">
+    <meta name="twitter:image" content="https://maurix.github.io/psicodinamyc_se/assets/media/images/logo.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="../assets/media/images/logo.png">
+    <link rel="apple-touch-icon" href="../assets/media/images/logo.png">
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+    <!-- Stylesheets -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link href="../assets/css/glassmorphism-lite.css" rel="stylesheet">
+    <link href="../assets/css/common-lite.css" rel="stylesheet">
+    <link href="../assets/css/ham_d_demo.css" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+
+    <!-- JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MedicalWebPage",
+      "name": "Escala HAM-D - Evaluación de Depresión",
+      "description": "Aplicación clínica demostrativa de la escala de depresión de Hamilton desarrollada por el Dr. Mauricio Villamandos.",
+      "url": "https://maurix.github.io/psicodinamyc_se/escalas/ham_d_demo.html",
+      "author": {
+        "@type": "Person",
+        "name": "Dr. Mauricio Villamandos",
+        "jobTitle": "Médico Especialista en Psiquiatría",
+        "email": "drmvillamandos@gmail.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Psi.Co.Di.Na.M.& C.",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://maurix.github.io/psicodinamyc_se/assets/media/images/logo.png"
+        }
+      }
+    }
+    </script>
+</head>
+
+<body>
+    <div class="background-image" aria-hidden="true"></div>
+
+    <header class="header" role="banner">
+        <div class="header-content">
+            <div class="header-left">
+                <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="header-logo">
+                <div class="header-info">
+                    <h1 class="header-company fw-extra-bold letter-spacing-wide text-primary-enhanced mb-1">Psi.Co.Di.Na.M.& C.</h1>
+                    <p class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced mb-0">Psiquiatría Convencional Dinámica Natural Metódica & Científica</p>
+                    <p class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced mb-0">Dr. Mauricio Villamandos · Especialista en Psiquiatría</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="header-controls">
+                    <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema" title="Cambiar entre modo claro y oscuro">
+                        <i class="bi bi-sun-fill icon-hover icon-lg icon-accent" id="themeIcon"></i>
+                    </button>
+                </div>
+                <div class="header-webapp">
+                    <a href="../hcpe_index.html" class="webapp-link" aria-label="Historia Clínica Psiquiátrica Electrónica" title="HCPE - Historia Clínica Psiquiátrica Electrónica" target="_blank" rel="noopener">
+                        <i class="bi bi-clipboard2-pulse icon-hover icon-xl icon-info"></i>
+                        <span class="webapp-label">[HCPE]</span>
+                        <span class="webapp-badge">Sistema DEMO</span>
+                    </a>
+                </div>
+                <div class="header-social">
+                    <a href="mailto:infopsicodinamyc@gmail.com" class="social-link email" aria-label="Enviar email" title="infopsicodinamyc@gmail.com">
+                        <i class="bi bi-envelope-fill icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://wa.me/5493765041832" class="social-link whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3765041832" target="_blank" rel="noopener">
+                        <i class="bi bi-whatsapp icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="tel:+5493765041832" class="social-link phone" aria-label="Llamar" title="Teléfono: +54 3765041832">
+                        <i class="bi bi-telephone-fill icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://www.youtube.com/@MauricioVillamandos" class="social-link youtube" aria-label="YouTube" title="Canal de YouTube" target="_blank" rel="noopener">
+                        <i class="bi bi-youtube icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/mauricio-villamandos" class="social-link linkedin" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
+                        <i class="bi bi-linkedin icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://www.instagram.com/psicodinamyc" class="social-link instagram" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener">
+                        <i class="bi bi-instagram icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://www.facebook.com/psicodinamyc" class="social-link facebook" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener">
+                        <i class="bi bi-facebook icon-hover icon-lg icon-primary"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <nav class="top-navigation-bar" role="navigation" aria-label="Navegación principal">
+            <div class="nav-links">
+                <a href="../index.html#main-content" class="nav-link">
+                    <i class="bi bi-house-door"></i> Inicio
+                </a>
+                <a href="../index.html#sobre-mi" class="nav-link">
+                    <i class="bi bi-person-lines-fill"></i> Sobre mí
+                </a>
+                <a href="../index.html#servicios" class="nav-link">
+                    <i class="bi bi-heart-pulse"></i> Servicios
+                </a>
+                <a href="../index.html#trastornos" class="nav-link">
+                    <i class="bi bi-clipboard2-data"></i> Trastornos
+                </a>
+                <a href="../index.html#ubicacion" class="nav-link">
+                    <i class="bi bi-geo-alt"></i> Ubicación
+                </a>
+                <a href="../inspiration.html" class="nav-link" target="_blank" rel="noopener">
+                    <i class="bi bi-lightbulb"></i> Inspiración
+                </a>
+                <a href="../cv.html" class="nav-link" target="_blank" rel="noopener">
+                    <i class="bi bi-person-badge"></i> Currículum & Credenciales
+                </a>
+                <a href="../hcpe_index.html" class="nav-link" target="_blank" rel="noopener">
+                    <i class="bi bi-clipboard2-pulse"></i> HCPE
+                </a>
+                <a href="../terms.html" class="nav-link" target="_blank" rel="noopener">
+                    <i class="bi bi-clipboard-check"></i> Términos y Condiciones
+                </a>
+                <a href="ham_d_demo.html" class="nav-link active" aria-current="page">
+                    <i class="bi bi-activity"></i> HAM-D
+                </a>
+            </div>
+        </nav>
+
+        <nav class="glass-card scales-toolbar" role="navigation" aria-label="Instrumentos de evaluación">
+            <h2 class="scales-toolbar__title">Instrumentos de Evaluación Clínica</h2>
+            <div class="scales-toolbar__grid">
+                <button type="button" class="scale-chip" onclick="window.open('https://gonzalov85.github.io/Inventario-SCL-90-R/', '_blank')">
+                    <i class="fas fa-clipboard-list"></i> SCL-90-R
+                </button>
+                <button type="button" class="scale-chip active" aria-current="page">
+                    <i class="fas fa-brain"></i> HAM-D
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('moca_demo.html', '_blank')">
+                    <i class="fas fa-brain"></i> MoCA
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('mmse_demo.html', '_blank')">
+                    <i class="fas fa-brain"></i> MMSE
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('panss_demo.html', '_blank')">
+                    <i class="fas fa-brain"></i> PANSS
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('bprs_18_demo.html', '_blank')">
+                    <i class="fas fa-brain"></i> BPRS-18
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('whoqol_breef_demo.html', '_blank')">
+                    <i class="fas fa-heartbeat"></i> WHOQOL-BREEF
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('dast_demo.html', '_blank')">
+                    <i class="fas fa-prescription-bottle-alt"></i> DAST-10
+                </button>
+                <button type="button" class="scale-chip" onclick="window.open('barrero_s_demo.html', '_blank')">
+                    <i class="fas fa-user-shield"></i> Barrero / S
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-5 main-content">
+        <section class="glass-card hero-card mb-4">
+            <div class="hero-card__body">
+                <div class="hero-card__header">
+                    <span class="hero-badge"><i class="bi bi-activity me-2"></i>Evaluación de depresión</span>
+                    <h1 class="hero-card__title text-gradient">Escala de Depresión de Hamilton (HAM-D)</h1>
+                    <p class="hero-card__subtitle text-secondary">Integra los 17 ítems clásicos con seguimiento del progreso, interpretación automática y análisis por dominios mediante radar clínico.</p>
+                </div>
+                <div class="hero-card__meta">
+                    <span class="info-pill"><i class="bi bi-list-ol me-1"></i>17 ítems</span>
+                    <span class="info-pill"><i class="bi bi-graph-up-arrow me-1"></i>Escala 0 - 52 pts</span>
+                    <span class="info-pill"><i class="bi bi-clipboard-pulse me-1"></i>Alertas ≥ 18 pts</span>
+                </div>
+            </div>
+            <div class="hero-card__aside">
+                <div class="hero-card__quote">
+                    <p class="mb-2"><i class="fas fa-quote-left me-2"></i>Utilice la HAM-D para cuantificar la severidad de síntomas depresivos, evaluar la respuesta terapéutica y documentar decisiones clínicas. Complementa, no reemplaza, la entrevista psiquiátrica completa.</p>
+                    <p class="mb-0 text-muted small">Versión abreviada recomendada por el Instituto Nacional de Salud Mental (NIMH). Asegure una administración estandarizada para garantizar la confiabilidad interevaluador.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="datos-generales" class="glass-card section-block mb-4">
+            <div class="section-heading">
+                <div>
+                    <span class="section-badge">Sección 1</span>
+                    <h2 class="section-title mb-1"><i class="bi bi-person-circle me-2"></i>Datos generales del paciente</h2>
+                    <p class="section-description">Complete la ficha de identificación para incorporar la información al reporte impreso y facilitar el seguimiento clínico.</p>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-geo-alt me-1"></i> Lugar de evaluación</label>
+                    <input type="text" class="form-control" placeholder="Consultorio, hospital, domicilio">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-calendar-date me-1"></i> Fecha</label>
+                    <input type="date" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-laptop me-1"></i> Modalidad</label>
+                    <select class="form-control">
+                        <option value="">Seleccione...</option>
+                        <option value="presencial">Presencial</option>
+                        <option value="virtual">Teleconsulta</option>
+                        <option value="domicilio">Domicilio</option>
+                        <option value="urgencia">Guardia / Urgencia</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-hash me-1"></i> Código paciente</label>
+                    <input type="text" class="form-control" placeholder="Identificador interno">
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-person me-1"></i> Nombre</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-person me-1"></i> Apellido</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-card-text me-1"></i> DNI</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-flag me-1"></i> Nacionalidad</label>
+                    <select class="form-control">
+                        <option value="">Seleccione...</option>
+                        <option value="Argentina">Argentina</option>
+                        <option value="Paraguay">Paraguay</option>
+                        <option value="Brasil">Brasil</option>
+                        <option value="Uruguay">Uruguay</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-gender-ambiguous me-1"></i> Sexo / género</label>
+                    <select class="form-control">
+                        <option value="">Seleccione...</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="femenino">Femenino</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-calendar-event me-1"></i> Fecha de nacimiento</label>
+                    <input type="date" class="form-control" id="fecha-nacimiento">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-hourglass me-1"></i> Edad actual</label>
+                    <input type="text" class="form-control" id="edad" readonly>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-heart me-1"></i> Estado civil</label>
+                    <select class="form-control">
+                        <option value="">Seleccione...</option>
+                        <option value="soltero">Soltero/a</option>
+                        <option value="casado">Casado/a</option>
+                        <option value="viudo">Viudo/a</option>
+                        <option value="divorciado">Divorciado/a</option>
+                        <option value="concubinato">Concubinato</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label class="form-label fw-medium"><i class="bi bi-house me-1"></i> Domicilio</label>
+                    <input type="text" class="form-control" placeholder="Calle, número, localidad">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label fw-medium"><i class="bi bi-mailbox me-1"></i> Código postal</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-phone me-1"></i> Teléfono</label>
+                    <input type="tel" class="form-control" placeholder="Ej: +54 376 0000000">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-envelope me-1"></i> Email</label>
+                    <input type="email" class="form-control" placeholder="correo@ejemplo.com">
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-briefcase me-1"></i> Ocupación</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-mortarboard me-1"></i> Escolaridad</label>
+                    <select class="form-control">
+                        <option value="">Seleccione...</option>
+                        <option value="primario">Primario</option>
+                        <option value="secundario">Secundario</option>
+                        <option value="terciario">Terciario</option>
+                        <option value="universitario">Universitario</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-heart-pulse me-1"></i> Obra social</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-person-badge me-1"></i> Nº de afiliado</label>
+                    <input type="text" class="form-control">
+                </div>
+            </div>
+
+            <div class="row g-3 mt-4">
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-people me-1"></i> Referente 1</label>
+                    <input type="text" class="form-control" placeholder="Nombre y apellido">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-telephone me-1"></i> Contacto</label>
+                    <input type="tel" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-person-hearts me-1"></i> Relación</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-medium"><i class="bi bi-person-check me-1"></i> Psicólogo/a tratante</label>
+                    <input type="text" class="form-control" placeholder="Nombre y apellido">
+                </div>
+            </div>
+        </section>
+
+        <div class="progress-container glass-card no-print">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-clipboard-data"></i>
+                    <span class="fw-medium">Progreso de la escala</span>
+                </div>
+                <span class="badge bg-secondary-subtle text-secondary-emphasis" id="progressText">0/17</span>
+            </div>
+            <div class="progress" role="progressbar" aria-label="Progreso HAM-D">
+                <div id="progressBar" class="progress-bar" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <section id="instrucciones" class="glass-card section-block mb-4">
+            <div class="section-heading">
+                <div>
+                    <span class="section-badge">Sección 2</span>
+                    <h2 class="section-title mb-1"><i class="bi bi-info-circle me-2"></i>Guía de administración</h2>
+                    <p class="section-description">Siga las indicaciones para garantizar una administración estandarizada. Cada ítem evalúa manifestaciones clínicas específicas de la depresión.</p>
+                </div>
+            </div>
+
+            <div class="alert alert-info alert-enhanced" role="note">
+                <h3 class="alert-heading d-flex align-items-center mb-2">
+                    <i class="bi bi-journal-text me-2"></i>
+                    Estilo de entrevista sugerido
+                </h3>
+                <p class="mb-1">Combina observación clínica y preguntas abiertas. Verifique consistencia entre discurso y conducta. Califique tomando en cuenta la última semana y la gravedad máxima alcanzada.</p>
+                <p class="mb-0"><strong>Nota:</strong> Ítems 1-13 puntúan 0-4; ítems 14-17 puntúan 0-2. La puntuación total oscila entre 0 y 52.</p>
+            </div>
+
+            <div class="mb-3">
+                <label for="observaciones-generales" class="professional-label">
+                    <i class="label-icon bi bi-pencil-square"></i>
+                    Observaciones iniciales (opcional)
+                </label>
+                <textarea class="form-control form-control-professional" id="observaciones-generales" rows="3" placeholder="Estado afectivo, conducta observada, factores contextuales relevantes..."></textarea>
+            </div>
+        </section>
+
+        <section id="escala-ham-d" class="glass-card section-block mb-4">
+            <div class="section-heading">
+                <div>
+                    <span class="section-badge">Sección 3</span>
+                    <h2 class="section-title mb-1"><i class="bi bi-check2-square me-2"></i>Escala HAM-D</h2>
+                    <p class="section-description">Complete cada ítem seleccionando la opción que mejor describa el estado del paciente en la última semana.</p>
+                </div>
+            </div>
+
+            <form id="hamiltonForm" class="ham-d-form" novalidate>
+                <!-- Ítem 1 -->
+                <div class="item animate__animated animate__fadeInUp" id="item-1">
+                    <h3 class="item-title"><i class="bi bi-emoji-frown"></i>1. Estado de ánimo depresivo</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="item1" value="0">
+                            <span class="option-text">Ausente</span>
+                            <span class="option-score">0 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item1" value="1">
+                            <span class="option-text">Estos sentimientos aparecen si se les pregunta</span>
+                            <span class="option-score">1 pt</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item1" value="2">
+                            <span class="option-text">Se expresan verbalmente de manera espontánea</span>
+                            <span class="option-score">2 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item1" value="3">
+                            <span class="option-text">Se comunica el humor depresivo no verbalmente (por ejemplo, tono de voz, postura)</span>
+                            <span class="option-score">3 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item1" value="4">
+                            <span class="option-text">El paciente se siente deprimido todo el tiempo y no puede reponerse</span>
+                            <span class="option-score">4 pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Ítem 2 -->
+                <div class="item animate__animated animate__fadeInUp" id="item-2">
+                    <h3 class="item-title"><i class="bi bi-emoji-dizzy"></i>2. Sentimientos de culpa</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="item2" value="0">
+                            <span class="option-text">Ausentes</span>
+                            <span class="option-score">0 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item2" value="1">
+                            <span class="option-text">Auto-inculpación ocasional</span>
+                            <span class="option-score">1 pt</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item2" value="2">
+                            <span class="option-text">Ideas de fracaso o pecado</span>
+                            <span class="option-score">2 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item2" value="3">
+                            <span class="option-text">Se considera responsable de acontecimientos</span>
+                            <span class="option-score">3 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item2" value="4">
+                            <span class="option-text">Delirios de culpa o autoacusaciones</span>
+                            <span class="option-score">4 pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Ítem 3 -->
+                <div class="item animate__animated animate__fadeInUp" id="item-3">
+                    <h3 class="item-title"><i class="bi bi-exclamation-octagon"></i>3. Suicidio</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="item3" value="0">
+                            <span class="option-text">Ausente</span>
+                            <span class="option-score">0 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item3" value="1">
+                            <span class="option-text">Piensa que la vida no merece la pena</span>
+                            <span class="option-score">1 pt</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item3" value="2">
+                            <span class="option-text">Desea estar muerto o tiene pensamientos de suicidio</span>
+                            <span class="option-score">2 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item3" value="3">
+                            <span class="option-text">Ideas o gestos suicidas</span>
+                            <span class="option-score">3 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item3" value="4">
+                            <span class="option-text">Intento de suicidio</span>
+                            <span class="option-score">4 pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Ítem 4 -->
+                <div class="item animate__animated animate__fadeInUp" id="item-4">
+                    <h3 class="item-title"><i class="bi bi-moon-stars"></i>4. Insomnio inicial</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="item4" value="0">
+                            <span class="option-text">No presenta dificultad para conciliar el sueño</span>
+                            <span class="option-score">0 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item4" value="1">
+                            <span class="option-text">Dificultad ocasional para dormirse (más de 30 minutos)</span>
+                            <span class="option-score">1 pt</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item4" value="2">
+                            <span class="option-text">Dificultad persistente para conciliar el sueño</span>
+                            <span class="option-score">2 pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Ítem 5 -->
+                <div class="item animate__animated animate__fadeInUp" id="item-5">
+                    <h3 class="item-title"><i class="bi bi-cloud-moon"></i>5. Insomnio medio</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="item5" value="0">
+                            <span class="option-text">Duerme sin interrupciones</span>
+                            <span class="option-score">0 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item5" value="1">
+                            <span class="option-text">Se despierta durante la noche</span>
+                            <span class="option-score">1 pt</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item5" value="2">
+                            <span class="option-text">Se despierta varias veces y le cuesta volver a dormirse</span>
+                            <span class="option-score">2 pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Ítem 6 -->
+                <div class="item animate__animated animate__fadeInUp" id="item-6">
+                    <h3 class="item-title"><i class="bi bi-sunrise"></i>6. Insomnio tardío</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="item6" value="0">
+                            <span class="option-text">No presenta despertares prematuros</span>
+                            <span class="option-score">0 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item6" value="1">
+                            <span class="option-text">Se despierta de madrugada pero vuelve a dormirse</span>
+                            <span class="option-score">1 pt</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item6" value="2">
+                            <span class="option-text">Se despierta temprano y no puede dormir de nuevo</span>
+                            <span class="option-score">2 pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Ítem 7 -->
+                <div class="item animate__animated animate__fadeInUp" id="item-7">
+                    <h3 class="item-title"><i class="bi bi-briefcase"></i>7. Trabajo y actividades</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="item7" value="0">
+                            <span class="option-text">Sin dificultades</span>
+                            <span class="option-score">0 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item7" value="1">
+                            <span class="option-text">Pensamiento y sentimientos de incapacidad</span>
+                            <span class="option-score">1 pt</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item7" value="2">
+                            <span class="option-text">Disminución del interés por las actividades</span>
+                            <span class="option-score">2 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item7" value="3">
+                            <span class="option-text">Se obliga a realizar actividades</span>
+                            <span class="option-score">3 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item7" value="4">
+                            <span class="option-text">Ya no puede trabajar o realizar actividades</span>
+                            <span class="option-score">4 pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Ítem 8 -->
+                <div class="item animate__animated animate__fadeInUp" id="item-8">
+                    <h3 class="item-title"><i class="bi bi-hourglass-split"></i>8. Retardo psicomotor</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="item8" value="0">
+                            <span class="option-text">Normal</span>
+                            <span class="option-score">0 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item8" value="1">
+                            <span class="option-text">Leve lentitud</span>
+                            <span class="option-score">1 pt</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item8" value="2">
+                            <span class="option-text">Lento en movimientos y habla</span>
+                            <span class="option-score">2 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item8" value="3">
+                            <span class="option-text">Lentitud marcada y torpeza</span>
+                            <span class="option-score">3 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item8" value="4">
+                            <span class="option-text">Ausencia casi completa de movimientos espontáneos</span>
+                            <span class="option-score">4 pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Ítem 9 -->
+                <div class="item animate__animated animate__fadeInUp" id="item-9">
+                    <h3 class="item-title"><i class="bi bi-lightning-charge"></i>9. Agitación</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="item9" value="0">
+                            <span class="option-text">Ausente</span>
+                            <span class="option-score">0 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item9" value="1">
+                            <span class="option-text">Inquietud</span>
+                            <span class="option-score">1 pt</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item9" value="2">
+                            <span class="option-text">Movimientos excesivos de manos o piernas</span>
+                            <span class="option-score">2 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item9" value="3">
+                            <span class="option-text">Se mueve continuamente, no puede permanecer quieto</span>
+                            <span class="option-score">3 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item9" value="4">
+                            <span class="option-text">Agitación extrema que interfiere en el examen</span>
+                            <span class="option-score">4 pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Ítem 10 -->
+                <div class="item animate__animated animate__fadeInUp" id="item-10">
+                    <h3 class="item-title"><i class="bi bi-cloud-drizzle"></i>10. Ansiedad psíquica</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="item10" value="0">
+                            <span class="option-text">Sin tensión ni preocupación</span>
+                            <span class="option-score">0 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item10" value="1">
+                            <span class="option-text">Sensación de tensión subjetiva</span>
+                            <span class="option-score">1 pt</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item10" value="2">
+                            <span class="option-text">Preocupaciones frecuentes</span>
+                            <span class="option-score">2 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item10" value="3">
+                            <span class="option-text">Ansiedad persistente que afecta la concentración</span>
+                            <span class="option-score">3 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item10" value="4">
+                            <span class="option-text">Ansiedad intensa invalidante</span>
+                            <span class="option-score">4 pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Ítem 11 -->
+                <div class="item animate__animated animate__fadeInUp" id="item-11">
+                    <h3 class="item-title"><i class="bi bi-activity"></i>11. Ansiedad somática</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="item11" value="0">
+                            <span class="option-text">Ausente</span>
+                            <span class="option-score">0 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item11" value="1">
+                            <span class="option-text">Síntomas menores (por ejemplo, cefaleas, molestias)</span>
+                            <span class="option-score">1 pt</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item11" value="2">
+                            <span class="option-text">Síntomas somáticos definidos</span>
+                            <span class="option-score">2 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item11" value="3">
+                            <span class="option-text">Síntomas somáticos múltiples</span>
+                            <span class="option-score">3 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item11" value="4">
+                            <span class="option-text">Síntomas somáticos graves e invalidantes</span>
+                            <span class="option-score">4 pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Ítem 12 -->
+                <div class="item animate__animated animate__fadeInUp" id="item-12">
+                    <h3 class="item-title"><i class="bi bi-droplet"></i>12. Síntomas somáticos gastrointestinales</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="item12" value="0">
+                            <span class="option-text">Ausentes</span>
+                            <span class="option-score">0 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item12" value="1">
+                            <span class="option-text">Pérdida de apetito, digestión lenta</span>
+                            <span class="option-score">1 pt</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item12" value="2">
+                            <span class="option-text">Anorexia, náuseas o vómitos</span>
+                            <span class="option-score">2 pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Ítem 13 -->
+                <div class="item animate__animated animate__fadeInUp" id="item-13">
+                    <h3 class="item-title"><i class="bi bi-bandaid"></i>13. Síntomas somáticos generales</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="item13" value="0">
+                            <span class="option-text">Ausentes</span>
+                            <span class="option-score">0 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item13" value="1">
+                            <span class="option-text">Sensaciones vagas (por ejemplo, dolor muscular difuso)</span>
+                            <span class="option-score">1 pt</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item13" value="2">
+                            <span class="option-text">Síntomas somáticos definidos (por ejemplo, fatiga extrema)</span>
+                            <span class="option-score">2 pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Ítem 14 -->
+                <div class="item animate__animated animate__fadeInUp" id="item-14">
+                    <h3 class="item-title"><i class="bi bi-gender-ambiguous"></i>14. Síntomas genitales</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="item14" value="0">
+                            <span class="option-text">Ausentes</span>
+                            <span class="option-score">0 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item14" value="1">
+                            <span class="option-text">Disminución del interés sexual</span>
+                            <span class="option-score">1 pt</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item14" value="2">
+                            <span class="option-text">Ausencia completa de deseo sexual</span>
+                            <span class="option-score">2 pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Ítem 15 -->
+                <div class="item animate__animated animate__fadeInUp" id="item-15">
+                    <h3 class="item-title"><i class="bi bi-clipboard-plus"></i>15. Hipocondría</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="item15" value="0">
+                            <span class="option-text">Ausente</span>
+                            <span class="option-score">0 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item15" value="1">
+                            <span class="option-text">Preocupación leve por la salud</span>
+                            <span class="option-score">1 pt</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item15" value="2">
+                            <span class="option-text">Ideas frecuentes de enfermedad</span>
+                            <span class="option-score">2 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item15" value="3">
+                            <span class="option-text">Fijación sobre síntomas somáticos</span>
+                            <span class="option-score">3 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item15" value="4">
+                            <span class="option-text">Ideas delirantes hipocondríacas</span>
+                            <span class="option-score">4 pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Ítem 16 -->
+                <div class="item animate__animated animate__fadeInUp" id="item-16">
+                    <h3 class="item-title"><i class="bi bi-graph-down"></i>16. Pérdida de peso</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="item16" value="0">
+                            <span class="option-text">Sin pérdida de peso reciente</span>
+                            <span class="option-score">0 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item16" value="1">
+                            <span class="option-text">Pérdida menor a 2 kg en el último mes</span>
+                            <span class="option-score">1 pt</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item16" value="2">
+                            <span class="option-text">Pérdida mayor a 2 kg en el último mes o pérdida significativa no cuantificada</span>
+                            <span class="option-score">2 pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Ítem 17 -->
+                <div class="item animate__animated animate__fadeInUp" id="item-17">
+                    <h3 class="item-title"><i class="bi bi-person-raised-hand"></i>17. Insight</h3>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="item17" value="0">
+                            <span class="option-text">Reconoce estar enfermo y necesita tratamiento</span>
+                            <span class="option-score">0 pts</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item17" value="1">
+                            <span class="option-text">Reconoce enfermedad pero atribuye causa externa</span>
+                            <span class="option-score">1 pt</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="item17" value="2">
+                            <span class="option-text">Niega estar enfermo, rechaza tratamiento</span>
+                            <span class="option-score">2 pts</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="calculate-btn-container no-print">
+                    <button type="button" id="calculateBtn" class="btn btn-primary btn-lg">
+                        <i class="bi bi-calculator me-2"></i>Calcular resultado
+                    </button>
+                </div>
+            </form>
+        </section>
+
+    <section id="result" class="glass-card result-card mb-4" style="display: none;" aria-live="polite">
+            <div class="score-display">
+                <p class="text-uppercase fw-semibold text-secondary mb-1">Puntuación total</p>
+                <p class="total-score text-gradient mb-0" id="totalScore">0</p>
+                <p class="max-score">de 52 puntos</p>
+            </div>
+
+            <div id="interpretation" class="interpretation alert alert-dark" role="status">
+                Complete todos los ítems para obtener la interpretación clínica automatizada.
+            </div>
+
+            <div class="severity-container">
+                <p class="fw-medium text-secondary mb-2"><i class="bi bi-thermometer-half me-2"></i>Índice de severidad</p>
+                <div class="severity-progress">
+                    <div id="severityBar" class="progress-bar bg-success" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div class="glass-card mt-4">
+                <div class="card-body">
+                    <h3 class="card-title mb-3 d-flex align-items-center gap-2">
+                        <i class="bi bi-radar"></i>
+                        Perfil clínico por dominios
+                    </h3>
+                    <div class="chart-wrapper" style="position: relative; height: 360px;">
+                        <canvas id="radarChart" aria-label="Radar de dominios HAM-D" role="img"></canvas>
+                    </div>
+                    <p class="text-muted small mt-3 mb-0">
+                        Este radar compara la severidad relativa en los dominios principales: humor y cognición, sueño, actividad, ansiedad y síntomas somáticos.
+                    </p>
+                </div>
+            </div>
+
+            <div class="action-buttons no-print">
+                <button type="button" class="action-btn btn-export" onclick="exportarAWord()">
+                    <i class="bi bi-file-earmark-arrow-down"></i> Exportar reporte
+                </button>
+                <button type="button" class="action-btn btn-print" onclick="imprimirDocumento()">
+                    <i class="bi bi-printer"></i> Imprimir
+                </button>
+                <button type="button" class="action-btn btn-save" onclick="guardarDocumento()">
+                    <i class="bi bi-cloud-check"></i> Guardar
+                </button>
+            </div>
+
+            <div class="alert alert-info mt-4" role="note">
+                <i class="bi bi-info-circle me-2"></i>
+                La interpretación automática complementa el juicio clínico. Considere comorbilidades, evolución terapéutica y factores psicosociales antes de tomar decisiones.
+            </div>
+        </section>
+
+        <section id="profesional" class="glass-card section-block mb-4">
+            <div class="section-heading">
+                <div>
+                    <span class="section-badge">Sección 4</span>
+                    <h2 class="section-title mb-1"><i class="bi bi-person-check me-2"></i>Datos del profesional evaluador</h2>
+                    <p class="section-description">Registre la información del responsable de la evaluación para integrarla al reporte y facilitar la continuidad asistencial.</p>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <label class="form-label fw-medium"><i class="bi bi-person-badge me-1"></i> Nombre completo</label>
+                    <input type="text" class="form-control" value="Dr. Mauricio Villamandos">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-medium"><i class="bi bi-award me-1"></i> Especialidad</label>
+                    <input type="text" class="form-control" value="Psiquiatría">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-medium"><i class="bi bi-card-text me-1"></i> Matrícula profesional</label>
+                    <input type="text" class="form-control" value="M.P.: 07489">
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label class="form-label fw-medium"><i class="bi bi-building me-1"></i> Institución / Consultorio</label>
+                    <input type="text" class="form-control" placeholder="Nombre de la institución o consultorio">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-medium"><i class="bi bi-telephone me-1"></i> Teléfono profesional</label>
+                    <input type="tel" class="form-control" placeholder="Ej: +54 376 5041832">
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-12">
+                    <label class="form-label fw-medium"><i class="bi bi-pencil-square me-1"></i> Observaciones del profesional</label>
+                    <textarea class="form-control" rows="3" placeholder="Plan terapéutico, coordinación interdisciplinaria, pautas de alarma para la familia..."></textarea>
+                </div>
+            </div>
+
+            <div class="signature-block text-center mt-5 pt-4 border-top">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="signature-area p-4 border border-2 border-dashed rounded">
+                            <p class="text-muted mb-2">Espacio para firma y sello profesional</p>
+                            <div class="signature-space" aria-hidden="true">
+                                <i class="bi bi-pen text-muted" style="font-size: 2rem;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-3 g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-medium"><i class="bi bi-calendar-date me-1"></i> Fecha de evaluación</label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-medium"><i class="bi bi-geo-alt me-1"></i> Lugar</label>
+                        <input type="text" class="form-control" placeholder="Ciudad, provincia">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card section-block">
+            <div class="section-heading">
+                <div>
+                    <span class="section-badge">Sección 5</span>
+                    <h2 class="section-title mb-1"><i class="bi bi-shield-plus me-2"></i>Protocolos y recomendaciones</h2>
+                    <p class="section-description">Integre el resultado con la entrevista clínica completa, antecedentes psiquiátricos, factores de riesgo y red de apoyo del paciente.</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="glass-card h-100">
+                        <h3 class="h5 mb-3"><i class="bi bi-clipboard-data me-2"></i>Interpretación sugerida</h3>
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2"><strong>0 - 7 puntos:</strong> Sin depresión significativa. Monitorizar si hay factores de riesgo.</li>
+                            <li class="mb-2"><strong>8 - 13 puntos:</strong> Depresión leve. Evaluar psicoterapia, psicoeducación y soporte familiar.</li>
+                            <li class="mb-2"><strong>14 - 17 puntos:</strong> Depresión moderada. Considerar farmacoterapia e intensificar seguimiento.</li>
+                            <li class="mb-0"><strong>≥ 18 puntos:</strong> Depresión severa. Requiere intervención urgente, posible internación y monitoreo del riesgo suicida.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="glass-card h-100">
+                        <h3 class="h5 mb-3"><i class="bi bi-lifepreserver me-2"></i>Acciones complementarias</h3>
+                        <ol class="mb-0">
+                            <li>Confirmar síntomas vegetativos y ansiosos asociados.</li>
+                            <li>Explorar ideación suicida activa y elaborar plan de seguridad.</li>
+                            <li>Coordinar controles con psicoterapia y plan farmacológico.</li>
+                            <li>Educar a la familia sobre signos de alarma y pautas de consulta.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer footer-professional" role="contentinfo">
+        <div class="footer-background-logo">
+            <img src="../assets/media/images/logo.png" alt="" class="footer-logo-bg" aria-hidden="true">
+        </div>
+        <div class="container">
+            <div class="footer-content">
+                <div class="row align-items-center mb-3">
+                    <div class="col-lg-4 col-md-6 mb-3">
+                        <div class="footer-brand-box glass-card p-3">
+                            <div class="footer-brand d-flex align-items-center">
+                                <div class="footer-logo-wrapper me-3">
+                                    <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.&amp; C." class="footer-logo" style="width: 55px; height: 55px;">
+                                    <div class="logo-glow"></div>
+                                </div>
+                                <div class="footer-brand-text">
+                                    <h4 class="fw-bold text-white mb-1 gradient-text-footer">Psi.Co.Di.Na.M.&amp; C.</h4>
+                                    <p class="text-light-subtle small mb-1"><i class="bi bi-award text-primary me-1"></i>Dr. Mauricio Villamandos</p>
+                                    <p class="text-light-subtle small mb-0">Especialista en Psiquiatría</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-md-6 mb-3">
+                        <h6 class="fw-semibold text-white mb-2">Navegación</h6>
+                        <div class="footer-nav-compact d-flex flex-wrap gap-3">
+                            <a href="../index.html" class="footer-link-compact"><i class="bi bi-house-door me-1"></i>Inicio</a>
+                            <a href="../inspiration.html" class="footer-link-compact"><i class="bi bi-lightbulb me-1"></i>Inspiración</a>
+                            <a href="../cv.html" class="footer-link-compact"><i class="bi bi-person-badge me-1"></i>Currículum</a>
+                            <a href="../terms.html" class="footer-link-compact"><i class="bi bi-clipboard-check me-1"></i>Términos</a>
+                            <a href="../hcpe_index.html" class="footer-link-compact"><i class="bi bi-clipboard2-pulse me-1"></i>HCPE</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-12 mb-3">
+                        <h6 class="fw-semibold text-white mb-2">Contacto &amp; Redes</h6>
+                        <div class="footer-contact-social d-flex flex-wrap gap-2 align-items-center">
+                            <a href="mailto:infopsicodinamyc@gmail.com" class="social-icon-compact email" aria-label="Email" title="infopsicodinamyc@gmail.com"><i class="bi bi-envelope-fill"></i></a>
+                            <a href="https://wa.me/5493765041832" class="social-icon-compact whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3765041832" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>
+                            <a href="tel:+5493765041832" class="social-icon-compact phone" aria-label="Teléfono" title="Teléfono: +54 3765041832"><i class="bi bi-telephone-fill"></i></a>
+                            <div class="separator-compact"></div>
+                            <a href="https://www.youtube.com/@MauricioVillamandos" class="social-icon-compact youtube" aria-label="YouTube" title="Canal de YouTube" target="_blank" rel="noopener"><i class="bi bi-youtube"></i></a>
+                            <a href="https://linkedin.com/in/mauricio-villamandos" class="social-icon-compact linkedin" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+                            <a href="https://www.instagram.com/psicodinamyc" class="social-icon-compact instagram" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
+                            <a href="https://www.facebook.com/psicodinamyc" class="social-icon-compact facebook" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom-compact pt-3 border-top border-secondary border-opacity-25">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <p class="mb-0 text-light-subtle small">© 2025 Psi.Co.Di.Na.M.&amp; C. - Dr. Mauricio Villamandos. Todos los derechos reservados.</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <p class="mb-0 text-light-subtle small">Desarrollado con <i class="bi bi-heart-fill text-danger"></i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast-container" class="position-fixed top-0 end-0 p-3" style="z-index: 11;"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/navigation.js"></script>
+    <script src="../assets/js/ham_d_demo.js"></script>
+    <script>
+        const fechaNacimientoInput = document.getElementById('fecha-nacimiento');
+        const edadOutput = document.getElementById('edad');
+
+        if (fechaNacimientoInput && edadOutput) {
+            fechaNacimientoInput.addEventListener('change', function () {
+                const value = this.value;
+                if (!value) {
+                    edadOutput.value = '';
+                    return;
+                }
+
+                const hoy = new Date();
+                const nacimiento = new Date(value);
+                let edadCalculada = hoy.getFullYear() - nacimiento.getFullYear();
+                const diferenciaMes = hoy.getMonth() - nacimiento.getMonth();
+
+                if (diferenciaMes < 0 || (diferenciaMes === 0 && hoy.getDate() < nacimiento.getDate())) {
+                    edadCalculada--;
+                }
+
+                edadOutput.value = edadCalculada >= 0 && Number.isFinite(edadCalculada) ? `${edadCalculada} años` : '';
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,7 +1,10 @@
-// Theme Toggle Functionality
+// Theme Manager - Universal Theme System for Psi.Co.Di.Na.M.& C.
+// Handles dark/light mode with persistence and automatic path detection
+
 class ThemeManager {
     constructor() {
         this.currentTheme = localStorage.getItem('theme') || 'dark';
+        this.transitionTimer = null;
         this.init();
     }
 
@@ -19,68 +22,118 @@ class ThemeManager {
     preloadImages() {
         const darkImg = new Image();
         const lightImg = new Image();
+        const basePath = this.getBasePath();
         
-        darkImg.src = 'assets/media/images/dark_mode.jpg';
-        lightImg.src = 'assets/media/images/light_mode.jpg';
+        darkImg.onload = () => console.log('Dark mode image loaded successfully');
+        darkImg.onerror = () => console.error('Failed to load dark mode image');
+        darkImg.src = `${basePath}assets/media/images/dark_mode.jpg`;
         
-        console.log('Background images preloaded');
+        lightImg.onload = () => console.log('Light mode image loaded successfully');
+        lightImg.onerror = () => console.error('Failed to load light mode image');
+        lightImg.src = `${basePath}assets/media/images/light_mode.jpg`;
+        
+        console.log('Background images preloading with base path:', basePath);
     }
 
     setupEventListeners() {
+        // Wait for DOM to be ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => this.bindThemeToggle());
+        } else {
+            this.bindThemeToggle();
+        }
+    }
+
+    bindThemeToggle() {
         const themeToggle = document.getElementById('themeToggle');
         if (themeToggle) {
-            themeToggle.addEventListener('click', () => this.toggleTheme());
+            console.log('Theme toggle button found, binding click event');
+            themeToggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                this.toggleTheme();
+            });
+        } else {
+            console.warn('Theme toggle button not found in DOM');
+            // Retry after a short delay
+            setTimeout(() => {
+                const retryToggle = document.getElementById('themeToggle');
+                if (retryToggle) {
+                    console.log('Theme toggle button found on retry, binding click event');
+                    retryToggle.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        this.toggleTheme();
+                    });
+                }
+            }, 500);
         }
     }
 
     toggleTheme() {
+        const root = document.documentElement;
+        root.classList.add('theme-transitioning');
         this.currentTheme = this.currentTheme === 'dark' ? 'light' : 'dark';
         this.applyTheme(this.currentTheme);
         this.saveTheme();
         this.animateToggle();
+        clearTimeout(this.transitionTimer);
+        this.transitionTimer = setTimeout(() => {
+            root.classList.remove('theme-transitioning');
+        }, 700);
     }
 
     applyTheme(theme) {
         const body = document.documentElement;
         const themeIcon = document.getElementById('themeIcon');
-        const videoBackground = document.querySelector('.video-background');
+        const videoBackground = document.querySelector('.background-image');
         
-        console.log('Applying theme:', theme); // Debug log
+        console.log('Applying theme:', theme);
         
         if (theme === 'light') {
             body.setAttribute('data-theme', 'light');
             if (themeIcon) {
-                themeIcon.className = 'bi bi-moon-fill';
+                themeIcon.className = 'bi bi-moon-fill icon-hover icon-lg icon-accent';
+                console.log('Updated theme icon to moon (light mode)');
+            } else {
+                console.warn('Theme icon element not found');
             }
+            
             // Switch to light background image
             if (videoBackground) {
-                videoBackground.style.backgroundImage = "url('assets/media/images/light_mode.jpg')";
+                const basePath = this.getBasePath();
+                videoBackground.style.backgroundImage = `url('${basePath}assets/media/images/light_mode.jpg')`;
                 videoBackground.style.backgroundColor = '#f8f9fa';
-                
-                // Add enhanced glass effect for light mode
-                const overlay = videoBackground.querySelector('::after') || videoBackground;
                 videoBackground.style.setProperty('--bg-overlay-current', 'rgba(255, 255, 255, 0.15)');
-                
-                console.log('Light mode background applied with enhanced glass effect');
+                console.log('Light mode background applied');
+            } else {
+                console.warn('Background image element not found');
             }
         } else {
             body.removeAttribute('data-theme');
             if (themeIcon) {
-                themeIcon.className = 'bi bi-sun-fill';
+                themeIcon.className = 'bi bi-sun-fill icon-hover icon-lg icon-accent';
+                console.log('Updated theme icon to sun (dark mode)');
+            } else {
+                console.warn('Theme icon element not found');
             }
+            
             // Switch to dark background image
             if (videoBackground) {
-                videoBackground.style.backgroundImage = "url('assets/media/images/dark_mode.jpg')";
+                const basePath = this.getBasePath();
+                videoBackground.style.backgroundImage = `url('${basePath}assets/media/images/dark_mode.jpg')`;
                 videoBackground.style.backgroundColor = '#1a1a2e';
-                
-                // Reset to dark overlay
                 videoBackground.style.setProperty('--bg-overlay-current', 'rgba(0, 0, 0, 0.3)');
-                
                 console.log('Dark mode background applied');
+            } else {
+                console.warn('Background image element not found');
             }
         }
         
         this.currentTheme = theme;
+        console.log('Theme application completed. Current theme:', this.currentTheme);
+
+        document.dispatchEvent(new CustomEvent('themechange', {
+            detail: { theme: this.currentTheme }
+        }));
     }
 
     saveTheme() {
@@ -90,24 +143,49 @@ class ThemeManager {
     animateToggle() {
         const themeToggle = document.getElementById('themeToggle');
         if (themeToggle) {
+            themeToggle.classList.add('theme-toggle-active');
             themeToggle.style.transform = 'scale(0.9)';
             setTimeout(() => {
                 themeToggle.style.transform = 'scale(1)';
-            }, 150);
+            }, 180);
+            setTimeout(() => {
+                themeToggle.classList.remove('theme-toggle-active');
+            }, 600);
         }
     }
 
-    // Method to get current theme
+    // Auto-detect base path for assets based on current location
+    getBasePath() {
+        const currentPath = window.location.pathname;
+        
+        // If we're in escalas subfolder, use ../
+        if (currentPath.includes('/escalas/') || currentPath.includes('\\escalas\\')) {
+            return '../';
+        }
+        
+        // If we're in hcpe_demo subfolder, use ../
+        if (currentPath.includes('/hcpe_demo/') || currentPath.includes('\\hcpe_demo\\')) {
+            return '../';
+        }
+        
+        // If we're in any other subfolder, use ../
+        if (currentPath.includes('/self-main/') || currentPath.includes('\\self-main\\')) {
+            return '../';
+        }
+        
+        // If we're in root folder, use relative path
+        return '';
+    }
+
+    // Public API methods
     getCurrentTheme() {
         return this.currentTheme;
     }
 
-    // Method to check if dark theme is active
     isDarkTheme() {
         return this.currentTheme === 'dark';
     }
 
-    // Method to force set theme (useful for external calls)
     setTheme(theme) {
         if (theme === 'dark' || theme === 'light') {
             this.applyTheme(theme);
@@ -115,15 +193,6 @@ class ThemeManager {
         }
     }
 }
-
-// Initialize theme manager when DOM is loaded
-let themeManager;
-document.addEventListener('DOMContentLoaded', () => {
-    themeManager = new ThemeManager();
-});
-
-// Export to global scope for external access
-window.themeManager = themeManager;
 
 // Add smooth transition styles
 const themeStyles = document.createElement('style');
@@ -175,3 +244,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }, 100);
 });
+
+// Export to global scope for external access
+window.ThemeManager = ThemeManager;
