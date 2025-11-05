@@ -172,6 +172,11 @@ class ThemeManager {
             return '../';
         }
         
+        // If we're in public subfolder, use ../
+        if (currentPath.includes('/public/') || currentPath.includes('\\public\\')) {
+            return '../';
+        }
+        
         // If we're in hcpe_demo subfolder, use ../
         if (currentPath.includes('/hcpe_demo/') || currentPath.includes('\\hcpe_demo\\')) {
             return '../';

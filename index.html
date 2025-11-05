@@ -53,6 +53,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" crossorigin="anonymous">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
     <!-- Custom Stylesheets -->
     <link href="assets/css/glassmorphism-lite.css" rel="stylesheet">
@@ -99,11 +100,13 @@
         <div class="header-content">
             <div class="header-left">
                 <div class="logo-container">
-                    <div class="logo-wrapper">
-                        <img src="assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="header-logo">
-                        <div class="logo-glow-effect"></div>
-                        <div class="logo-border-effect"></div>
-                    </div>
+                    <a href="#main-content" class="logo-link" aria-label="Ir al inicio de la página">
+                        <div class="logo-wrapper">
+                            <img src="assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="header-logo">
+                            <div class="logo-glow-effect"></div>
+                            <div class="logo-border-effect"></div>
+                        </div>
+                    </a>
                 </div>
                 <div class="header-info">
                     <h1 class="header-company fw-extra-bold letter-spacing-wide text-primary-enhanced">Psi.Co.Di.Na.M.& C.</h1>
@@ -121,7 +124,7 @@
                     </button>
                 </div>
                 <div class="header-webapp">
-                    <a href="public/hcpe_index.html" class="webapp-link" aria-label="Historia Clínica Psiquiátrica Electrónica" title="HCPE - Historia Clínica Psiquiátrica Electrónica" target="_blank">
+                    <a href="public/hcpe_index.html" class="webapp-link" aria-label="Historia Clínica Psiquiátrica Electrónica" title="HCPE - Historia Clínica Psiquiátrica Electrónica">
                         <i class="bi bi-clipboard2-pulse icon-hover icon-xl icon-info"></i>
                         <span class="webapp-label">[HCPE]</span>
                         <span class="webapp-badge">Sistema DEMO</span>
@@ -167,24 +170,21 @@
                 <i class="bi bi-heart-pulse"></i> Servicios
             </a>
             <a href="#trastornos" class="nav-link">
-                <i class="bi bi-clipboard2-data"></i> Trastornos
+                <i class="bi bi-clipboard2-data"></i> Psicopatología general
             </a>
             <a href="#ubicacion" class="nav-link">
                 <i class="bi bi-geo-alt"></i> Ubicación
             </a>
-            <a href="public/inspiration.html" class="nav-link" target="_blank">
-                <i class="bi bi-lightbulb"></i> Frases de Inspiración
-            </a>
 
-            <a href="public/cv.html" class="nav-link" target="_blank">
+            <a href="public/cv.html" class="nav-link">
                 <i class="bi bi-person-badge"></i> Currículum & Credenciales
             </a>
 
-            <a href="public/hcpe_index.html" class="nav-link" target="_blank">
+            <a href="public/hcpe_index.html" class="nav-link">
                 <i class="bi bi-clipboard2-pulse"></i> HCPE
             </a>
 
-            <a href="public/terms.html" class="nav-link" target="_blank">
+            <a href="public/terms.html" class="nav-link">
                 <i class="bi bi-clipboard-check"></i> Términos y Condiciones
             </a>    
         </div>
@@ -206,10 +206,9 @@
             <li><a href="#servicios"><i class="bi bi-heart-pulse"></i> Servicios</a></li>
             <li><a href="#trastornos"><i class="bi bi-clipboard2-data"></i> Trastornos</a></li>
             <li><a href="#ubicacion"><i class="bi bi-geo-alt"></i> Ubicación</a></li>
-            <li><a href="public/inspiration.html" target="_blank"><i class="bi bi-lightbulb"></i> Frases de Inspiración</a></li>
-            <li><a href="public/cv.html" target="_blank"><i class="bi bi-person-badge"></i> Currículum & Credenciales</a></li>
-            <li><a href="public/hcpe_index.html" target="_blank"><i class="bi bi-clipboard2-pulse"></i> HCPE</a></li>
-            <li><a href="public/terms.html" target="_blank"><i class="bi bi-clipboard-check"></i> Términos y Condiciones</a></li>
+            <li><a href="public/cv.html"><i class="bi bi-person-badge"></i> Currículum & Credenciales</a></li>
+            <li><a href="public/hcpe_index.html"><i class="bi bi-clipboard2-pulse"></i> HCPE</a></li>
+            <li><a href="public/terms.html"><i class="bi bi-clipboard-check"></i> Términos y Condiciones</a></li>
         </ul>
     </nav>
 
@@ -291,7 +290,7 @@
                                         <i class="bi bi-whatsapp me-2 fs-5"></i>
                                         Reservar consulta
                                     </a>
-                                    <a href="public/cv.html" class="btn btn-outline-light glass-button-pro px-4 py-3 fw-medium animate-hover" target="_blank">
+                                    <a href="public/cv.html" class="btn btn-outline-light glass-button-pro px-4 py-3 fw-medium animate-hover">
                                         <i class="bi bi-person-badge me-2 fs-5"></i>
                                         Ver currículum
                                     </a>
@@ -376,7 +375,7 @@
                                                 <i class="bi bi-envelope"></i>
                                                 <span>Contactar por email</span>
                                             </a>
-                                            <a href="public/hcpe_index.html" class="btn-profile-action btn-profile-hcpe" target="_blank">
+                                            <a href="public/hcpe_index.html" class="btn-profile-action btn-profile-hcpe">
                                                 <i class="bi bi-clipboard2-pulse"></i>
                                                 <span>Conocer HCPE</span>
                                             </a>
@@ -507,7 +506,7 @@
                                 </div>
                             </section>
                             
-                            <footer class="profile-footer">
+                            <div class="profile-footer">
                                 <div class="professional-status text-center">
                                     <div class="status-item mb-2">
                                         <i class="bi bi-shield-check text-success me-2" aria-hidden="true"></i>
@@ -518,7 +517,7 @@
                                         <span class="text-white-50-enhanced small">Atención inmediata disponible • Consultas con turno previo</span>
                                     </div>
                                 </div>
-                            </footer>
+                            </div>
                         </div>
                     </div>
                     
@@ -816,7 +815,7 @@
                                     </div>
                                 </div>
                                 <div class="service-cta text-center text-md-start mt-4">
-                                    <a href="public/hcpe_index.html" class="btn btn-outline-light btn-sm glass-button-pro px-3 fw-medium" target="_blank">
+                                    <a href="public/hcpe_index.html" class="btn btn-outline-light btn-sm glass-button-pro px-3 fw-medium">
                                         <i class="bi bi-clipboard2-pulse me-2"></i>Ver escalas demostrativas
                                     </a>
                                 </div>
@@ -870,11 +869,15 @@
                                 <i class="bi bi-clipboard2-data section-icon-pro text-gradient fs-1"></i>
                             </div>
                             <h2 class="header-company fw-extra-bold letter-spacing-wide text-gradient mb-4" style="font-size: 2.25rem;">
-                                Trastornos abordados en la práctica clínica 
+                                Psicopatología general en la práctica clínica
                             </h2>
                             <div class="brand-separator mx-auto mb-4"></div>
                             <p class="cv-subtitle text-white-enhanced mb-0 animate__animated animate__fadeInUp" style="animation-delay: 0.4s; max-width: 600px; margin: 0 auto;">
                                 Diagnóstico diferencial, revisión de tratamientos y segundas opiniones respaldadas por protocolos clínicos actualizados.
+                            </p>
+                            <p class="cv-subtitle text-white-enhanced mb-0 animate__animated animate__fadeInUp" style="animation-delay: 0.4s; max-width: 600px; margin: 0 auto;">
+                                <br>
+                                Algunos ejemplos de trastornos abordados:
                             </p>
                         </div>
                     </div>
@@ -1418,25 +1421,20 @@
                                 <i class="bi bi-heart-pulse me-1"></i>Servicios
                             </a>
                             <a href="#trastornos" class="footer-link-compact">
-                                <i class="bi bi-clipboard2-data me-1"></i>Trastornos
+                                <i class="bi bi-clipboard2-data me-1"></i>Psicopatología general
                             </a>
                             <a href="#ubicacion" class="footer-link-compact">
                                 <i class="bi bi-geo-alt me-1"></i>Ubicación
                             </a>
-                            <a href="public/inspiration.html" class="footer-link-compact">
-                                <i class="bi bi-lightbulb me-1"></i>Inspiración
-                            </a>
                             <a href="public/cv.html" class="footer-link-compact">
                                 <i class="bi bi-person-badge me-1"></i>Currículum
                             </a>
-                            <a href="public/cv.html" class="footer-link-compact">
-                                <i class="bi bi-card-text me-1"></i>Credenciales
-                            </a>
+                           
                             <a href="public/hcpe_index.html" class="footer-link-compact">
                                 <i class="bi bi-clipboard2-pulse me-1"></i>HCPE
                             </a>
                             <a href="public/terms.html" class="footer-link-compact">
-                                <i class="bi bi-clipboard-check me-1"></i>Términos
+                                <i class="bi bi-clipboard-check me-1"></i>Términos y condiciones
                             </a>
                         </div>
                     </div>
@@ -1481,7 +1479,7 @@
                     <div class="row align-items-center">
                         <div class="col-md-8">
                             <p class="mb-0 text-light-subtle small">
-                                © 2025 Psi.Co.Di.Na.M.& C. - Dr. Mauricio Villamandos. Todos los derechos reservados.
+                                © 2025 Psi.Co.Di.Na.M.& C. (Psiquiatría Convencional Dinámica Natural Metódica & Científica) - Dr. Mauricio Villamandos - Todos los derechos reservados.
                             </p>
                         </div>
                         <div class="col-md-4 text-md-end">
@@ -1499,9 +1497,20 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     
     <!-- Custom Scripts -->
     <script src="assets/js/navigation.js"></script>
+    
+    <!-- Initialize AOS -->
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            mirror: false
+        });
+    </script>
     
 </body>
 </html>

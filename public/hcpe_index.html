@@ -90,16 +90,27 @@
     <header class="header" role="banner">
         <div class="header-content">
             <div class="header-left">
-                <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="header-logo">
+                <div class="logo-container">
+                    <a href="../index.html" class="logo-link" aria-label="Ir a la página principal">
+                        <div class="logo-wrapper">
+                            <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="header-logo">
+                            <div class="logo-glow-effect"></div>
+                            <div class="logo-border-effect"></div>
+                        </div>
+                    </a>
+                </div>
                 <div class="header-info">
                     <h1 class="header-company fw-extra-bold letter-spacing-wide text-primary-enhanced">Psi.Co.Di.Na.M.& C.</h1>
-                    <label class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced">Psiquiatría Convencional Dinámica Natural Metódica &amp; Científica</label>
+                    <label class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced">Psiquiatría Convencional Dinámica Natural Metódica & Científica</label>
                     <label class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced">Dr. Mauricio Villamandos - Especialista en Psiquiatría</label>
                 </div>
             </div>
             <div class="header-right">
                 <div class="header-controls">
-                    <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema" title="Cambiar entre modo claro y oscuro">
+                    <button class="mobile-menu-toggle" aria-label="Menú de navegación" aria-expanded="false">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <button id="themeToggle" class="theme-toggle theme-toggle-ripple" aria-label="Cambiar entre modo claro y oscuro" title="Haz clic para alternar entre tema claro y oscuro">
                         <i class="bi bi-sun-fill icon-hover icon-lg icon-accent" id="themeIcon"></i>
                     </button>
                 </div>
@@ -141,30 +152,12 @@
         <div class="nav-links">
             <a href="../index.html#main-content" class="nav-link">
                 <i class="bi bi-house-door"></i> Inicio
-            </a>
-            <a href="../index.html#sobre-mi" class="nav-link">
-                <i class="bi bi-person-lines-fill"></i> Sobre mí
-            </a>
-            <a href="../index.html#servicios" class="nav-link">
-                <i class="bi bi-heart-pulse"></i> Servicios
-            </a>
-            <a href="../index.html#trastornos" class="nav-link">
-                <i class="bi bi-clipboard2-data"></i> Trastornos
-            </a>
-            <a href="../index.html#ubicacion" class="nav-link">
-                <i class="bi bi-geo-alt"></i> Ubicación
-            </a>
-            <a href="inspiration.html" class="nav-link" target="_blank" rel="noopener">
-                <i class="bi bi-lightbulb"></i> Inspiración
-            </a>
-            <a href="cv.html" class="nav-link" rel="noopener">
-                <i class="bi bi-person-badge"></i> Currículum
-            </a>
+            
             <a href="hcpe_index.html" class="nav-link active" aria-current="page">
                 <i class="bi bi-clipboard2-pulse"></i> HCPE
             </a>
             <a href="terms.html" class="nav-link">
-                <i class="bi bi-clipboard-check"></i> Términos
+                <i class="bi bi-clipboard-check"></i> Términos y condiciones
             </a>
         </div>
     </nav>
@@ -581,12 +574,11 @@
                             <a href="../index.html#main-content" class="footer-link-compact"><i class="bi bi-house-door me-1"></i>Inicio</a>
                             <a href="../index.html#sobre-mi" class="footer-link-compact"><i class="bi bi-person-lines-fill me-1"></i>Sobre mí</a>
                             <a href="../index.html#servicios" class="footer-link-compact"><i class="bi bi-heart-pulse me-1"></i>Servicios</a>
-                            <a href="../index.html#trastornos" class="footer-link-compact"><i class="bi bi-clipboard2-data me-1"></i>Trastornos</a>
+                            <a href="../index.html#trastornos" class="footer-link-compact"><i class="bi bi-clipboard2-data me-1"></i>Psicopatología general</a>
                             <a href="../index.html#ubicacion" class="footer-link-compact"><i class="bi bi-geo-alt me-1"></i>Ubicación</a>
-                            <a href="inspiration.html" class="footer-link-compact" target="_blank" rel="noopener"><i class="bi bi-lightbulb me-1"></i>Inspiración</a>
                             <a href="cv.html" class="footer-link-compact"><i class="bi bi-person-badge me-1"></i>Currículum</a>
                             <a href="hcpe_index.html" class="footer-link-compact"><i class="bi bi-clipboard2-pulse me-1"></i>HCPE</a>
-                            <a href="terms.html" class="footer-link-compact"><i class="bi bi-clipboard-check me-1"></i>Términos</a>
+                            <a href="terms.html" class="footer-link-compact"><i class="bi bi-clipboard-check me-1"></i>Términos y condiciones</a>
                         </div>
                     </div>
                     <div class="col-lg-3 col-md-12 mb-3">
@@ -606,7 +598,7 @@
                 <div class="footer-bottom-compact pt-3 border-top border-secondary border-opacity-25">
                     <div class="row align-items-center">
                         <div class="col-md-8">
-                            <p class="mb-0 text-light-subtle small">© 2025 Psi.Co.Di.Na.M.& C. - Dr. Mauricio Villamandos. Todos los derechos reservados.</p>
+                            <p class="mb-0 text-light-subtle small">© 2025 Psi.Co.Di.Na.M.& C. (Psiquiatría Convencional Dinámica Natural Metódica & Científica) - Dr. Mauricio Villamandos - Todos los derechos reservados.</p>
                         </div>
                         <div class="col-md-4 text-md-end">
                             <p class="mb-0 text-light-subtle small">Desarrollado con <i class="bi bi-heart-fill text-danger"></i></p>

@@ -65,7 +65,7 @@
       "@type": "WebSite",
       "name": "Psi.Co.Di.Na.M.& C.",
       "description": "Portal oficial del Dr. Mauricio Villamandos - Especialista en Psiquiatría - Sitio en constante construcción",
-      "url": "https://inspiration.example.com",
+      "url": "https://psicodinamyc.com",
       "author": {
         "@type": "Person",
         "name": "Dr. Mauricio Villamandos",
@@ -94,7 +94,15 @@
     <header class="header" role="banner">
         <div class="header-content">
             <div class="header-left">
-                <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="header-logo">
+                <div class="logo-container">
+                    <a href="../index.html" class="logo-link" aria-label="Ir a la página principal">
+                        <div class="logo-wrapper">
+                            <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="header-logo">
+                            <div class="logo-glow-effect"></div>
+                            <div class="logo-border-effect"></div>
+                        </div>
+                    </a>
+                </div>
                 <div class="header-info">
                     <h1 class="header-company fw-extra-bold letter-spacing-wide text-primary-enhanced">Psi.Co.Di.Na.M.& C.</h1>
                     <label class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced">Psiquiatría Convencional Dinámica Natural Metódica & Científica</label>
@@ -103,7 +111,10 @@
             </div>
             <div class="header-right">
                 <div class="header-controls">
-                    <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema" title="Cambiar entre modo claro y oscuro">
+                    <button class="mobile-menu-toggle" aria-label="Menú de navegación" aria-expanded="false">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <button id="themeToggle" class="theme-toggle theme-toggle-ripple" aria-label="Cambiar entre modo claro y oscuro" title="Haz clic para alternar entre tema claro y oscuro">
                         <i class="bi bi-sun-fill icon-hover icon-lg icon-accent" id="themeIcon"></i>
                     </button>
                 </div>
@@ -147,10 +158,6 @@
             <a href="../index.html" class="nav-link">
                 <i class="bi bi-house-door"></i> Inicio
             </a>
-            <a href="inspiration.html" class="nav-link" target="_blank">
-                <i class="bi bi-lightbulb"></i> Frases de Inspiración
-            </a>
-
             <a href="cv.html" class="nav-link" target="_blank">
                 <i class="bi bi-person-badge"></i> Currículum & Credenciales
             </a>
@@ -1749,9 +1756,6 @@
                         <div class="footer-nav-compact d-flex flex-wrap gap-3">
                             <a href="../index.html" class="footer-link-compact">
                                 <i class="bi bi-house-door me-1"></i>Inicio
-                            </a>
-                            <a href="inspiration.html" class="footer-link-compact">
-                                <i class="bi bi-lightbulb me-1"></i>Inspiración
                             </a>
                             <a href="cv.html" class="footer-link-compact">
                                 <i class="bi bi-person-badge me-1"></i>Currículum

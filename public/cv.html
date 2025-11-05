@@ -68,13 +68,13 @@
       },
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Santa Ana",
-        "addressRegion": "Corrientes",
+        "addressLocality": "Resistencia",
+        "addressRegion": "Chaco",
         "addressCountry": "AR"
       },
       "email": "mailto:drmvillamandos@gmail.com",
       "telephone": "+54-3765-041832",
-      "url": "https://maurix.github.io/psicodinamyc_se/public/cv.html"
+      "url": "https://maurix.github.io/psicodinamyc2/index.html"
     }
     </script>
 
@@ -88,21 +88,29 @@
     <header class="header" role="banner">
         <div class="header-content">
             <div class="header-left">
-                <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="header-logo">
+                <div class="logo-container">
+                    <a href="../index.html" class="logo-link" aria-label="Ir a la página principal">
+                        <div class="logo-wrapper">
+                            <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="header-logo">
+                            <div class="logo-glow-effect"></div>
+                            <div class="logo-border-effect"></div>
+                        </div>
+                    </a>
+                </div>
                 <div class="header-info">
                     <h1 class="header-company fw-extra-bold letter-spacing-wide text-primary-enhanced">Psi.Co.Di.Na.M.& C.</h1>
-                    <label class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced">Psiquiatría Convencional Dinámica Natural Metódica &amp; Científica</label>
+                    <label class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced">Psiquiatría Convencional Dinámica Natural Metódica & Científica</label>
                     <label class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced">Dr. Mauricio Villamandos - Especialista en Psiquiatría</label>
                 </div>
             </div>
             <div class="header-right">
                 <div class="header-controls">
-                    <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema" title="Cambiar entre modo claro y oscuro">
+                    <button id="themeToggle" class="theme-toggle theme-toggle-ripple" aria-label="Cambiar entre modo claro y oscuro" title="Haz clic para alternar entre tema claro y oscuro">
                         <i class="bi bi-sun-fill icon-hover icon-lg icon-accent" id="themeIcon"></i>
                     </button>
                 </div>
                 <div class="header-webapp">
-                    <a href="hcpe_index.html" class="webapp-link" aria-label="Historia Clínica Psiquiátrica Electrónica" title="HCPE - Historia Clínica Psiquiátrica Electrónica" target="_blank">
+                    <a href="hcpe_index.html" class="webapp-link" aria-label="Historia Clínica Psiquiátrica Electrónica" title="HCPE - Historia Clínica Psiquiátrica Electrónica">
                         <i class="bi bi-clipboard2-pulse icon-hover icon-xl icon-info"></i>
                         <span class="webapp-label">[HCPE]</span>
                         <span class="webapp-badge">Sistema DEMO</span>
@@ -133,58 +141,17 @@
                 </div>
             </div>
         </div>
+    
 
-        
-    </header>
+    
 
-    <!--
-        Navegación principal del sitio
-        - Mantiene coherencia con el resto de páginas.
-        - Enlaces apuntan a secciones clave del home (`index.html`).
-    -->
-    <nav class="top-navigation-bar" role="navigation" aria-label="Navegación principal">
-        <div class="nav-links">
-            <a href="../index.html#main-content" class="nav-link">
-                <i class="bi bi-house-door"></i> Inicio
-            </a>
-            <a href="../index.html#sobre-mi" class="nav-link">
-                <i class="bi bi-person-lines-fill"></i> Sobre mí
-            </a>
-            <a href="../index.html#servicios" class="nav-link">
-                <i class="bi bi-heart-pulse"></i> Servicios
-            </a>
-            <a href="../index.html#trastornos" class="nav-link">
-                <i class="bi bi-clipboard2-data"></i> Trastornos
-            </a>
-            <a href="../index.html#ubicacion" class="nav-link">
-                <i class="bi bi-geo-alt"></i> Ubicación
-            </a>
-            <a href="inspiration.html" class="nav-link" target="_blank" rel="noopener">
-                <i class="bi bi-lightbulb"></i> Inspiración
-            </a>
-            <a href="cv.html" class="nav-link active" aria-current="page">
-                <i class="bi bi-person-badge"></i> Currículum &amp; Credenciales
-            </a>
-            <a href="hcpe_index.html" class="nav-link" target="_blank" rel="noopener">
-                <i class="bi bi-clipboard2-pulse"></i> HCPE
-            </a>
-            <a href="terms.html" class="nav-link" target="_blank" rel="noopener">
-                <i class="bi bi-clipboard-check"></i> Términos y Condiciones
-            </a>
-        </div>
-    </nav>
-
-    <!--
-        Navegación específica del CV
-        - `navigation.js` usa `.cv-nav-item` para scroll suave y resaltar la sección activa.
-        - El atributo `data-scroll-offset` evita que el header fijo tape los títulos.
-    -->
+    <!-- CV Navigation Bar -->
     <nav class="cv-navigation-bar" aria-label="Secciones del currículum">
         <div class="cv-nav-container">
             <div class="cv-nav-wrapper">
                 <a href="#cv-hero" class="cv-nav-item active" data-scroll-offset="180">
                     <i class="bi bi-person-badge"></i>
-                    <span>Inicio</span>
+                    <span>Introducción</span>
                 </a>
                 <a href="#perfil-profesional" class="cv-nav-item" data-scroll-offset="180">
                     <i class="bi bi-journal-text"></i>
@@ -222,7 +189,7 @@
         </div>
     </nav>
 
-    
+    </header>
 
     <main id="main-content" class="main-content" role="main">
         <section id="cv-hero" class="cv-hero-section py-5">
@@ -245,7 +212,7 @@
                                         <i class="bi bi-geo-alt text-info fs-4"></i>
                                         <div>
                                             <small class="text-white-50-enhanced d-block">Ubicación</small>
-                                            <span class="text-white-enhanced fw-semibold">Santa Ana · Corrientes</span>
+                                            <span class="text-white-enhanced fw-semibold">Resistencia · Chaco</span>
                                         </div>
                                     </div>
                                 </div>
@@ -253,21 +220,14 @@
                                     <div class="glass-card p-3 d-flex align-items-center gap-3">
                                         <i class="bi bi-telephone text-success fs-4"></i>
                                         <div>
-                                            <small class="text-white-50-enhanced d-block">Teléfonos</small>
-                                            <span class="text-white-enhanced fw-semibold">+54 3765 041832 · +54 3625 314001</span>
+                                            <small class="text-white-50-enhanced d-block">Teléfono</small>
+                                            <span class="text-white-enhanced fw-semibold">+54 3765 041832</span>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="d-flex flex-column flex-sm-row gap-3">
-                                <a href="mailto:drmvillamandos@gmail.com" class="btn btn-outline-light glass-button-pro px-4 py-3 fw-medium">
-                                    <i class="bi bi-envelope-open me-2"></i>Contactar por email
-                                </a>
-                                <a href="javascript:window.print();" class="btn btn-primary glass-button-pro px-4 py-3 fw-medium">
-                                    <i class="bi bi-printer me-2"></i>Imprimir CV
-                                </a>
-                            </div>
+                            
                         </div>
                     </div>
 
@@ -278,7 +238,7 @@
                                     <img src="../assets/media/images/drmv.jpg" alt="Dr. Mauricio Villamandos" class="rounded-circle img-fluid profile-image-enhanced" style="width: 150px; height: 150px; object-fit: cover;">
                                     <div class="status-indicator-pro bg-success"><i class="bi bi-check-lg text-white"></i></div>
                                 </div>
-                                <p class="text-white-50-enhanced mb-1">Oriundo de la provincia del Chaco · 40 años</p>
+                                <p class="text-white-50-enhanced mb-1">Oriundo de la provincia del Chaco · 41 años</p>
                             </div>
 
                             <div class="credentials-grid mb-4">
@@ -312,7 +272,7 @@
                                     <div class="col-6">
                                         <div class="stat-mini glass-card text-center p-3">
                                             <div class="stat-number text-success">4</div>
-                                            <div class="stat-label text-white-50-enhanced small">Provincias habilitadas</div>
+                                            <div class="stat-label text-white-50-enhanced small">Provincias con ejercicio</div>
                                         </div>
                                     </div>
                                     <div class="col-12">
@@ -542,8 +502,8 @@
         <section id="matriculas" class="cv-section py-5" aria-labelledby="matriculas-title">
             <div class="container">
                 <div class="glass-card p-5">
-                    <span class="badge bg-warning-subtle text-warning fw-semibold text-uppercase mb-3">Matrículas profesionales</span>
-                    <h2 id="matriculas-title" class="cv-section-title fw-bold text-primary-enhanced mb-4">Habilitaciones vigentes</h2>
+                    <h2 id="matriculas-title" class="cv-section-title fw-bold text-primary-enhanced mb-4">Matrículas profesionales</h2>
+                    
 
                     <div class="row g-4">
                         <div class="col-lg-4">
@@ -578,7 +538,7 @@
                             <div class="glass-card p-3 mt-3">
                                 <div class="d-flex align-items-center gap-3">
                                     <i class="bi bi-geo-alt text-info fs-4"></i>
-                                    <p class="text-white-50-enhanced mb-0">Habilitado para ejercer en Santa Ana (Corrientes), Posadas (Misiones), Resistencia (Chaco) y Ciudad Autónoma de Buenos Aires.</p>
+                                    <p class="text-white-50-enhanced mb-0">Habilitado actualmente para ejercer en Resistencia (Chaco) y Ciudad Autónoma de Buenos Aires.</p>
                                 </div>
                             </div>
                         </div>
@@ -713,31 +673,24 @@
                         <div class="col-md-4">
                             <div class="glass-card p-3 h-100">
                                 <h3 class="fs-6 text-white-enhanced mb-1">Email</h3>
-                                <a href="mailto:drmvillamandos@gmail.com" class="text-primary-enhanced text-decoration-none">drmvillamandos@gmail.com</a>
+                                <a href="mailto:infopsicodinamyc@gmail.com" class="text-primary-enhanced text-decoration-none">infopsicodinamyc@gmail.com</a>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="glass-card p-3 h-100">
-                                <h3 class="fs-6 text-white-enhanced mb-1">Teléfonos</h3>
-                                <p class="text-white-50-enhanced mb-0">+54 3765 041832 · +54 3625 314001</p>
+                                <h3 class="fs-6 text-white-enhanced mb-1">Teléfono</h3>
+                                <p class="text-white-50-enhanced mb-0">+54 3765 041832</p>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div class="glass-card p-3 h-100">
                                 <h3 class="fs-6 text-white-enhanced mb-1">Ubicación</h3>
-                                <p class="text-white-50-enhanced mb-0">Santa Ana · Corrientes · Argentina</p>
+                                <p class="text-white-50-enhanced mb-0">Resistencia · Chaco · Argentina</p>
                             </div>
                         </div>
                     </div>
 
-                    <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
-                        <a href="https://wa.me/5493765041832" class="btn btn-success glass-button-pro px-4 py-3 fw-medium" target="_blank">
-                            <i class="bi bi-whatsapp me-2"></i>Enviar mensaje
-                        </a>
-                        <a href="mailto:infopsicodinamyc@gmail.com" class="btn btn-outline-light glass-button-pro px-4 py-3 fw-medium">
-                            <i class="bi bi-envelope-open me-2"></i>Compartir antecedentes
-                        </a>
-                    </div>
+                    
                 </div>
             </div>
         </section>
@@ -772,7 +725,7 @@
                         <h6 class="fw-semibold text-white mb-2">Navegación</h6>
                         <div class="footer-nav-compact d-flex flex-wrap gap-3">
                             <a href="../index.html#main-content" class="footer-link-compact">
-                                <i class="bi bi-house-door me-1"></i>Inicio
+                                <i class="bi bi-house-door me-1"></i>
                             </a>
                             <a href="../index.html#sobre-mi" class="footer-link-compact">
                                 <i class="bi bi-person-lines-fill me-1"></i>Sobre mí
@@ -781,13 +734,10 @@
                                 <i class="bi bi-heart-pulse me-1"></i>Servicios
                             </a>
                             <a href="../index.html#trastornos" class="footer-link-compact">
-                                <i class="bi bi-clipboard2-data me-1"></i>Trastornos
+                                <i class="bi bi-clipboard2-data me-1"></i>Psicopatología general
                             </a>
                             <a href="../index.html#ubicacion" class="footer-link-compact">
                                 <i class="bi bi-geo-alt me-1"></i>Ubicación
-                            </a>
-                            <a href="inspiration.html" class="footer-link-compact">
-                                <i class="bi bi-lightbulb me-1"></i>Inspiración
                             </a>
                             <a href="cv.html" class="footer-link-compact">
                                 <i class="bi bi-person-badge me-1"></i>Currículum
@@ -832,7 +782,7 @@
                 <div class="footer-bottom-compact pt-3 border-top border-secondary border-opacity-25">
                     <div class="row align-items-center">
                         <div class="col-md-8">
-                            <p class="mb-0 text-light-subtle small">© 2025 Psi.Co.Di.Na.M.& C. - Dr. Mauricio Villamandos. Todos los derechos reservados.</p>
+                            <p class="mb-0 text-light-subtle small">© 2025 Psi.Co.Di.Na.M.& C. (Psiquiatría Convencional Dinámica Natural Metódica & Científica) - Dr. Mauricio Villamandos - Todos los derechos reservados.</p>
                         </div>
                         <div class="col-md-4 text-md-end">
                             <p class="mb-0 text-light-subtle small">Desarrollado con <i class="bi bi-heart-fill text-danger"></i></p>
