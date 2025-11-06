@@ -108,7 +108,7 @@ class ThemeManager {
                 console.warn('Background image element not found');
             }
         } else {
-            body.removeAttribute('data-theme');
+            body.setAttribute('data-theme', 'dark');
             if (themeIcon) {
                 themeIcon.className = 'bi bi-sun-fill icon-hover icon-lg icon-accent';
                 console.log('Updated theme icon to sun (dark mode)');

@@ -805,7 +805,7 @@ html.theme-transitioning .background-image::after {
 
 /* Light theme adjustments */
 [data-theme="light"] .btn-profile-email {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.4);
   border-color: rgba(0, 0, 0, 0.1);
   color: #1f2937;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);

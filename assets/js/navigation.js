@@ -448,74 +448,281 @@ class NavigationManager {
             return;
         }
 
-        // Toggle mobile menu
-        const toggleMobileMenu = () => {
-            const isOpen = mobileNav.classList.contains('open');
+        // Enhanced mobile menu state management
+        let isMenuOpen = false;
+        let menuAnimationFrame = null;
 
-            if (isOpen) {
-                // Close menu
-                mobileNav.classList.remove('open');
-                mobileNavOverlay.classList.remove('active');
-                document.body.style.overflow = '';
-                mobileMenuToggle.setAttribute('aria-expanded', 'false');
+        const toggleMobileMenu = (forceClose = false) => {
+            const shouldOpen = forceClose ? false : !isMenuOpen;
 
-                // Update toggle icon
-                const icon = mobileMenuToggle.querySelector('i');
-                if (icon) {
-                    icon.className = 'fas fa-bars';
-                }
-            } else {
-                // Open menu
-                mobileNav.classList.add('open');
-                mobileNavOverlay.classList.add('active');
-                document.body.style.overflow = 'hidden';
-                mobileMenuToggle.setAttribute('aria-expanded', 'true');
-
-                // Update toggle icon
-                const icon = mobileMenuToggle.querySelector('i');
-                if (icon) {
-                    icon.className = 'fas fa-times';
-                }
+            if (shouldOpen === isMenuOpen) {
+                return; // No change needed
             }
+
+            isMenuOpen = shouldOpen;
+
+            // Cancel any ongoing animation
+            if (menuAnimationFrame) {
+                cancelAnimationFrame(menuAnimationFrame);
+            }
+
+            // Use requestAnimationFrame for smoother animations
+            menuAnimationFrame = requestAnimationFrame(() => {
+                if (isMenuOpen) {
+                    // Open menu with enhanced animations
+                    mobileNav.classList.add('open');
+                    mobileNavOverlay.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+
+                    // Prevent scroll on iOS
+                    if (this.isIOS()) {
+                        document.body.style.position = 'fixed';
+                        document.body.style.width = '100%';
+                    }
+
+                    mobileMenuToggle.setAttribute('aria-expanded', 'true');
+
+                    // Enhanced icon animation
+                    this.animateMenuIcon(mobileMenuToggle, true);
+
+                    // Focus management
+                    mobileNav.focus();
+
+                } else {
+                    // Close menu
+                    mobileNav.classList.remove('open');
+                    mobileNavOverlay.classList.remove('active');
+                    document.body.style.overflow = '';
+
+                    // Restore scroll on iOS
+                    if (this.isIOS()) {
+                        document.body.style.position = '';
+                        document.body.style.width = '';
+                    }
+
+                    mobileMenuToggle.setAttribute('aria-expanded', 'false');
+
+                    // Enhanced icon animation
+                    this.animateMenuIcon(mobileMenuToggle, false);
+
+                    // Return focus to toggle button
+                    mobileMenuToggle.focus();
+                }
+
+                // Haptic feedback simulation (visual feedback for mobile)
+                this.triggerHapticFeedback();
+            });
         };
 
-        // Event listeners
-        mobileMenuToggle.addEventListener('click', toggleMobileMenu);
+        // Enhanced event listeners with passive listeners for better performance
+        mobileMenuToggle.addEventListener('click', () => toggleMobileMenu(), { passive: true });
 
         if (mobileNavClose) {
-            mobileNavClose.addEventListener('click', toggleMobileMenu);
+            mobileNavClose.addEventListener('click', () => toggleMobileMenu(true), { passive: true });
         }
 
-        mobileNavOverlay.addEventListener('click', toggleMobileMenu);
+        mobileNavOverlay.addEventListener('click', () => toggleMobileMenu(true), { passive: true });
 
-        // Close menu when clicking on a nav link
+        // Enhanced nav links with smooth closing animation
         const navLinks = mobileNav.querySelectorAll('.mobile-nav-menu a');
         navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                toggleMobileMenu();
-            });
+            link.addEventListener('click', (event) => {
+                // Allow default behavior for external links or same-page anchors
+                const href = link.getAttribute('href');
+                if (href && (href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:'))) {
+                    return;
+                }
+
+                // For same-page navigation, close menu after a short delay
+                event.preventDefault();
+                setTimeout(() => toggleMobileMenu(true), 150);
+
+                // Navigate after menu closes
+                setTimeout(() => {
+                    if (href && href.startsWith('#')) {
+                        const target = document.querySelector(href);
+                        if (target) {
+                            const offset = this.getScrollOffset(link);
+                            const targetTop = target.getBoundingClientRect().top + window.pageYOffset;
+
+                            window.scrollTo({
+                                top: targetTop - offset,
+                                behavior: 'smooth'
+                            });
+                        }
+                    } else if (href) {
+                        window.location.href = href;
+                    }
+                }, 300);
+            }, { passive: false });
         });
 
-        // Close menu on escape key
+        // Enhanced keyboard navigation
         document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && mobileNav.classList.contains('open')) {
-                toggleMobileMenu();
+            if (event.key === 'Escape' && isMenuOpen) {
+                event.preventDefault();
+                toggleMobileMenu(true);
                 mobileMenuToggle.focus();
             }
+
+            // Enhanced arrow key navigation within open menu
+            if (isMenuOpen && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+                event.preventDefault();
+                this.navigateMenuItems(navLinks, event.key === 'ArrowDown' ? 1 : -1);
+            }
         });
+
+        // Touch gesture support for mobile
+        this.setupTouchGestures(mobileNav, toggleMobileMenu);
 
         // Initialize ARIA attributes
         mobileMenuToggle.setAttribute('aria-expanded', 'false');
-        mobileMenuToggle.setAttribute('aria-label', 'Toggle mobile menu');
+        mobileMenuToggle.setAttribute('aria-label', 'Abrir menú de navegación');
         mobileMenuToggle.setAttribute('aria-controls', 'mobile-nav');
 
         if (mobileNavClose) {
-            mobileNavClose.setAttribute('aria-label', 'Close mobile menu');
+            mobileNavClose.setAttribute('aria-label', 'Cerrar menú de navegación');
         }
 
         mobileNav.setAttribute('id', 'mobile-nav');
         mobileNav.setAttribute('role', 'navigation');
-        mobileNav.setAttribute('aria-label', 'Mobile navigation menu');
+        mobileNav.setAttribute('aria-label', 'Menú de navegación móvil');
+        mobileNav.setAttribute('tabindex', '-1'); // Focusable for accessibility
+
+        // Prevent body scroll when menu is open
+        mobileNav.addEventListener('touchmove', (event) => {
+            if (isMenuOpen) {
+                event.preventDefault();
+            }
+        }, { passive: false });
+    }
+
+    // Helper method to detect iOS devices
+    isIOS() {
+        return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+               (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+
+    // Enhanced menu icon animation
+    animateMenuIcon(toggleButton, isOpening) {
+        const icon = toggleButton.querySelector('i');
+        if (!icon) return;
+
+        // Add smooth transition
+        icon.style.transition = 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease';
+
+        if (isOpening) {
+            // Animate to X
+            icon.className = 'fas fa-times';
+            icon.style.transform = 'rotate(180deg) scale(1.1)';
+            setTimeout(() => {
+                icon.style.transform = 'rotate(0deg) scale(1)';
+            }, 150);
+        } else {
+            // Animate back to bars
+            icon.style.transform = 'rotate(90deg) scale(0.9)';
+            setTimeout(() => {
+                icon.className = 'fas fa-bars';
+                icon.style.transform = 'rotate(0deg) scale(1)';
+            }, 150);
+        }
+    }
+
+    // Simulate haptic feedback for mobile devices
+    triggerHapticFeedback() {
+        // Visual feedback (works on all devices)
+        const feedback = document.createElement('div');
+        feedback.style.cssText = `
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: rgba(74, 111, 165, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            pointer-events: none;
+            z-index: 9999;
+            animation: hapticPulse 0.3s ease-out;
+        `;
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes hapticPulse {
+                0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+                50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.7; }
+                100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            }
+        `;
+
+        document.head.appendChild(style);
+        document.body.appendChild(feedback);
+
+        setTimeout(() => {
+            document.body.removeChild(feedback);
+            document.head.removeChild(style);
+        }, 300);
+
+        // Try to trigger actual haptic feedback if available
+        if (navigator.vibrate) {
+            navigator.vibrate(50);
+        }
+    }
+
+    // Enhanced keyboard navigation for menu items
+    navigateMenuItems(navLinks, direction) {
+        const activeElement = document.activeElement;
+        const currentIndex = Array.from(navLinks).findIndex(link => link === activeElement);
+
+        let nextIndex;
+        if (currentIndex === -1) {
+            nextIndex = direction > 0 ? 0 : navLinks.length - 1;
+        } else {
+            nextIndex = currentIndex + direction;
+            if (nextIndex < 0) nextIndex = navLinks.length - 1;
+            if (nextIndex >= navLinks.length) nextIndex = 0;
+        }
+
+        navLinks[nextIndex].focus();
+    }
+
+    // Touch gesture support for mobile menu
+    setupTouchGestures(mobileNav, toggleMenu) {
+        let startX = 0;
+        let startY = 0;
+        let isTracking = false;
+
+        const handleTouchStart = (event) => {
+            startX = event.touches[0].clientX;
+            startY = event.touches[0].clientY;
+            isTracking = true;
+        };
+
+        const handleTouchMove = (event) => {
+            if (!isTracking) return;
+
+            const currentX = event.touches[0].clientX;
+            const currentY = event.touches[0].clientY;
+            const diffX = startX - currentX;
+            const diffY = startY - currentY;
+
+            // Only handle horizontal swipes
+            if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+                if (diffX > 0) {
+                    // Swipe left - close menu
+                    toggleMenu(true);
+                }
+                isTracking = false;
+            }
+        };
+
+        const handleTouchEnd = () => {
+            isTracking = false;
+        };
+
+        mobileNav.addEventListener('touchstart', handleTouchStart, { passive: true });
+        mobileNav.addEventListener('touchmove', handleTouchMove, { passive: true });
+        mobileNav.addEventListener('touchend', handleTouchEnd, { passive: true });
     }
 }
 
