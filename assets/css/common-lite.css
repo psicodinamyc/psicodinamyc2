@@ -1943,7 +1943,31 @@ html[data-theme="light"] .profile-credentials {
 
 .footer-logo-bg {
   max-width: 420px;
-  filter: grayscale(1);
+  filter: grayscale(1) drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+}
+
+/* Footer logo breathing animation */
+@keyframes footerLogoBreathing {
+  0%, 100% {
+    opacity: 0.06;
+    filter: grayscale(1) drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+  }
+  50% {
+    opacity: 0.12;
+    filter: grayscale(1) drop-shadow(0 0 30px rgba(255, 255, 255, 0.5));
+  }
+}
+
+/* Light theme footer logo breathing animation */
+@keyframes footerLogoBreathingLight {
+  0%, 100% {
+    opacity: 0.08;
+    filter: grayscale(0.7) drop-shadow(0 0 15px rgba(0, 0, 0, 0.2));
+  }
+  50% {
+    opacity: 0.15;
+    filter: grayscale(0.7) drop-shadow(0 0 25px rgba(0, 0, 0, 0.4));
+  }
 }
 
 .footer-content {
@@ -2141,7 +2165,11 @@ html[data-theme="light"] .footer-professional {
 
 html[data-theme="light"] .footer-background-logo {
   opacity: 0.08;
-  animation: footerLogoBreathing 4s ease-in-out infinite;
+  animation: footerLogoBreathingLight 4s ease-in-out infinite;
+}
+
+html[data-theme="light"] .footer-logo-bg {
+  filter: grayscale(0.7) drop-shadow(0 0 15px rgba(0, 0, 0, 0.2));
 }
 
 html[data-theme="light"] .footer-brand-box {
