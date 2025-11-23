@@ -12,9 +12,13 @@ class NavigationManager {
         this.scrollProgress = document.getElementById('scroll-progress');
         this.cvNavItems = Array.from(document.querySelectorAll('.cv-nav-item'));
 
-        // === Estado interno ===
+    // === Estado interno ===
         this.scrollCallbacks = [];
         this.scrollTicking = false;
+        this.lastScrollY = 0;
+        this.scrollDirection = 'down';
+        this.headerElement = document.querySelector('.header');
+        this.headerTransform = 0;
         this.sectionHighlightTimers = new Map();
 
         // Secciones del CV (con fallback automático por si no existe la barra dedicada)
@@ -108,7 +112,7 @@ class NavigationManager {
     }
 
     setupSmoothScrolling() {
-        // Scroll suave con soporte para offsets personalizados (ideal para headers fijos)
+        // Enhanced smooth scrolling with better performance and easing
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', (event) => {
                 const href = anchor.getAttribute('href');
@@ -125,11 +129,11 @@ class NavigationManager {
 
                 const offset = this.getScrollOffset(anchor);
                 const targetTop = target.getBoundingClientRect().top + window.pageYOffset;
+                const startPosition = window.pageYOffset;
+                const distance = targetTop - offset - startPosition;
+                const duration = Math.min(Math.max(Math.abs(distance) / 2, 300), 1000); // Dynamic duration based on distance
 
-                window.scrollTo({
-                    top: targetTop - offset,
-                    behavior: 'smooth'
-                });
+                this.smoothScrollTo(targetTop - offset, duration);
 
                 // Feedback visual para los anchors marcados (ej.: elementos del CV)
                 if (anchor.classList.contains('cv-nav-item') || anchor.dataset.highlight === 'section') {
@@ -185,7 +189,29 @@ class NavigationManager {
         }
     }
 
-    // --- Integración de utilidades del CV (antiguo cv.js) ---
+    smoothScrollTo(targetPosition, duration = 800) {
+        const startPosition = window.pageYOffset;
+        const distance = targetPosition - startPosition;
+        const startTime = performance.now();
+
+        const easeInOutCubic = (t) => {
+            return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        };
+
+        const animateScroll = (currentTime) => {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const easedProgress = easeInOutCubic(progress);
+
+            window.scrollTo(0, startPosition + distance * easedProgress);
+
+            if (progress < 1) {
+                requestAnimationFrame(animateScroll);
+            }
+        };
+
+        requestAnimationFrame(animateScroll);
+    }
     setupScrollUtilities() {
         if (!this.scrollToTopBtn && !this.scrollProgress) {
             return;
@@ -328,7 +354,34 @@ class NavigationManager {
         }
     }
 
-    // --- Infraestructura de listeners de scroll ---
+    updateHeaderOnScroll(currentScrollY) {
+        if (!this.headerElement) return;
+
+        // Smooth header hide/show based on scroll direction
+        const headerHeight = this.headerElement.offsetHeight;
+        const scrollThreshold = 100;
+
+        if (currentScrollY > scrollThreshold) {
+            if (this.scrollDirection === 'down' && this.headerTransform === 0) {
+                // Hide header smoothly
+                this.headerTransform = -headerHeight;
+                this.headerElement.style.transform = `translateY(${this.headerTransform}px)`;
+            } else if (this.scrollDirection === 'up' && this.headerTransform !== 0) {
+                // Show header smoothly
+                this.headerTransform = 0;
+                this.headerElement.style.transform = `translateY(${this.headerTransform}px)`;
+            }
+        } else {
+            // Reset header position when near top
+            if (this.headerTransform !== 0) {
+                this.headerTransform = 0;
+                this.headerElement.style.transform = `translateY(${this.headerTransform}px)`;
+            }
+        }
+
+        // Add scrolled class for additional styling
+        this.headerElement.classList.toggle('header-scrolled', currentScrollY > 50);
+    }
     attachScrollListeners() {
         if (!this.scrollCallbacks.length) {
             return;
@@ -347,8 +400,20 @@ class NavigationManager {
         }
 
         this.scrollTicking = true;
+
         requestAnimationFrame(() => {
+            const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
+
+            // Determine scroll direction
+            this.scrollDirection = currentScrollY > this.lastScrollY ? 'down' : 'up';
+            this.lastScrollY = currentScrollY;
+
+            // Optimize header behavior
+            this.updateHeaderOnScroll(currentScrollY);
+
+            // Execute registered scroll callbacks
             this.scrollCallbacks.forEach(callback => callback());
+
             this.scrollTicking = false;
         });
     }
