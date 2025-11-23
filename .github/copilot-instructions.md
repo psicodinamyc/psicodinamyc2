@@ -8,7 +8,7 @@ This is a professional psychiatrist website for Dr. Mauricio Villamandos, featur
 ### Core Components
 - **Main Website** (`index.html`, `public/cv.html`, `public/inspiration.html`, `public/terms.html`) - Professional portfolio and practice information
 - **HCPE System** (`public/hcpe_*.html`) - Electronic psychiatric medical records demonstration
-- **Assessment Scales** (`escalas/` directory) - Psychological evaluation tools (HAM-D, MMSE, PANSS, MoCA, etc.)
+- **Assessment Scales** (`escalas/` directory) - Psychological evaluation tools (HAM-D, MMSE, PANSS, BPRS-18, Barrero-S, DAST-10, WHOQOL-BREEF, etc.)
 - **Assets System** (`assets/` with `css/`, `js/`, `media/` subdirectories) - Organized resource management
 
 ### Technology Stack

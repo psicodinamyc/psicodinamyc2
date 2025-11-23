@@ -304,6 +304,63 @@
                 padding: 0.75rem;
             }
         }
+
+        /* Form styles for patient data section */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 0.375rem;
+            font-size: 0.875rem;
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: 0;
+            box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+        }
+
+        .voice-controls {
+            margin-top: 0.5rem;
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .voice-controls .btn {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+        }
+
+        .dark-mode .form-control {
+            background-color: #3d3d3d;
+            color: #f0f0f0;
+            border-color: #555;
+        }
+
+        .dark-mode .form-control:focus {
+            border-color: #4a90e2;
+            box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.25);
+        }
     </style>
 </head>
 <body>
@@ -383,9 +440,6 @@
         <button class="btn btn-outline-primary" onclick="window.open('escalas/ham_d.html', '_blank')">
             <i class="fas fa-brain"></i> HAM-A
         </button>
-        <button class="btn btn-outline-primary" onclick="window.open('escalas/moca.html', '_blank')">
-            <i class="fas fa-brain"></i> MoCA
-        </button>
         <button class="btn btn-outline-primary" onclick="window.open('escalas/mmse.html', '_blank')">
             <i class="fas fa-brain"></i> MMSE
         </button>
@@ -408,6 +462,180 @@
 
     <!-- Main Content -->
     <main class="container animate__animated animate__fadeIn">
+        <section class="form-section">
+            <h2>1. DATOS GENERALES</h2>
+            
+            <!-- Primera fila compacta -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Lugar de evaluación:</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Fecha de evaluación:</label>
+                    <input type="date" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Modalidad:</label>
+                    <select class="form-control">
+                        <option value="">Presencial</option>
+                        <option value="virtual">Virtual</option>
+                        <option value="domicilio">Domicilio</option>
+                        <option value="urgencia">Urgencia</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Código del paciente:</label>
+                    <input type="text" class="form-control">
+                </div>
+            </div>
+            
+            <!-- Datos personales agrupados -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Nombre:</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Apellido:</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>DNI:</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Nacionalidad:</label>
+                    <select class="form-control">
+                        <option value="">Seleccione...</option>
+                        <option value="Argentina">Argentino/a</option>
+                        <option value="Paraguay">Paraguayo/a</option>
+                        <option value="Brasil">Brasilero/a</option>
+                        <option value="Uruguay">Uruguayo/a</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Datos demográficos -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Sexo/género:</label>
+                    <select class="form-control">
+                        <option value="">Seleccione...</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="femenino">Femenino</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Fecha de nacimiento:</label>
+                    <input type="date" name="fechaNacimiento" required onchange="calcularEdad(this.value)">
+                </div>
+                <div class="form-group">
+                    <label>Edad actual:</label>
+                    <input type="text" name="edad" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Estado civil:</label>
+                    <select class="form-control">
+                        <option value="">Seleccione...</option>
+                        <option value="soltero">Soltero</option>
+                        <option value="casado">Casado</option>
+                        <option value="viudo">Viudo</option>
+                        <option value="divorciado">Divorciado</option>
+                        <option value="concubinato">Concubinato</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Información de contacto -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Domicilio:</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>C.P.:</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Celular:</label>
+                    <input type="tel" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" class="form-control">
+                </div>
+            </div>
+            
+            <!-- Información profesional y de salud -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Ocupación:</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Escolaridad:</label>
+                    <select class="form-control">
+                        <option value="">Seleccione...</option>
+                        <option value="primario">Primario</option>
+                        <option value="secundario">Secundario</option>
+                        <option value="terciario">Terciario</option>
+                        <option value="universitario">Universitario</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Obra social:</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Número:</label>
+                    <input type="text" class="form-control">
+                </div>
+            </div>
+            
+            <!-- Contactos de referencia -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Referente 1:</label>
+                    <input type="text" class="form-control" placeholder="nombre y apellido">
+                </div>
+                <div class="form-group">
+                    <label>Contacto:</label>
+                    <input type="tel" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Relación:</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Psicólogo/a:</label>
+                    <input type="text" class="form-control" placeholder="nombre y apellido">
+                </div>
+            </div>
+            
+            <!-- Observaciones -->
+            <div class="form-group">
+                <label>Observaciones:</label>
+                <textarea id="observaciones-generales" class="form-control"></textarea>
+                <div class="voice-controls">
+                    <button onclick="iniciarDictado('observaciones-generales')" class="btn btn-sm btn-outline-secondary">
+                        <i class="fas fa-microphone"></i> Dictar
+                    </button>
+                    <button onclick="leer('observaciones-generales')" class="btn btn-sm btn-outline-secondary">
+                        <i class="fas fa-volume-up"></i> Leer
+                    </button>
+                    <select id="vozSelect" class="form-control" style="width: auto;">
+                        <option value="">Seleccionar voz...</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
         <section class="form-section">
             <h1><i class="fas fa-brain"></i> Escala Breve de Evaluación Psiquiátrica (BPRS-18)</h1>
             <p class="text-muted mb-4">Complete cada ítem seleccionando la puntuación que mejor describa el estado del paciente (0-7).</p>
@@ -471,6 +699,123 @@
 
     <!-- Theme Manager -->
     <script src="../assets/js/theme.js"></script>
+
+    <!-- Voice and form functionality -->
+    <script>
+        // Función para calcular la edad
+        function calcularEdad(fechaNacimiento) {
+            if (!fechaNacimiento) return;
+            
+            const hoy = new Date();
+            const nacimiento = new Date(fechaNacimiento);
+            let edad = hoy.getFullYear() - nacimiento.getFullYear();
+            const mes = hoy.getMonth() - nacimiento.getMonth();
+            
+            if (mes < 0 || (mes === 0 && hoy.getDate() < nacimiento.getDate())) {
+                edad--;
+            }
+            
+            document.querySelector('input[name="edad"]').value = edad;
+        }
+
+        // Variables para reconocimiento de voz
+        let reconocimiento;
+        let sintetizador;
+
+        // Función para iniciar dictado
+        function iniciarDictado(elementId) {
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                alert('Tu navegador no soporta reconocimiento de voz.');
+                return;
+            }
+
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            reconocimiento = new SpeechRecognition();
+            reconocimiento.lang = 'es-ES'; // Español
+            reconocimiento.continuous = false;
+            reconocimiento.interimResults = false;
+
+            reconocimiento.onresult = function(event) {
+                const texto = event.results[0][0].transcript;
+                document.getElementById(elementId).value += texto + ' ';
+            };
+
+            reconocimiento.onerror = function(event) {
+                console.error('Error en reconocimiento de voz:', event.error);
+            };
+
+            reconocimiento.start();
+        }
+
+        // Función para leer texto
+        function leer(elementId) {
+            if (!('speechSynthesis' in window)) {
+                alert('Tu navegador no soporta síntesis de voz.');
+                return;
+            }
+
+            const texto = document.getElementById(elementId).value;
+            if (!texto) {
+                alert('No hay texto para leer.');
+                return;
+            }
+
+            sintetizador = window.speechSynthesis;
+            const mensaje = new SpeechSynthesisUtterance(texto);
+            
+            // Configurar voz en español si está disponible
+            const voces = sintetizador.getVoices();
+            const vozEspanol = voces.find(voz => voz.lang.startsWith('es'));
+            if (vozEspanol) {
+                mensaje.voice = vozEspanol;
+            }
+            
+            sintetizador.speak(mensaje);
+        }
+
+        // Inicializar selector de voces
+        function inicializarVoces() {
+            const vozSelect = document.getElementById('vozSelect');
+            if (!vozSelect) return;
+
+            function cargarVoces() {
+                const voces = speechSynthesis.getVoices();
+                vozSelect.innerHTML = '<option value="">Seleccionar voz...</option>';
+                
+                voces.forEach((voz, index) => {
+                    const option = document.createElement('option');
+                    option.value = index;
+                    option.textContent = `${voz.name} (${voz.lang})`;
+                    vozSelect.appendChild(option);
+                });
+            }
+
+            cargarVoces();
+            if (speechSynthesis.onvoiceschanged !== undefined) {
+                speechSynthesis.onvoiceschanged = cargarVoces;
+            }
+
+            vozSelect.addEventListener('change', function() {
+                const voces = speechSynthesis.getVoices();
+                const vozSeleccionada = voces[this.value];
+                if (vozSeleccionada) {
+                    // Guardar la voz seleccionada para futuras lecturas
+                    localStorage.setItem('vozSeleccionada', this.value);
+                }
+            });
+
+            // Cargar voz guardada
+            const vozGuardada = localStorage.getItem('vozSeleccionada');
+            if (vozGuardada) {
+                vozSelect.value = vozGuardada;
+            }
+        }
+
+        // Inicializar cuando el documento esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            inicializarVoces();
+        });
+    </script>
 
     <script>
         // Symptoms data

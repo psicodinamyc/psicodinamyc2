@@ -454,5 +454,106 @@ document.addEventListener('themechange', () => {
     }, 100);
 });
 
+// Función para calcular la edad
+function calcularEdad(fechaNacimiento) {
+    if (!fechaNacimiento) return;
+    
+    const hoy = new Date();
+    const nacimiento = new Date(fechaNacimiento);
+    let edad = hoy.getFullYear() - nacimiento.getFullYear();
+    const mes = hoy.getMonth() - nacimiento.getMonth();
+    
+    if (mes < 0 || (mes === 0 && hoy.getDate() < nacimiento.getDate())) {
+        edad--;
+    }
+    
+    const edadInput = document.querySelector('input[name="edad"]');
+    if (edadInput) {
+        edadInput.value = edad;
+    }
+}
+
+// Variables para reconocimiento de voz
+let reconocimiento = null;
+
+// Función para iniciar dictado
+function iniciarDictado(idTextarea) {
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+        alert('Tu navegador no soporta reconocimiento de voz.');
+        return;
+    }
+    
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    reconocimiento = new SpeechRecognition();
+    reconocimiento.lang = 'es-ES'; // Español
+    reconocimiento.continuous = false;
+    reconocimiento.interimResults = false;
+    
+    reconocimiento.onresult = function(event) {
+        const texto = event.results[0][0].transcript;
+        const textarea = document.getElementById(idTextarea);
+        if (textarea) {
+            textarea.value += (textarea.value ? ' ' : '') + texto;
+        }
+    };
+    
+    reconocimiento.onerror = function(event) {
+        console.error('Error en reconocimiento de voz:', event.error);
+    };
+    
+    reconocimiento.start();
+}
+
+// Función para leer texto en voz alta
+function leer(idTextarea) {
+    if (!('speechSynthesis' in window)) {
+        alert('Tu navegador no soporta síntesis de voz.');
+        return;
+    }
+    
+    const textarea = document.getElementById(idTextarea);
+    if (!textarea || !textarea.value) {
+        alert('No hay texto para leer.');
+        return;
+    }
+    
+    const utterance = new SpeechSynthesisUtterance(textarea.value);
+    
+    const vozSelect = document.getElementById('vozSelect');
+    if (vozSelect && vozSelect.value) {
+        const voces = speechSynthesis.getVoices();
+        const vozSeleccionada = voces.find(voz => voz.name === vozSelect.value);
+        if (vozSeleccionada) {
+            utterance.voice = vozSeleccionada;
+        }
+    }
+    
+    speechSynthesis.speak(utterance);
+}
+
+// Inicializar selector de voces
+document.addEventListener('DOMContentLoaded', function() {
+    // Inicializar voces para síntesis de voz
+    if ('speechSynthesis' in window) {
+        speechSynthesis.onvoiceschanged = function() {
+            const voces = speechSynthesis.getVoices();
+            const vozSelect = document.getElementById('vozSelect');
+            if (vozSelect) {
+                vozSelect.innerHTML = '<option value="">Seleccionar voz...</option>';
+                voces.forEach(voz => {
+                    if (voz.lang.startsWith('es')) { // Solo voces en español
+                        const option = document.createElement('option');
+                        option.value = voz.name;
+                        option.textContent = voz.name + ' (' + voz.lang + ')';
+                        vozSelect.appendChild(option);
+                    }
+                });
+            }
+        };
+        // Forzar carga de voces
+        speechSynthesis.getVoices();
+    }
+});
+
 // Export configuration for external use
 window.WHOQOL_CONFIG = WHOQOL_CONFIG;

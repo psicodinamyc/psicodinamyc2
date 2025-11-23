@@ -54,6 +54,10 @@
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
 
+    <!-- jsPDF and html2canvas for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
     <!-- JSON-LD -->
     <script type="application/ld+json">
     {
@@ -890,8 +894,11 @@
             </div>
 
             <div class="action-buttons no-print">
-                <button type="button" class="action-btn btn-export" onclick="exportarAWord()">
-                    <i class="bi bi-file-earmark-arrow-down"></i> Exportar reporte
+                <button type="button" class="action-btn btn-export" onclick="exportarAPDF()">
+                    <i class="bi bi-file-earmark-arrow-down"></i> Exportar PDF
+                </button>
+                <button type="button" class="action-btn btn-word" onclick="exportarAWord()">
+                    <i class="bi bi-file-earmark-word"></i> Exportar Word
                 </button>
                 <button type="button" class="action-btn btn-print" onclick="imprimirDocumento()">
                     <i class="bi bi-printer"></i> Imprimir

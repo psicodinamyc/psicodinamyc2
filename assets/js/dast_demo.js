@@ -489,3 +489,256 @@ document.addEventListener('themechange', () => {
 	if (!dastChartInstance) return;
 	updateChart(dastState.score, dastState.severityKey);
 });
+
+/* ============================================================
+   HCPE Voice Controls and Age Calculation Functions
+   ============================================================ */
+
+let recognition = null;
+let isListening = false;
+let selectedVoice = null;
+
+// Inicializar reconocimiento de voz
+function inicializarReconocimiento() {
+	if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+		console.warn('Reconocimiento de voz no soportado en este navegador');
+		return null;
+	}
+
+	const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+	recognition = new SpeechRecognition();
+	recognition.continuous = false;
+	recognition.interimResults = false;
+	recognition.lang = 'es-ES'; // Español de España
+
+	recognition.onstart = function() {
+		isListening = true;
+		showToast({
+			title: 'Escuchando...',
+			message: 'Hable claramente. El reconocimiento se detendrá automáticamente.',
+			variant: 'info'
+		});
+	};
+
+	recognition.onresult = function(event) {
+		const transcript = event.results[0][0].transcript;
+		const activeElement = document.activeElement;
+
+		if (activeElement && activeElement.tagName === 'TEXTAREA') {
+			activeElement.value += (activeElement.value ? ' ' : '') + transcript;
+			activeElement.dispatchEvent(new Event('input', { bubbles: true }));
+		}
+	};
+
+	recognition.onend = function() {
+		isListening = false;
+		showToast({
+			title: 'Reconocimiento completado',
+			message: 'El texto ha sido agregado al campo activo.',
+			variant: 'success',
+			delay: 2000
+		});
+	};
+
+	recognition.onerror = function(event) {
+		isListening = false;
+		showToast({
+			title: 'Error de reconocimiento',
+			message: 'No se pudo procesar el audio. Intente nuevamente.',
+			variant: 'danger'
+		});
+		console.error('Error de reconocimiento:', event.error);
+	};
+
+	return recognition;
+}
+
+// Función para iniciar dictado
+function iniciarDictado(textareaId) {
+	if (isListening) {
+		showToast({
+			title: 'Ya escuchando',
+			message: 'Detenga el reconocimiento actual antes de iniciar uno nuevo.',
+			variant: 'warning'
+		});
+		return;
+	}
+
+	if (!recognition) {
+		recognition = inicializarReconocimiento();
+	}
+
+	const textarea = document.getElementById(textareaId);
+	if (textarea) {
+		textarea.focus();
+	}
+
+	try {
+		recognition.start();
+	} catch (error) {
+		console.error('Error al iniciar reconocimiento:', error);
+		showToast({
+			title: 'Error',
+			message: 'No se pudo iniciar el reconocimiento de voz.',
+			variant: 'danger'
+		});
+	}
+}
+
+// Función para leer texto en voz alta
+function leer(textareaId) {
+	const textarea = document.getElementById(textareaId);
+	if (!textarea || !textarea.value.trim()) {
+		showToast({
+			title: 'Sin contenido',
+			message: 'El campo está vacío. Escriba algo para poder leerlo.',
+			variant: 'warning'
+		});
+		return;
+	}
+
+	if (!('speechSynthesis' in window)) {
+		showToast({
+			title: 'No soportado',
+			message: 'La síntesis de voz no está disponible en este navegador.',
+			variant: 'warning'
+		});
+		return;
+	}
+
+	// Cancelar cualquier síntesis en curso
+	speechSynthesis.cancel();
+
+	const utterance = new SpeechSynthesisUtterance(textarea.value);
+
+	// Configurar voz si está seleccionada
+	if (selectedVoice) {
+		utterance.voice = selectedVoice;
+	} else {
+		// Intentar seleccionar una voz en español
+		const voices = speechSynthesis.getVoices();
+		const spanishVoice = voices.find(voice => voice.lang.startsWith('es'));
+		if (spanishVoice) {
+			utterance.voice = spanishVoice;
+		}
+	}
+
+	utterance.lang = 'es-ES';
+	utterance.rate = 0.9;
+	utterance.pitch = 1;
+	utterance.volume = 0.8;
+
+	utterance.onstart = function() {
+		showToast({
+			title: 'Leyendo...',
+			message: 'Reproduciendo el contenido del campo.',
+			variant: 'info',
+			delay: 1500
+		});
+	};
+
+	utterance.onend = function() {
+		showToast({
+			title: 'Lectura completada',
+			message: 'El contenido ha sido leído completamente.',
+			variant: 'success',
+			delay: 2000
+		});
+	};
+
+	utterance.onerror = function(event) {
+		showToast({
+			title: 'Error de síntesis',
+			message: 'No se pudo reproducir el audio.',
+			variant: 'danger'
+		});
+		console.error('Error de síntesis:', event.error);
+	};
+
+	speechSynthesis.speak(utterance);
+}
+
+// Función para calcular edad
+function calcularEdad(fechaNacimiento) {
+	const fechaNac = new Date(fechaNacimiento);
+	const hoy = new Date();
+
+	if (isNaN(fechaNac.getTime())) {
+		console.warn('Fecha de nacimiento inválida');
+		return;
+	}
+
+	let edad = hoy.getFullYear() - fechaNac.getFullYear();
+	const mesActual = hoy.getMonth();
+	const mesNac = fechaNac.getMonth();
+
+	if (mesActual < mesNac || (mesActual === mesNac && hoy.getDate() < fechaNac.getDate())) {
+		edad--;
+	}
+
+	const edadInput = document.querySelector('input[name="edad"]');
+	if (edadInput) {
+		edadInput.value = edad;
+	}
+
+	return edad;
+}
+
+// Inicializar voces disponibles para el selector
+function inicializarVoces() {
+	if (!('speechSynthesis' in window)) return;
+
+	const vozSelect = document.getElementById('vozSelect');
+	if (!vozSelect) return;
+
+	function cargarVoces() {
+		const voices = speechSynthesis.getVoices();
+		const spanishVoices = voices.filter(voice => voice.lang.startsWith('es'));
+
+		vozSelect.innerHTML = '<option value="">Seleccionar voz...</option>';
+
+		spanishVoices.forEach((voice, index) => {
+			const option = document.createElement('option');
+			option.value = index;
+			option.textContent = `${voice.name} (${voice.lang})`;
+			option.dataset.voiceIndex = index;
+			vozSelect.appendChild(option);
+		});
+
+		if (spanishVoices.length > 0 && !selectedVoice) {
+			selectedVoice = spanishVoices[0];
+			vozSelect.value = '0';
+		}
+	}
+
+	cargarVoces();
+
+	if (speechSynthesis.onvoiceschanged !== undefined) {
+		speechSynthesis.onvoiceschanged = cargarVoces;
+	}
+
+	vozSelect.addEventListener('change', function() {
+		const voices = speechSynthesis.getVoices();
+		const selectedIndex = parseInt(this.value);
+		if (!isNaN(selectedIndex) && voices[selectedIndex]) {
+			selectedVoice = voices[selectedIndex];
+		}
+	});
+}
+
+// Inicializar funcionalidades de HCPE al cargar la página
+document.addEventListener('DOMContentLoaded', function() {
+	// Inicializar reconocimiento de voz
+	inicializarReconocimiento();
+
+	// Inicializar selector de voces
+	inicializarVoces();
+
+	// Configurar event listeners para campos de fecha de nacimiento
+	const fechaNacimientoInputs = document.querySelectorAll('input[name="fechaNacimiento"]');
+	fechaNacimientoInputs.forEach(input => {
+		input.addEventListener('change', function() {
+			calcularEdad(this.value);
+		});
+	});
+});

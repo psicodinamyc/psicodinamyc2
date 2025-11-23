@@ -942,3 +942,157 @@ function showToast({ title, message, variant = 'info', delay = 4200 }) {
 	toast.show();
 	toastEl.addEventListener('hidden.bs.toast', () => toastEl.remove());
 }
+
+/* ============================================================
+   HCPE Voice Controls and Age Calculation Functions
+   Funciones para controles de voz y cálculo de edad
+   ============================================================ */
+
+let recognition = null;
+let isListening = false;
+
+// Inicializar voces disponibles para síntesis de voz
+function inicializarVoces() {
+	const vozSelect = document.getElementById('vozSelect');
+	if (!vozSelect || !window.speechSynthesis) return;
+
+	const voces = speechSynthesis.getVoices();
+	vozSelect.innerHTML = '<option value="">Seleccionar voz...</option>';
+
+	voces.forEach((voz, index) => {
+		if (voz.lang.startsWith('es')) {
+			const option = document.createElement('option');
+			option.value = index;
+			option.textContent = `${voz.name} (${voz.lang})`;
+			vozSelect.appendChild(option);
+		}
+	});
+
+	if (voces.length === 0) {
+		setTimeout(inicializarVoces, 100);
+	}
+}
+
+// Calcular edad basada en fecha de nacimiento
+function calcularEdad(fechaNacimiento) {
+	if (!fechaNacimiento) return;
+
+	const fechaNac = new Date(fechaNacimiento);
+	const hoy = new Date();
+	
+	let edad = hoy.getFullYear() - fechaNac.getFullYear();
+	const mes = hoy.getMonth() - fechaNac.getMonth();
+	
+	if (mes < 0 || (mes === 0 && hoy.getDate() < fechaNac.getDate())) {
+		edad--;
+	}
+	
+	const edadInput = document.getElementById('edad');
+	if (edadInput) {
+		edadInput.value = edad;
+	}
+}
+
+// Iniciar dictado para un elemento específico
+function iniciarDictado(elementId) {
+	const elemento = document.getElementById(elementId);
+	if (!elemento) return;
+
+	if (!recognition) {
+		recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+		recognition.lang = 'es-ES';
+		recognition.continuous = false;
+		recognition.interimResults = false;
+
+		recognition.onstart = () => {
+			isListening = true;
+			showToast({
+				title: 'Dictado activado',
+				message: 'Hable claramente. El dictado se detendrá automáticamente.',
+				variant: 'info'
+			});
+		};
+
+		recognition.onresult = (event) => {
+			const transcript = event.results[0][0].transcript;
+			elemento.value += (elemento.value ? ' ' : '') + transcript;
+		};
+
+		recognition.onend = () => {
+			isListening = false;
+			showToast({
+				title: 'Dictado finalizado',
+				message: 'El texto se agregó al campo.',
+				variant: 'success'
+			});
+		};
+
+		recognition.onerror = (event) => {
+			isListening = false;
+			showToast({
+				title: 'Error en dictado',
+				message: 'No se pudo procesar el audio. Verifique permisos de micrófono.',
+				variant: 'danger'
+			});
+		};
+	}
+
+	if (isListening) {
+		recognition.stop();
+	} else {
+		recognition.start();
+	}
+}
+
+// Leer texto en voz alta
+function leer(elementId) {
+	const elemento = document.getElementById(elementId);
+	const vozSelect = document.getElementById('vozSelect');
+	
+	if (!elemento || !elemento.value.trim()) {
+		showToast({
+			title: 'Sin texto',
+			message: 'No hay texto para leer en este campo.',
+			variant: 'warning'
+		});
+		return;
+	}
+
+	if (!window.speechSynthesis) {
+		showToast({
+			title: 'No soportado',
+			message: 'La síntesis de voz no está disponible en este navegador.',
+			variant: 'warning'
+		});
+		return;
+	}
+
+	const utterance = new SpeechSynthesisUtterance(elemento.value);
+	
+	if (vozSelect && vozSelect.value) {
+		const voces = speechSynthesis.getVoices();
+		const vozIndex = parseInt(vozSelect.value);
+		if (voces[vozIndex]) {
+			utterance.voice = voces[vozIndex];
+		}
+	} else {
+		// Buscar voz en español por defecto
+		const voces = speechSynthesis.getVoices();
+		const vozEspanol = voces.find(voz => voz.lang.startsWith('es'));
+		if (vozEspanol) {
+			utterance.voice = vozEspanol;
+		}
+	}
+
+	utterance.rate = 0.9;
+	utterance.pitch = 1;
+	utterance.volume = 0.8;
+
+	speechSynthesis.speak(utterance);
+}
+
+// Inicializar voces cuando estén disponibles
+if (window.speechSynthesis) {
+	window.speechSynthesis.onvoiceschanged = inicializarVoces;
+	setTimeout(inicializarVoces, 100);
+}

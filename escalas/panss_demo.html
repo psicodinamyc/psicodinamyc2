@@ -87,18 +87,20 @@
     
    
 <body>
-    <!-- Background Image -->
-    <div class="background-image">
-        <!-- Background is handled by CSS with theme-aware images -->
-    </div>
-    
-    
-    
-    <!-- Header -->
+    <div class="background-image"></div>
+
     <header class="header" role="banner">
         <div class="header-content">
             <div class="header-left">
-                <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="header-logo">
+                <div class="logo-container">
+                    <a href="../index.html" class="logo-link">
+                        <div class="logo-wrapper">
+                            <img src="../assets/media/images/logo.png" class="header-logo">
+                            <div class="logo-glow-effect"></div>
+                            <div class="logo-border-effect"></div>
+                        </div>
+                    </a>
+                </div>
                 <div class="header-info">
                     <h1 class="header-company fw-extra-bold letter-spacing-wide text-primary-enhanced">Psi.Co.Di.Na.M.& C.</h1>
                     <label class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced">Psiquiatría Convencional Dinámica Natural Metódica & Científica</label>
@@ -107,12 +109,15 @@
             </div>
             <div class="header-right">
                 <div class="header-controls">
-                    <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema" title="Cambiar entre modo claro y oscuro">
+                    <button class="mobile-menu-toggle" aria-label="Menú de navegación" aria-expanded="false">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <button id="themeToggle" class="theme-toggle theme-toggle-ripple" aria-label="Cambiar entre modo claro y oscuro" title="Haz clic para alternar entre tema claro y oscuro">
                         <i class="bi bi-sun-fill icon-hover icon-lg icon-accent" id="themeIcon"></i>
                     </button>
                 </div>
                 <div class="header-webapp">
-                    <a href="../hcpe_index.html" class="webapp-link" aria-label="Historia Clínica Psiquiátrica Electrónica" title="HCPE - Historia Clínica Psiquiátrica Electrónica" target="_blank">
+                    <a href="public/hcpe_index.html" class="webapp-link" aria-label="Historia Clínica Psiquiátrica Electrónica" title="HCPE - Historia Clínica Psiquiátrica Electrónica">
                         <i class="bi bi-clipboard2-pulse icon-hover icon-xl icon-info"></i>
                         <span class="webapp-label">[HCPE]</span>
                         <span class="webapp-badge">Sistema DEMO</span>
@@ -122,12 +127,10 @@
                     <a href="mailto:infopsicodinamyc@gmail.com" class="social-link email" aria-label="Enviar email" title="infopsicodinamyc@gmail.com">
                         <i class="bi bi-envelope-fill icon-hover icon-lg icon-primary"></i>
                     </a>
-                    <a href="https://wa.me/5493765041832" class="social-link whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3765041832" target="_blank">
+                    <a href="https://wa.me/5493765041832" class="social-link whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3765 041832" target="_blank">
                         <i class="bi bi-whatsapp icon-hover icon-lg icon-primary"></i>
                     </a>
-                    <a href="tel:+5493765041832" class="social-link phone" aria-label="Llamar" title="Teléfono: +54 3765041832" target="_blank">
-                        <i class="bi bi-telephone-fill icon-hover icon-lg icon-primary"></i>
-                    </a>
+                    
                     <a href="https://www.youtube.com/@MauricioVillamandos" class="social-link youtube" aria-label="YouTube" title="Canal de YouTube" target="_blank">
                         <i class="bi bi-youtube icon-hover icon-lg icon-primary"></i>
                     </a>
@@ -137,115 +140,20 @@
                     <a href="https://www.instagram.com/psicodinamyc" class="social-link instagram" aria-label="Instagram" title="Instagram" target="_blank">
                         <i class="bi bi-instagram icon-hover icon-lg icon-primary"></i>
                     </a>
-                    <a href="https://www.facebook.com/psicodinamyc" class="social-link youtube" aria-label="YouTube" title="Canal de YouTube" target="_blank">
+                    <a href="https://www.facebook.com/psicodinamyc" class="social-link facebook" aria-label="Facebook" title="Facebook" target="_blank">
                         <i class="bi bi-facebook icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://github.com/psicodinamyc" class="social-link github" aria-label="Visitar perfil de GitHub de psicodinamyc" title="GitHub: psicodinamyc" target="_blank" rel="noopener">
+                        <i class="bi bi-github icon-hover icon-lg icon-primary"></i>
                     </a>
                 </div>
             </div>
         </div>
-    
+    </header>
 
-        <!-- Top Navigation Bar into header-->
-        <nav class="top-navigation-bar" role="navigation" aria-label="Navegación Principal">
-        <div class="nav-links">
-            <a href="../index.html" class="nav-link">
-                <i class="bi bi-house-door"></i> Inicio
-            </a>
-
-            <a href="cv.html" class="nav-link" target="_blank">
-                <i class="bi bi-person-badge"></i> Currículum & Credenciales
-            </a>
-
-            <a href="hcpe_index.html" class="nav-link" target="_blank">
-                <i class="bi bi-clipboard2-pulse"></i> HCPE
-            </a>
-
-            <a href="terms.html" class="nav-link" target="_blank">
-                <i class="bi bi-clipboard-check"></i> Términos y Condiciones
-            </a>    
-        </div>
-        </nav>
-    
-
-
-    
-    <!-- Botonera de escalas e instrumentos -->
-    <nav class="container scales-toolbar" role="navigation" aria-label="Instrumentos de Evaluación">
-        <h4 class="w-100 text-center mb-3">Instrumentos de Evaluación</h4>
-        <button class="btn btn-outline-primary" onclick="window.open('https://gonzalov85.github.io/Inventario-SCL-90-R/', '_blank')">
-            <i class="fas fa-clipboard-list"></i> SCL-90-R
-        </button>
-        <button class="btn btn-outline-primary" onclick="window.open('escalas/ham_d_demo.html', '_blank')">
-            <i class="fas fa-brain"></i> HAM-D
-        </button>
-        <button class="btn btn-outline-primary" onclick="window.open('escalas/ham_d_demo.html', '_blank')">
-            <i class="fas fa-brain"></i> HAM-A
-        </button>
-        <button class="btn btn-outline-primary" onclick="window.open('escalas/moca_demo.html', '_blank')">
-            <i class="fas fa-brain"></i> MoCA
-        </button>
-        <button class="btn btn-outline-primary" onclick="window.open('escalas/mmse_demo.html', '_blank')">
-            <i class="fas fa-brain"></i> MMSE
-        </button>
-        <button class="btn btn-outline-primary" onclick="window.open('escalas/panss_demo.html', '_blank')">
-            <i class="fas fa-brain"></i> PANSS
-        </button>
-        <button class="btn btn-outline-primary" onclick="window.open('escalas/whoqol_breef_demo.html', '_blank')">
-            <i class="fas fa-brain"></i> WHOQOL-BREEF
-        </button>
-        <button class="btn btn-outline-primary" onclick="window.open('escalas/barrero_s_demo.html', '_blank')">
-            <i class="fas fa-brain"></i> Barrero/S
-            
-        </button>
-        <button class="btn btn-outline-primary" onclick="window.open('escalas/dast_demo.html', '_blank')">
-            <i class="fas fa-brain"></i> DAST
-        </button>
-    </nav>
-</header>
-    
-    <!-- Botonera de escalas e instrumentos -->
-    <div class="container scales-toolbar no-print">
-
-        <h4 class="w-100 text-center mb-3">Instrumentos de Evaluación</h4>
-
-        <button class="btn btn-outline-primary" onclick="window.open('https://gonzalov85.github.io/Inventario-SCL-90-R/', '_blank')">
-            <i class="fas fa-clipboard-list"></i> SCL-90-R
-        </button>
         
-        <button class="btn btn-outline-primary" onclick="window.open('/escalas/ham_d.html', '_blank')">
-            <i class="fas fa-brain"></i> HAM-D
-        </button>
-        
-        <button class="btn btn-outline-primary" onclick="window.open('/ham_d.html', '_blank')">
-            <i class="fas fa-brain"></i> HAM-A
-        </button>
 
-        <button class="btn btn-outline-primary" onclick="window.open('/escalas/moca.html', '_blank')">
-            <i class="fas fa-brain"></i> MoCA
-        </button>
-
-        <button class="btn btn-outline-primary" onclick="window.open('/escalas/mmse.html', '_blank')">
-            <i class="fas fa-brain"></i> MMSE
-        </button>
-
-
-        <button class="btn btn-outline-primary" onclick="window.open('/escalas/panss.html', '_blank')">
-            <i class="fas fa-brain"></i> PANSS
-        </button>
-
-        <button class="btn btn-outline-primary" onclick="window.open('escalas/whoqol_breef.html', '_blank')">
-            <i class="fas fa-brain"></i> WHOQOL-BREEF
-        </button>
-        <button class="btn btn-outline-primary" onclick="window.open('escalas/barrero_s.html', '_blank')">
-            <i class="fas fa-brain"></i> Barrero/S
-            
-        </button>
-
-        <button class="btn btn-outline-primary" onclick="window.open('/escalas/audit.html', '_blank')">
-            <i class="fas fa-brain"></i> AUDIT
-        </button>
-        
-    </div>
+    
     <!-- Main Content -->
     <div class="container-fluid main-content">
         <div class="row justify-content-center">
@@ -268,105 +176,179 @@
                         <div class="panss-form-column">
 
                     <!-- Patient Information -->
-                    <div class="patient-info-section">
-                        <h3 class="section-title">
-                            <i class="bi bi-person-fill me-2"></i>
-                            Información del Paciente
-                        </h3>
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label for="patientName" class="form-label">Nombre del paciente</label>
-                                <input type="text" class="form-control" id="patientName" placeholder="Nombre completo">
+                    <section class="form-section">
+                        <h2>1. DATOS GENERALES</h2>
+
+                        <!-- Primera fila compacta -->
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Lugar de evaluación:</label>
+                                <input type="text" class="form-control">
                             </div>
-                            <div class="col-md-3">
-                                <label for="patientAge" class="form-label">Edad</label>
-                                <input type="number" class="form-control" id="patientAge" min="1" max="120" placeholder="Edad">
+                            <div class="form-group">
+                                <label>Fecha de evaluación:</label>
+                                <input type="date" class="form-control">
                             </div>
-                            <div class="col-md-3">
-                                <label for="patientDate" class="form-label">Fecha de evaluación</label>
-                                <input type="date" class="form-control" id="patientDate">
-                            </div>
-                            <div class="col-md-6">
-                                <label for="patientDni" class="form-label">DNI/Documento</label>
-                                <input type="text" class="form-control" id="patientDni" placeholder="Número de documento">
-                            </div>
-                            <div class="col-md-6">
-                                <label for="patientGender" class="form-label">Sexo</label>
-                                <select class="form-select" id="patientGender">
-                                    <option value="">Seleccionar...</option>
-                                    <option value="Masculino">Masculino</option>
-                                    <option value="Femenino">Femenino</option>
-                                    <option value="Otro">Otro</option>
+                            <div class="form-group">
+                                <label>Modalidad:</label>
+                                <select class="form-control">
+                                    <option value="">Presencial</option>
+                                    <option value="virtual">Virtual</option>
+                                    <option value="domicilio">Domicilio</option>
+                                    <option value="urgencia">Urgencia</option>
+                                    <option value="otros">Otros</option>
                                 </select>
                             </div>
-                            <div class="col-12">
-                                <label for="patientDiagnosis" class="form-label">Diagnóstico</label>
-                                <input type="text" class="form-control" id="patientDiagnosis" placeholder="Diagnóstico principal">
+                            <div class="form-group">
+                                <label>Código del paciente:</label>
+                                <input type="text" class="form-control">
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Progress Tracker -->
-                    <div class="progress-section">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h5 class="mb-0">
-                                <i class="bi bi-graph-up me-2"></i>
-                                Progreso de Evaluación
-                            </h5>
-                            <span class="badge bg-primary fs-6" id="progressText">0/30</span>
-                        </div>
-                        <div class="progress mb-3" style="height: 12px;">
-                            <div class="progress-bar progress-bar-striped progress-bar-animated" 
-                                 role="progressbar" style="width: 0%" 
-                                 aria-valuenow="0" aria-valuemin="0" aria-valuemax="30" id="progressBar"></div>
-                        </div>
-                        <div class="row text-center">
-                            <div class="col-6">
-                                <div class="progress-counter text-success" id="answeredCount">0 ítems evaluados</div>
+                        <!-- Datos personales agrupados -->
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Nombre:</label>
+                                <input type="text" class="form-control">
                             </div>
-                            <div class="col-6">
-                                <div class="progress-counter text-warning" id="pendingCount">30 pendientes</div>
+                            <div class="form-group">
+                                <label>Apellido:</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>DNI:</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Nacionalidad:</label>
+                                <select class="form-control">
+                                    <option value="">Seleccione...</option>
+                                    <option value="Argentina">Argentino/a</option>
+                                    <option value="Paraguay">Paraguayo/a</option>
+                                    <option value="Brasil">Brasilero/a</option>
+                                    <option value="Uruguay">Uruguayo/a</option>
+                                    <option value="Otros">Otros</option>
+                                </select>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Instructions -->
-                    <div class="instructions-panel">
-                        <h5 class="mb-3">
-                            <i class="bi bi-info-circle me-2"></i>
-                            Instrucciones de Evaluación
-                        </h5>
-                        <div class="rating-legend">
-                            <div class="legend-item">
-                                <span class="rating-badge rating-1">1</span>
-                                <span>Ausente</span>
+                        <!-- Datos demográficos -->
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Sexo/género:</label>
+                                <select class="form-control">
+                                    <option value="">Seleccione...</option>
+                                    <option value="masculino">Masculino</option>
+                                    <option value="femenino">Femenino</option>
+                                    <option value="otro">Otro</option>
+                                </select>
                             </div>
-                            <div class="legend-item">
-                                <span class="rating-badge rating-2">2</span>
-                                <span>Mínimo</span>
+                            <div class="form-group">
+                                <label>Fecha de nacimiento:</label>
+                                <input type="date" id="fechaNacimiento" name="fechaNacimiento" required>
                             </div>
-                            <div class="legend-item">
-                                <span class="rating-badge rating-3">3</span>
-                                <span>Leve</span>
+                            <div class="form-group">
+                                <label>Edad actual:</label>
+                                <input type="text" name="edad" readonly>
                             </div>
-                            <div class="legend-item">
-                                <span class="rating-badge rating-4">4</span>
-                                <span>Moderado</span>
-                            </div>
-                            <div class="legend-item">
-                                <span class="rating-badge rating-5">5</span>
-                                <span>Moderado-Severo</span>
-                            </div>
-                            <div class="legend-item">
-                                <span class="rating-badge rating-6">6</span>
-                                <span>Severo</span>
-                            </div>
-                            <div class="legend-item">
-                                <span class="rating-badge rating-7">7</span>
-                                <span>Extremo</span>
+                            <div class="form-group">
+                                <label>Estado civil:</label>
+                                <select class="form-control">
+                                    <option value="">Seleccione...</option>
+                                    <option value="soltero">Soltero</option>
+                                    <option value="casado">Casado</option>
+                                    <option value="viudo">Viudo</option>
+                                    <option value="divorciado">Divorciado</option>
+                                    <option value="concubinato">Concubinato</option>
+                                    <option value="otros">Otros</option>
+                                </select>
                             </div>
                         </div>
-                    </div>
+
+                        <!-- Información de contacto -->
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Domicilio:</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>C.P.:</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Celular:</label>
+                                <input type="tel" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Email:</label>
+                                <input type="email" class="form-control">
+                            </div>
+                        </div>
+
+                        <!-- Información profesional y de salud -->
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Ocupación:</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Escolaridad:</label>
+                                <select class="form-control">
+                                    <option value="">Seleccione...</option>
+                                    <option value="primario">Primario</option>
+                                    <option value="secundario">Secundario</option>
+                                    <option value="terciario">Terciario</option>
+                                    <option value="universitario">Universitario</option>
+                                    <option value="otros">Otros</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Obra social:</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Número:</label>
+                                <input type="text" class="form-control">
+                            </div>
+                        </div>
+
+                        <!-- Contactos de referencia -->
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Referente 1:</label>
+                                <input type="text" class="form-control" placeholder="nombre y apellido">
+                            </div>
+                            <div class="form-group">
+                                <label>Contacto:</label>
+                                <input type="tel" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Relación:</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Psicólogo/a:</label>
+                                <input type="text" class="form-control" placeholder="nombre y apellido">
+                            </div>
+                        </div>
+
+                        <!-- Observaciones -->
+                        <div class="form-group">
+                            <label>Observaciones:</label>
+                            <textarea id="observaciones-generales" class="form-control"></textarea>
+                            <div class="voice-controls">
+                                <button id="btnDictarObservaciones" class="btn btn-sm btn-outline-secondary" data-target="observaciones-generales">
+                                    <i class="fas fa-microphone"></i> Dictar
+                                </button>
+                                <button id="btnLeerObservaciones" class="btn btn-sm btn-outline-secondary" data-target="observaciones-generales">
+                                    <i class="fas fa-volume-up"></i> Leer
+                                </button>
+                                <select id="vozSelect" class="form-control" style="width: auto;">
+                                    <option value="">Seleccionar voz...</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
 
                     <!-- PANSS Scale Content -->
                     <div class="panss-scale-content">
@@ -1927,6 +1909,9 @@
                                 7 síntomas positivos (P1-P7), 7 síntomas negativos (N1-N7) y 16 ítems de psicopatología general (G1-G16).
                             </div>
                         </div>
+                    </div>
+                    <!-- End PANSS Scale Content -->
+                        </div>
                         <!-- End Left Column -->
 
                         <!-- Right Column: Chart and Progress -->
@@ -2007,101 +1992,7 @@
         </div>
     </div>
 
-                    <!-- Results Panel -->
-                    <div class="results-section">
-                        <h3 class="section-title">
-                            <i class="bi bi-graph-up me-2"></i>
-                            Resultados de la Evaluación PANSS
-                        </h3>
-                        
-                        <div class="row g-4">
-                            <!-- Score Summary -->
-                            <div class="col-lg-6">
-                                <div class="results-card">
-                                    <h5 class="card-title">
-                                        <i class="bi bi-calculator me-2"></i>
-                                        Puntuaciones por Escala
-                                    </h5>
-                                    <div class="score-grid">
-                                        <div class="score-item positive">
-                                            <div class="score-header">
-                                                <span class="score-label">Síntomas Positivos</span>
-                                                <span class="score-range">(7-49)</span>
-                                            </div>
-                                            <div class="score-value" id="positiveScore">0</div>
-                                        </div>
-                                        <div class="score-item negative">
-                                            <div class="score-header">
-                                                <span class="score-label">Síntomas Negativos</span>
-                                                <span class="score-range">(7-49)</span>
-                                            </div>
-                                            <div class="score-value" id="negativeScore">0</div>
-                                        </div>
-                                        <div class="score-item general">
-                                            <div class="score-header">
-                                                <span class="score-label">Psicopatología General</span>
-                                                <span class="score-range">(16-112)</span>
-                                            </div>
-                                            <div class="score-value" id="generalScore">0</div>
-                                        </div>
-                                        <div class="score-item total">
-                                            <div class="score-header">
-                                                <span class="score-label">Puntuación Total</span>
-                                                <span class="score-range">(30-210)</span>
-                                            </div>
-                                            <div class="score-value" id="totalScore">0</div>
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="interpretation-panel">
-                                        <h6>Interpretación Clínica</h6>
-                                        <div class="interpretation-text" id="scoreInterpretation">
-                                            Complete la evaluación para obtener la interpretación
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <!-- Chart Visualization -->
-                            <div class="col-lg-6">
-                                <div class="chart-card">
-                                    <h5 class="card-title">
-                                        <i class="bi bi-pie-chart me-2"></i>
-                                        Perfil de Síntomas
-                                    </h5>
-                                    <div class="panss-chart-container">
-                                        <div class="panss-chart-wrapper">
-                                            <canvas id="panssChart" width="400" height="400"></canvas>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Action Controls -->
-                    <div class="action-controls">
-                        <div class="d-flex flex-wrap gap-3 justify-content-center">
-                            <button type="button" class="btn btn-primary btn-lg" id="printButton">
-                                <i class="bi bi-printer me-2"></i>
-                                Generar Reporte
-                            </button>
-                            <button type="button" class="btn btn-outline-secondary btn-lg" id="resetButton">
-                                <i class="bi bi-arrow-clockwise me-2"></i>
-                                Reiniciar Evaluación
-                            </button>
-                            <button type="button" class="btn btn-outline-info btn-lg" id="saveButton">
-                                <i class="bi bi-download me-2"></i>
-                                Exportar Datos
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Footer Profesional -->
+    <!-- Footer -->
     <footer class="footer footer-professional" role="contentinfo">
         <div class="footer-background-logo">
             <img src="../assets/media/images/logo.png" alt="" class="footer-logo-bg" aria-hidden="true">
@@ -2130,42 +2021,51 @@
                     </div>
                     
                     <!-- Enlaces de navegación compactos -->
-                    <div class="col-lg-4 col-md-6 mb-3">
+                    <div class="col-lg-5 col-md-6 mb-3">
                         <h6 class="fw-semibold text-white mb-2">Navegación</h6>
                         <div class="footer-nav-compact d-flex flex-wrap gap-3">
-                            <a href="../index.html" class="footer-link-compact">
+                            <a href="#main-content" class="footer-link-compact">
                                 <i class="bi bi-house-door me-1"></i>Inicio
                             </a>
-
-                            <a href="../cv.html" class="footer-link-compact">
+                            <a href="#sobre-mi" class="footer-link-compact">
+                                <i class="bi bi-person-lines-fill me-1"></i>Sobre mí
+                            </a>
+                            <a href="#servicios" class="footer-link-compact">
+                                <i class="bi bi-heart-pulse me-1"></i>Servicios
+                            </a>
+                            <a href="#trastornos" class="footer-link-compact">
+                                <i class="bi bi-clipboard2-data me-1"></i>Psicopatología general
+                            </a>
+                            <a href="#ubicacion" class="footer-link-compact">
+                                <i class="bi bi-geo-alt me-1"></i>Ubicación
+                            </a>
+                            <a href="public/cv.html" class="footer-link-compact">
                                 <i class="bi bi-person-badge me-1"></i>Currículum
                             </a>
-                            <a href="../hcpe_demo.html" class="footer-link-compact">
+                           
+                            <a href="public/hcpe_index.html" class="footer-link-compact">
                                 <i class="bi bi-clipboard2-pulse me-1"></i>HCPE
                             </a>
-                            <a href="../terms.html" class="footer-link-compact">
-                                <i class="bi bi-clipboard-check me-1"></i>Términos
+                            <a href="public/terms.html" class="footer-link-compact">
+                                <i class="bi bi-clipboard-check me-1"></i>Términos y condiciones
                             </a>
                         </div>
                     </div>
                     
                     <!-- Redes sociales y contacto compactos -->
-                    <div class="col-lg-4 col-md-12 mb-3">
+                    <div class="col-lg-3 col-md-12 mb-3">
                         <h6 class="fw-semibold text-white mb-2">Contacto & Redes</h6>
                         <div class="footer-contact-social d-flex flex-wrap gap-2 align-items-center">
                             <!-- Contacto directo -->
                             <a href="mailto:drmvillamandos@gmail.com" class="social-icon-compact email" aria-label="Email" title="drmvillamandos@gmail.com">
                                 <i class="bi bi-envelope-fill"></i>
                             </a>
-                            <a href="https://wa.me/5493765041832" class="social-icon-compact whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3765041832" target="_blank">
+                            <a href="https://wa.me/5493765041832" class="social-icon-compact whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3765 041832" target="_blank">
                                 <i class="bi bi-whatsapp"></i>
                             </a>
-                            <a href="tel:+5493765041832" class="social-icon-compact phone" aria-label="Teléfono" title="Teléfono: +54 3765041832">
-                                <i class="bi bi-telephone-fill"></i>
-                            </a>
                             
-                            <!-- Separador visual -->
-                            <div class="separator-compact"></div>
+                            
+                            
                             
                             <!-- Redes sociales -->
                             <a href="https://www.youtube.com/@MauricioVillamandos" class="social-icon-compact youtube" aria-label="YouTube" title="Canal de YouTube" target="_blank">
@@ -2180,6 +2080,9 @@
                             <a href="https://www.facebook.com/psicodinamyc" class="social-icon-compact facebook" aria-label="Facebook" title="Facebook" target="_blank">
                                 <i class="bi bi-facebook"></i>
                             </a>
+                            <a href="https://github.com/psicodinamyc" class="social-link github" aria-label="Visitar perfil de GitHub de psicodinamyc" title="GitHub: psicodinamyc" target="_blank" rel="noopener">
+                            <i class="bi bi-github icon-hover icon-lg icon-primary"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -2189,7 +2092,7 @@
                     <div class="row align-items-center">
                         <div class="col-md-8">
                             <p class="mb-0 text-light-subtle small">
-                                © 2025 Psi.Co.Di.Na.M.& C. - Dr. Mauricio Villamandos. Todos los derechos reservados.
+                                © 2025 Psi.Co.Di.Na.M.& C. (Psiquiatría Convencional Dinámica Natural Metódica & Científica) - Dr. Mauricio Villamandos - Todos los derechos reservados.
                             </p>
                         </div>
                         <div class="col-md-4 text-md-end">
@@ -2202,108 +2105,14 @@
             </div>
         </div>
     </footer>
+    <button id="scrollToTop" class="scroll-to-top" aria-label="Volver al inicio de la página" title="Volver arriba">
+        <i class="bi bi-chevron-up" aria-hidden="true"></i>
+    </button>
 
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../assets/js/theme.js"></script>
     <script src="../assets/js/navigation.js"></script>
     <script src="../assets/js/panss_demo.js"></script>
-    
-    <!-- Initialize -->
-    <script>
-        // Initialize PANSS chart and functionality - SINGLE INSTANCE
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('PANSS HTML DOM initialization started');
-            
-            // Set current date on load
-            const dateInput = document.getElementById('patientDate');
-            if (dateInput && !dateInput.value) {
-                dateInput.value = new Date().toISOString().split('T')[0];
-                console.log('Date set:', dateInput.value);
-            }
-            
-            // Only initialize chart if not already initialized by JS file
-            if (!window.panssChartInstance) {
-                console.log('Initializing Chart.js from HTML...');
-                
-                const ctx = document.getElementById('panssChart');
-                if (ctx && typeof Chart !== 'undefined') {
-                    // Check if chart already exists and destroy it
-                    const existingChart = Chart.getChart(ctx);
-                    if (existingChart) {
-                        console.log('Destroying existing chart');
-                        existingChart.destroy();
-                    }
-                    
-                    const panssChart = new Chart(ctx, {
-                        type: 'bar',
-                        data: {
-                            labels: ['Síntomas Positivos', 'Síntomas Negativos', 'Psicopatología General'],
-                            datasets: [{
-                                label: 'Puntuaciones PANSS',
-                                data: [0, 0, 0],
-                                backgroundColor: [
-                                    'rgba(220, 53, 69, 0.7)',   // Rojo para Positivos
-                                    'rgba(108, 117, 125, 0.7)', // Gris para Negativos  
-                                    'rgba(13, 110, 253, 0.7)'   // Azul para General
-                                ],
-                                borderColor: [
-                                    'rgba(220, 53, 69, 1)',
-                                    'rgba(108, 117, 125, 1)',
-                                    'rgba(13, 110, 253, 1)'
-                                ],
-                                borderWidth: 2
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            scales: {
-                                y: {
-                                    beginAtZero: true,
-                                    max: 120,
-                                    ticks: {
-                                        stepSize: 20
-                                    },
-                                    title: {
-                                        display: true,
-                                        text: 'Puntuación'
-                                    }
-                                },
-                                x: {
-                                    title: {
-                                        display: true,
-                                        text: 'Subescalas PANSS'
-                                    }
-                                }
-                            },
-                            plugins: {
-                                legend: {
-                                    display: false
-                                },
-                                tooltip: {
-                                    callbacks: {
-                                        label: function(context) {
-                                            const scales = ['Positivos', 'Negativos', 'General'];
-                                            const ranges = ['(7-49)', '(7-49)', '(16-112)'];
-                                            return scales[context.dataIndex] + ': ' + context.parsed.y + ' ' + ranges[context.dataIndex];
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    });
-                    
-                    // Store chart instance globally for updates
-                    window.panssChartInstance = panssChart;
-                    console.log('PANSS Chart initialized from HTML successfully');
-                } else {
-                    console.error('Chart.js not loaded or canvas element not found');
-                }
-            } else {
-                console.log('Chart already initialized by JS file, skipping HTML initialization');
-            }
-        });
-    </script>
 </body>
 </html>

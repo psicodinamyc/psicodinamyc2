@@ -369,52 +369,81 @@ function updateInterpretation(scores, totalScore) {
 
 function initializeChart() {
     const ctx = document.getElementById('panssChart');
-    if (!ctx) return;
+    if (!ctx) {
+        console.log('Chart canvas not found');
+        return;
+    }
     
+    // Check if chart already exists and destroy it
+    const existingChart = Chart.getChart(ctx);
+    if (existingChart) {
+        console.log('Destroying existing chart');
+        existingChart.destroy();
+    }
+    
+    // Create bar chart for PANSS subscales
     panssChartInstance = new Chart(ctx, {
-        type: 'radar',
+        type: 'bar',
         data: {
             labels: ['Síntomas Positivos', 'Síntomas Negativos', 'Psicopatología General'],
             datasets: [{
-                label: 'Puntuación PANSS',
+                label: 'Puntuaciones PANSS',
                 data: [0, 0, 0],
-                backgroundColor: 'rgba(220, 53, 69, 0.2)',
-                borderColor: 'rgba(220, 53, 69, 1)',
-                borderWidth: 2,
-                pointBackgroundColor: 'rgba(220, 53, 69, 1)',
-                pointBorderColor: '#fff',
-                pointHoverBackgroundColor: '#fff',
-                pointHoverBorderColor: 'rgba(220, 53, 69, 1)'
+                backgroundColor: [
+                    'rgba(220, 53, 69, 0.7)',   // Red for Positive
+                    'rgba(108, 117, 125, 0.7)', // Gray for Negative  
+                    'rgba(13, 110, 253, 0.7)'   // Blue for General
+                ],
+                borderColor: [
+                    'rgba(220, 53, 69, 1)',
+                    'rgba(108, 117, 125, 1)',
+                    'rgba(13, 110, 253, 1)'
+                ],
+                borderWidth: 2
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
             scales: {
-                r: {
+                y: {
                     beginAtZero: true,
-                    max: 49,
-                    grid: {
-                        color: 'rgba(0, 0, 0, 0.1)'
+                    max: 120,
+                    ticks: {
+                        stepSize: 20
                     },
-                    angleLines: {
-                        color: 'rgba(0, 0, 0, 0.1)'
-                    },
-                    pointLabels: {
-                        font: {
-                            size: 12,
-                            weight: 'bold'
-                        }
+                    title: {
+                        display: true,
+                        text: 'Puntuación'
+                    }
+                },
+                x: {
+                    title: {
+                        display: true,
+                        text: 'Subescalas PANSS'
                     }
                 }
             },
             plugins: {
                 legend: {
                     display: false
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            const scales = ['Positivos', 'Negativos', 'General'];
+                            const ranges = ['(7-49)', '(7-49)', '(16-112)'];
+                            return scales[context.dataIndex] + ': ' + context.parsed.y + ' ' + ranges[context.dataIndex];
+                        }
+                    }
                 }
             }
         }
     });
+    
+    // Store chart instance globally for updates
+    window.panssChartInstance = panssChartInstance;
+    console.log('PANSS Chart initialized successfully');
 }
 
 function updateChart(scores) {
@@ -790,3 +819,250 @@ function getProgressGradient(percentage) {
         return 'linear-gradient(90deg, #20c997, #28a745)';
     }
 }
+
+/* ==========================================================================
+   HCPE Form Functions - DATOS GENERALES Section
+   ========================================================================== */
+
+// Función para calcular la edad automáticamente
+function calcularEdad(fechaNacimiento) {
+    if (!fechaNacimiento) return;
+    
+    const hoy = new Date();
+    const nacimiento = new Date(fechaNacimiento);
+    
+    let edad = hoy.getFullYear() - nacimiento.getFullYear();
+    const mes = hoy.getMonth() - nacimiento.getMonth();
+    
+    if (mes < 0 || (mes === 0 && hoy.getDate() < nacimiento.getDate())) {
+        edad--;
+    }
+    
+    // Actualizar el campo de edad
+    const campoEdad = document.querySelector('input[name="edad"]');
+    if (campoEdad) {
+        campoEdad.value = edad;
+    }
+}
+
+// Variables globales para el reconocimiento de voz
+let reconocimiento = null;
+let sintetizador = null;
+
+// Función para iniciar dictado
+function iniciarDictado(elementoId) {
+    const elemento = document.getElementById(elementoId);
+    if (!elemento) return;
+    
+    // Verificar si el navegador soporta reconocimiento de voz
+    if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+        alert('Lo siento, tu navegador no soporta reconocimiento de voz.');
+        return;
+    }
+    
+    // Crear instancia de reconocimiento
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    reconocimiento = new SpeechRecognition();
+    
+    // Configurar reconocimiento
+    reconocimiento.lang = 'es-ES'; // Español de España
+    reconocimiento.continuous = false;
+    reconocimiento.interimResults = false;
+    reconocimiento.maxAlternatives = 1;
+    
+    // Evento cuando se obtiene resultado
+    reconocimiento.onresult = function(event) {
+        const resultado = event.results[0][0].transcript;
+        elemento.value += (elemento.value ? ' ' : '') + resultado;
+        
+        // Mostrar feedback visual
+        mostrarFeedbackDictado(elementoId, 'Dictado completado');
+    };
+    
+    // Evento de error
+    reconocimiento.onerror = function(event) {
+        console.error('Error en reconocimiento de voz:', event.error);
+        mostrarFeedbackDictado(elementoId, 'Error en dictado', true);
+    };
+    
+    // Evento cuando termina
+    reconocimiento.onend = function() {
+        mostrarFeedbackDictado(elementoId, 'Dictado terminado');
+    };
+    
+    // Iniciar reconocimiento
+    try {
+        reconocimiento.start();
+        mostrarFeedbackDictado(elementoId, 'Escuchando...');
+    } catch (error) {
+        console.error('Error al iniciar reconocimiento:', error);
+        mostrarFeedbackDictado(elementoId, 'Error al iniciar dictado', true);
+    }
+}
+
+// Función para leer texto en voz alta
+function leer(elementoId) {
+    const elemento = document.getElementById(elementoId);
+    if (!elemento || !elemento.value.trim()) {
+        alert('No hay texto para leer.');
+        return;
+    }
+    
+    // Verificar si el navegador soporta síntesis de voz
+    if (!('speechSynthesis' in window)) {
+        alert('Lo siento, tu navegador no soporta síntesis de voz.');
+        return;
+    }
+    
+    // Detener síntesis anterior si existe
+    if (sintetizador) {
+        speechSynthesis.cancel();
+    }
+    
+    // Crear instancia de síntesis
+    sintetizador = new SpeechSynthesisUtterance(elemento.value);
+    
+    // Configurar voz en español
+    const voces = speechSynthesis.getVoices();
+    const vozEspanol = voces.find(voz => voz.lang.startsWith('es'));
+    
+    if (vozEspanol) {
+        sintetizador.voice = vozEspanol;
+    }
+    
+    sintetizador.lang = 'es-ES';
+    sintetizador.rate = 0.9; // Velocidad ligeramente más lenta
+    sintetizador.pitch = 1; // Tono normal
+    sintetizador.volume = 0.8; // Volumen ligeramente reducido
+    
+    // Eventos
+    sintetizador.onstart = function() {
+        mostrarFeedbackLectura(elementoId, 'Leyendo...');
+    };
+    
+    sintetizador.onend = function() {
+        mostrarFeedbackLectura(elementoId, 'Lectura completada');
+    };
+    
+    sintetizador.onerror = function(event) {
+        console.error('Error en síntesis de voz:', event.error);
+        mostrarFeedbackLectura(elementoId, 'Error en lectura', true);
+    };
+    
+    // Iniciar síntesis
+    speechSynthesis.speak(sintetizador);
+}
+
+// Función para mostrar feedback visual del dictado
+function mostrarFeedbackDictado(elementoId, mensaje, esError = false) {
+    const elemento = document.getElementById(elementoId);
+    if (!elemento) return;
+    
+    // Crear o actualizar elemento de feedback
+    let feedback = elemento.parentNode.querySelector('.dictado-feedback');
+    if (!feedback) {
+        feedback = document.createElement('small');
+        feedback.className = 'dictado-feedback';
+        elemento.parentNode.appendChild(feedback);
+    }
+    
+    feedback.textContent = mensaje;
+    feedback.className = `dictado-feedback ${esError ? 'text-danger' : 'text-success'}`;
+    
+    // Remover feedback después de 3 segundos
+    setTimeout(() => {
+        if (feedback.parentNode) {
+            feedback.remove();
+        }
+    }, 3000);
+}
+
+// Función para mostrar feedback visual de la lectura
+function mostrarFeedbackLectura(elementoId, mensaje, esError = false) {
+    const elemento = document.getElementById(elementoId);
+    if (!elemento) return;
+    
+    // Crear o actualizar elemento de feedback
+    let feedback = elemento.parentNode.querySelector('.lectura-feedback');
+    if (!feedback) {
+        feedback = document.createElement('small');
+        feedback.className = 'lectura-feedback';
+        elemento.parentNode.appendChild(feedback);
+    }
+    
+    feedback.textContent = mensaje;
+    feedback.className = `lectura-feedback ${esError ? 'text-danger' : 'text-success'}`;
+    
+    // Remover feedback después de 3 segundos
+    setTimeout(() => {
+        if (feedback.parentNode) {
+            feedback.remove();
+        }
+    }, 3000);
+}
+
+// Función para poblar el selector de voces
+function poblarVoces() {
+    const selectorVoces = document.getElementById('vozSelect');
+    if (!selectorVoces) return;
+    
+    // Limpiar opciones existentes
+    selectorVoces.innerHTML = '<option value="">Seleccionar voz...</option>';
+    
+    // Obtener voces disponibles
+    const voces = speechSynthesis.getVoices();
+    
+    // Filtrar voces en español
+    const vocesEspanol = voces.filter(voz => voz.lang.startsWith('es'));
+    
+    // Agregar voces al selector
+    vocesEspanol.forEach((voz, index) => {
+        const opcion = document.createElement('option');
+        opcion.value = index;
+        opcion.textContent = `${voz.name} (${voz.lang})`;
+        selectorVoces.appendChild(opcion);
+    });
+    
+    // Evento para cambiar voz seleccionada
+    selectorVoces.addEventListener('change', function() {
+        if (this.value !== '' && sintetizador) {
+            const voces = speechSynthesis.getVoices();
+            sintetizador.voice = voces[parseInt(this.value)];
+        }
+    });
+}
+
+// Inicializar voces cuando estén disponibles
+if ('speechSynthesis' in window) {
+    speechSynthesis.onvoiceschanged = poblarVoces;
+    // También intentar poblar inmediatamente
+    setTimeout(poblarVoces, 100);
+}
+
+// Inicializar event listeners para DATOS GENERALES
+document.addEventListener('DOMContentLoaded', function() {
+    // Event listener para fecha de nacimiento
+    const fechaNacimientoInput = document.getElementById('fechaNacimiento');
+    if (fechaNacimientoInput) {
+        fechaNacimientoInput.addEventListener('change', function() {
+            calcularEdad(this.value);
+        });
+    }
+    
+    // Event listeners para botones de dictado y lectura
+    const btnDictar = document.getElementById('btnDictarObservaciones');
+    if (btnDictar) {
+        btnDictar.addEventListener('click', function() {
+            const target = this.getAttribute('data-target');
+            iniciarDictado(target);
+        });
+    }
+    
+    const btnLeer = document.getElementById('btnLeerObservaciones');
+    if (btnLeer) {
+        btnLeer.addEventListener('click', function() {
+            const target = this.getAttribute('data-target');
+            leer(target);
+        });
+    }
+});

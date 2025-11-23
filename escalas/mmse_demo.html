@@ -3,65 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MMSE - Mini Examen del Estado Mental | Psi.Co.Di.Na.M.& C.</title>
-    <meta name="description" content="Herramienta clínica digital para administrar el Mini Examen del Estado Mental (MMSE) con cálculo automático, interpretación y reporte imprimible.">
-    <meta name="keywords" content="MMSE, Mini Mental, deterioro cognitivo, tamizaje, evaluación neurocognitiva, psiquiatría">
-    <meta name="author" content="Dr. Mauricio Villamandos - Psi.Co.Di.Na.M.& C.">
+    
+    <title>H.C.P.E. | Psi.Co.Di.Na.M.& C. - Dr. Mauricio Villamandos</title>
+    <meta name="description" content="Portal oficial del Dr. Mauricio Villamandos - Especialista en Psiquiatría. Consultas profesionales, evaluación neuropsiquiátrica y tratamiento integral. Corrientes, Argentina.">
+    <meta name="keywords" content="psiquiatría, médico psiquiatra, Mauricio Villamandos, salud mental, consulta psiquiátrica, corrientes, santa ana, psicofarmacología, neuropsiquiatría, HCPE"
+    <meta name="author" content="Dr. Mauricio Villamandos - Copyright 2025 - Psi.Co.Di.Na.M.& C. - HCPE - Historia Clínica Psiquiátrica Electrónica">
     <meta name="robots" content="index, follow">
     <meta name="language" content="es">
-
-    <!-- Open Graph -->
+    
+    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://maurix.github.io/psicodinamyc_se/escalas/mmse_demo.html">
-    <meta property="og:title" content="MMSE - Mini Examen del Estado Mental | Psi.Co.Di.Na.M.& C.">
-    <meta property="og:description" content="Evaluación cognitiva digital con interpretación automática y reporte profesional.">
+    <meta property="og:url" content="https://maurix.github.io/psicodinamyc_se/">
+    <meta property="og:title" content="Dr. Mauricio Villamandos - Especialista en Psiquiatría | Corrientes">
+    <meta property="og:description" content="Consultas profesionales en psiquiatría. Evaluación neuropsiquiátrica, psicofarmacología y tratamiento integral. Santa Ana, Corrientes, Argentina."
     <meta property="og:image" content="https://maurix.github.io/psicodinamyc_se/assets/media/images/logo.png">
     <meta property="og:image:alt" content="Logo Psi.Co.Di.Na.M.& C.">
     <meta property="og:locale" content="es_AR">
     <meta property="og:site_name" content="Psi.Co.Di.Na.M.& C.">
-    <meta property="og:see_also" content="https://www.instagram.com/psicodinamyc/">
-    <meta property="og:see_also" content="https://www.linkedin.com/in/mauricio-villamandos/">
-    <meta property="og:see_also" content="https://www.youtube.com/@MauricioVillamandos">
+
+    <!-- Redes Sociales -->
+    <meta property="og:see_also" content="https://www.instagram.com/tuusuario/">
+    <meta property="og:see_also" content="https://twitter.com/tuusuario">
+    <meta property="og:see_also" content="https://www.youtube.com/@tuusuario">
+    <meta property="og:see_also" content="https://www.linkedin.com/in/tuusuario/">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://maurix.github.io/psicodinamyc_se/escalas/mmse_demo.html">
-    <meta name="twitter:title" content="MMSE - Psi.Co.Di.Na.M.& C.">
-    <meta name="twitter:description" content="Aplicación digital para el Mini Examen del Estado Mental con resultados automatizados.">
+    <meta name="twitter:url" content="https://maurix.github.io/psicodinamyc_se/">
+    <meta name="twitter:title" content="Psi.Co.Di.Na.M.& C. - Dr. Mauricio Villamandos">
+    <meta name="twitter:description" content="Portal oficial del Dr. Mauricio Villamandos - Especialista en Psiquiatría">
     <meta name="twitter:image" content="https://maurix.github.io/psicodinamyc_se/assets/media/images/logo.png">
+    <meta name="twitter:image:alt" content="Logo Psi.Co.Di.Na.M.& C.">
+    <meta name="twitter:site" content="@TuUsuarioTwitter">
+    <meta name="twitter:creator" content="@TuUsuarioTwitter">
 
+    
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="../assets/media/images/logo.png">
+    <link rel="icon" type="image/x-icon" href="../assets/media/images/logo.png">
     <link rel="apple-touch-icon" href="../assets/media/images/logo.png">
-
-    <!-- Preconnect -->
+    
+    <!-- Preconnect for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net">
-
+    
     <!-- Stylesheets -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" crossorigin="anonymous">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
-
-    <!-- Custom Styles -->
+    
+    <!-- Custom Stylesheets -->
     <link href="../assets/css/glassmorphism-lite.css" rel="stylesheet">
     <link href="../assets/css/common-lite.css" rel="stylesheet">
-    <link href="../assets/css/mmse_demo.css" rel="stylesheet">
-
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
-
-    <!-- JSON-LD -->
+    
+    <!-- Librerías para exportación -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "MedicalWebPage",
-      "name": "Escala MMSE - Evaluación Cognitiva",
-      "description": "Aplicación clínica demostrativa de la escala de depresión de Hamilton desarrollada por el Dr. Mauricio Villamandos.",
-      "url": "https://maurix.github.io/psicodinamyc_se/escalas/mmse_demo.html",
+      "@type": "WebSite",
+      "name": "Psi.Co.Di.Na.M.& C.",
+      "description": "Portal oficial del Dr. Mauricio Villamandos - Especialista en Psiquiatría - Sitio en constante construcción",
+      "url": "https://psicodinamyc.com",
       "author": {
         "@type": "Person",
         "name": "Dr. Mauricio Villamandos",
@@ -70,132 +78,85 @@
       },
       "publisher": {
         "@type": "Organization",
-        "name": "Psi.Co.Di.Na.M.& C.",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://maurix.github.io/psicodinamyc_se/assets/media/images/logo.png"
-        }
+        "name": "Psi.Co.Di.Na.M.& C."
       }
     }
     </script>
+
 </head>
-
+    
+   
 <body>
-    <div class="background-image" aria-hidden="true"></div>
-
+    <!-- Background Image -->
+    <div class="background-image">
+        <!-- Background is handled by CSS with theme-aware images -->
+    </div>
+    
+    
+    
+    <!-- Header -->
     <header class="header" role="banner">
         <div class="header-content">
             <div class="header-left">
-                <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="header-logo">
+                <div class="logo-container">
+                    <a href="../index.html" class="logo-link" aria-label="Ir a la página principal - Psi.Co.Di.Na.M.& C." title="Psi.Co.Di.Na.M.& C. - Dr. Mauricio Villamandos">
+                        <div class="logo-wrapper">
+                            <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C. - Psiquiatría Convencional Dinámica Natural Metódica & Científica" class="header-logo" loading="eager">
+                            <div class="logo-glow-effect"></div>
+                            <div class="logo-border-effect"></div>
+                        </div>
+                    </a>
+                </div>
                 <div class="header-info">
-                    <h1 class="header-company fw-extra-bold letter-spacing-wide text-primary-enhanced mb-1">Psi.Co.Di.Na.M.& C.</h1>
-                    <p class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced mb-0">Psiquiatría Convencional Dinámica Natural Metódica & Científica</p>
-                    <p class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced mb-0">Dr. Mauricio Villamandos · Especialista en Psiquiatría</p>
+                    <h1 class="header-company fw-extra-bold letter-spacing-wide text-primary-enhanced">Psi.Co.Di.Na.M.& C.</h1>
+                    <label class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced">Psiquiatría Convencional Dinámica Natural Metódica & Científica</label>
+                    <label class="header-subtitle fw-medium-enhanced letter-spacing-normal text-secondary-enhanced">Dr. Mauricio Villamandos - Especialista en Psiquiatría</label>
                 </div>
             </div>
             <div class="header-right">
                 <div class="header-controls">
-                    <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema" title="Cambiar entre modo claro y oscuro">
+                    <button class="mobile-menu-toggle" aria-label="Menú de navegación" aria-expanded="false">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <button id="themeToggle" class="theme-toggle theme-toggle-ripple" aria-label="Cambiar entre modo claro y oscuro" title="Haz clic para alternar entre tema claro y oscuro">
                         <i class="bi bi-sun-fill icon-hover icon-lg icon-accent" id="themeIcon"></i>
                     </button>
                 </div>
                 <div class="header-webapp">
-                    <a href="../hcpe_index.html" class="webapp-link" aria-label="Historia Clínica Psiquiátrica Electrónica" title="HCPE - Historia Clínica Psiquiátrica Electrónica" target="_blank" rel="noopener">
+                    <a href="hcpe_demo.html" class="webapp-link" aria-label="Historia Clínica Psiquiátrica Electrónica" title="HCPE - Historia Clínica Psiquiátrica Electrónica" target="_blank">
                         <i class="bi bi-clipboard2-pulse icon-hover icon-xl icon-info"></i>
                         <span class="webapp-label">[HCPE]</span>
                         <span class="webapp-badge">Sistema DEMO</span>
                     </a>
                 </div>
                 <div class="header-social">
-                    <a href="mailto:infopsicodinamyc@gmail.com" class="social-link email" aria-label="Enviar email" title="infopsicodinamyc@gmail.com">
+                    <a href="mailto:infopsicodinamyc@gmail.com" class="social-link email" aria-label="Enviar email a infopsicodinamyc@gmail.com" title="Enviar email a infopsicodinamyc@gmail.com">
                         <i class="bi bi-envelope-fill icon-hover icon-lg icon-primary"></i>
                     </a>
-                    <a href="https://wa.me/5493765041832" class="social-link whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3765041832" target="_blank" rel="noopener">
+                    <a href="https://wa.me/5493765041832" class="social-link whatsapp" aria-label="Contactar por WhatsApp al +54 3765041832" title="WhatsApp: +54 3765041832" target="_blank">
                         <i class="bi bi-whatsapp icon-hover icon-lg icon-primary"></i>
                     </a>
-                    <a href="tel:+5493765041832" class="social-link phone" aria-label="Llamar" title="Teléfono: +54 3765041832">
-                        <i class="bi bi-telephone-fill icon-hover icon-lg icon-primary"></i>
-                    </a>
-                    <a href="https://www.youtube.com/@MauricioVillamandos" class="social-link youtube" aria-label="YouTube" title="Canal de YouTube" target="_blank" rel="noopener">
+                    
+                    <a href="https://www.youtube.com/@MauricioVillamandos" class="social-link youtube" aria-label="Visitar canal de YouTube de Mauricio Villamandos" title="Canal de YouTube: Mauricio Villamandos" target="_blank">
                         <i class="bi bi-youtube icon-hover icon-lg icon-primary"></i>
                     </a>
-                    <a href="https://linkedin.com/in/mauricio-villamandos" class="social-link linkedin" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener">
+                    <a href="https://linkedin.com/in/mauricio-villamandos" class="social-link linkedin" aria-label="Visitar perfil de LinkedIn de Mauricio Villamandos" title="LinkedIn: Mauricio Villamandos" target="_blank">
                         <i class="bi bi-linkedin icon-hover icon-lg icon-primary"></i>
                     </a>
-                    <a href="https://www.instagram.com/psicodinamyc" class="social-link instagram" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener">
+                    <a href="https://www.instagram.com/psicodinamyc" class="social-link instagram" aria-label="Visitar perfil de Instagram psicodinamyc" title="Instagram: @psicodinamyc" target="_blank">
                         <i class="bi bi-instagram icon-hover icon-lg icon-primary"></i>
                     </a>
-                    <a href="https://www.facebook.com/psicodinamyc" class="social-link facebook" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener">
+                    <a href="https://www.facebook.com/psicodinamyc" class="social-link facebook" aria-label="Visitar página de Facebook psicodinamyc" title="Facebook: psicodinamyc" target="_blank">
                         <i class="bi bi-facebook icon-hover icon-lg icon-primary"></i>
+                    </a>
+                    <a href="https://github.com/psicodinamyc" class="social-link github" aria-label="Visitar perfil de GitHub de psicodinamyc" title="GitHub: psicodinamyc" target="_blank" rel="noopener">
+                        <i class="bi bi-github icon-hover icon-lg icon-primary"></i>
                     </a>
                 </div>
             </div>
         </div>
 
-        <nav class="top-navigation-bar" role="navigation" aria-label="Navegación principal">
-            <div class="nav-links">
-                <a href="../index.html#main-content" class="nav-link">
-                    <i class="bi bi-house-door"></i> Inicio
-                </a>
-                <a href="../index.html#sobre-mi" class="nav-link">
-                    <i class="bi bi-person-lines-fill"></i> Sobre mí
-                </a>
-                <a href="../index.html#servicios" class="nav-link">
-                    <i class="bi bi-heart-pulse"></i> Servicios
-                </a>
-                <a href="../index.html#trastornos" class="nav-link">
-                    <i class="bi bi-clipboard2-data"></i> Trastornos
-                </a>
-                <a href="../index.html#ubicacion" class="nav-link">
-                    <i class="bi bi-geo-alt"></i> Ubicación
-                </a>
-                <a href="../cv.html" class="nav-link" target="_blank" rel="noopener">
-                    <i class="bi bi-person-badge"></i> Currículum & Credenciales
-                </a>
-                <a href="../hcpe_index.html" class="nav-link" target="_blank" rel="noopener">
-                    <i class="bi bi-clipboard2-pulse"></i> HCPE
-                </a>
-                <a href="../terms.html" class="nav-link" target="_blank" rel="noopener">
-                    <i class="bi bi-clipboard-check"></i> Términos y Condiciones
-                </a>
-                <a href="mmse_demo.html" class="nav-link active" aria-current="page">
-                    <i class="bi bi-brain"></i> MMSE
-                </a>
-            </div>
-        </nav>
-
-        <nav class="glass-card scales-toolbar" role="navigation" aria-label="Instrumentos de evaluación">
-            <h2 class="scales-toolbar__title">Instrumentos de Evaluación Clínica</h2>
-            <div class="scales-toolbar__grid">
-                <button type="button" class="scale-chip" onclick="window.open('https://gonzalov85.github.io/Inventario-SCL-90-R/', '_blank')">
-                    <i class="fas fa-clipboard-list"></i> SCL-90-R
-                </button>
-                <button type="button" class="scale-chip" onclick="window.open('ham_d_demo.html', '_blank')">
-                    <i class="fas fa-brain"></i> HAM-D
-                </button>
-                <button type="button" class="scale-chip" onclick="window.open('moca_demo.html', '_blank')">
-                    <i class="fas fa-brain"></i> MoCA
-                </button>
-                <button type="button" class="scale-chip active" aria-current="page">
-                    <i class="fas fa-brain"></i> MMSE
-                </button>
-                <button type="button" class="scale-chip" onclick="window.open('panss_demo.html', '_blank')">
-                    <i class="fas fa-brain"></i> PANSS
-                </button>
-                <button type="button" class="scale-chip" onclick="window.open('bprs_18_demo.html', '_blank')">
-                    <i class="fas fa-brain"></i> BPRS-18
-                </button>
-                <button type="button" class="scale-chip" onclick="window.open('whoqol_breef_demo.html', '_blank')">
-                    <i class="fas fa-heartbeat"></i> WHOQOL-BREEF
-                </button>
-                <button type="button" class="scale-chip" onclick="window.open('dast_demo.html', '_blank')">
-                    <i class="fas fa-prescription-bottle-alt"></i> DAST-10
-                </button>
-                <button type="button" class="scale-chip" onclick="window.open('barrero_s_demo.html', '_blank')">
-                    <i class="fas fa-user-shield"></i> Barrero / S
-                </button>
-            </div>
-        </nav>
+        
     </header>
 
     <main class="container py-5 main-content">
@@ -224,68 +185,178 @@
             <div class="section-heading">
                 <div>
                     <span class="section-badge">Sección 1</span>
-                    <h2 class="section-title mb-1"><i class="bi bi-person-vcard me-2"></i>Ficha de evaluación</h2>
+                    <h2 class="section-title mb-1"><i class="bi bi-person-vcard me-2"></i>1. DATOS GENERALES</h2>
                     <p class="section-description">Los datos se sincronizan con el informe imprimible y pueden vincularse con la HCPE demostrativa.</p>
                 </div>
             </div>
-            <div class="row g-3 mb-3">
-                <div class="col-md-4">
-                    <label class="form-label fw-medium" for="patientName"><i class="bi bi-person me-1"></i>Nombre del paciente</label>
-                    <input type="text" class="form-control glass-input" id="patientName" placeholder="Paciente evaluado">
+            
+            <!-- Primera fila compacta -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Lugar de evaluación:</label>
+                    <input type="text" class="form-control">
                 </div>
-                <div class="col-md-4">
-                    <label class="form-label fw-medium" for="patientBirth"><i class="bi bi-calendar-heart me-1"></i>Fecha de nacimiento</label>
-                    <input type="date" class="form-control glass-input" id="patientBirth">
+                <div class="form-group">
+                    <label>Fecha de evaluación:</label>
+                    <input type="date" class="form-control">
                 </div>
-                <div class="col-md-4">
-                    <label class="form-label fw-medium" for="patientDate"><i class="bi bi-calendar-event me-1"></i>Fecha de evaluación</label>
-                    <input type="date" class="form-control glass-input" id="patientDate">
+                <div class="form-group">
+                    <label>Modalidad:</label>
+                    <select class="form-control">
+                        <option value="">Presencial</option>
+                        <option value="virtual">Virtual</option>
+                        <option value="domicilio">Domicilio</option>
+                        <option value="urgencia">Urgencia</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Código del paciente:</label>
+                    <input type="text" class="form-control">
                 </div>
             </div>
-            <div class="row g-3 mb-3">
-                <div class="col-md-4">
-                    <label class="form-label fw-medium" for="patientGender"><i class="bi bi-gender-ambiguous me-1"></i>Género</label>
-                    <select class="form-select glass-input" id="patientGender">
-                        <option value="">Seleccione...</option>
-                        <option value="Femenino">Femenino</option>
-                        <option value="Masculino">Masculino</option>
-                        <option value="No binario">No binario</option>
-                        <option value="Prefiere no informar">Prefiere no informar</option>
-                    </select>
+            
+            <!-- Datos personales agrupados -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Nombre:</label>
+                    <input type="text" class="form-control">
                 </div>
-                <div class="col-md-4">
-                    <label class="form-label fw-medium" for="patientEducation"><i class="bi bi-mortarboard-fill me-1"></i>Escolaridad</label>
-                    <select class="form-select glass-input" id="patientEducation">
-                        <option value="">Seleccione...</option>
-                        <option value="Sin escolaridad formal">Sin escolaridad formal</option>
-                        <option value="Primaria incompleta">Primaria incompleta</option>
-                        <option value="Primaria completa">Primaria completa</option>
-                        <option value="Secundaria incompleta">Secundaria incompleta</option>
-                        <option value="Secundaria completa">Secundaria completa</option>
-                        <option value="Terciario/Universitario">Terciario / Universitario</option>
-                        <option value="Posgrado">Posgrado</option>
-                    </select>
+                <div class="form-group">
+                    <label>Apellido:</label>
+                    <input type="text" class="form-control">
                 </div>
-                <div class="col-md-4">
-                    <label class="form-label fw-medium" for="patientSetting"><i class="bi bi-geo-alt me-1"></i>Ámbito</label>
-                    <select class="form-select glass-input" id="patientSetting">
+                <div class="form-group">
+                    <label>DNI:</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Nacionalidad:</label>
+                    <select class="form-control">
                         <option value="">Seleccione...</option>
-                        <option value="consultorio">Consultorio externo</option>
-                        <option value="hospital-dia">Hospital de día</option>
-                        <option value="internacion">Internación</option>
-                        <option value="urgencia">Guardia / Urgencias</option>
-                        <option value="domicilio">Visita domiciliaria</option>
+                        <option value="Argentina">Argentino/a</option>
+                        <option value="Paraguay">Paraguayo/a</option>
+                        <option value="Brasil">Brasilero/a</option>
+                        <option value="Uruguay">Uruguayo/a</option>
+                        <option value="Otros">Otros</option>
                     </select>
                 </div>
             </div>
-            <div class="row g-3">
-                <div class="col-md-6">
-                    <label class="form-label fw-medium" for="patientProfessional"><i class="bi bi-person-badge me-1"></i>Profesional responsable</label>
-                    <input type="text" class="form-control glass-input" id="patientProfessional" placeholder="Nombre y matrícula">
+            
+            <!-- Datos demográficos -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Sexo/género:</label>
+                    <select class="form-control">
+                        <option value="">Seleccione...</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="femenino">Femenino</option>
+                        <option value="otro">Otro</option>
+                    </select>
                 </div>
-                <div class="col-md-6">
-                    <label class="form-label fw-medium" for="patientNotes"><i class="bi bi-journal-text me-1"></i>Observaciones clínicas</label>
-                    <textarea class="form-control glass-input" id="patientNotes" rows="2" placeholder="Motivo, antecedentes relevantes, notas breves"></textarea>
+                <div class="form-group">
+                    <label>Fecha de nacimiento:</label>
+                    <input type="date" name="fechaNacimiento" required onchange="calcularEdad(this.value)">
+                </div>
+                <div class="form-group">
+                    <label>Edad actual:</label>
+                    <input type="text" name="edad" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Estado civil:</label>
+                    <select class="form-control">
+                        <option value="">Seleccione...</option>
+                        <option value="soltero">Soltero</option>
+                        <option value="casado">Casado</option>
+                        <option value="viudo">Viudo</option>
+                        <option value="divorciado">Divorciado</option>
+                        <option value="concubinato">Concubinato</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Información de contacto -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Domicilio:</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>C.P.:</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Celular:</label>
+                    <input type="tel" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" class="form-control">
+                </div>
+            </div>
+            
+            <!-- Información profesional y de salud -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Ocupación:</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Escolaridad:</label>
+                    <select class="form-control">
+                        <option value="">Seleccione...</option>
+                        <option value="primario">Primario</option>
+                        <option value="secundario">Secundario</option>
+                        <option value="terciario">Terciario</option>
+                        <option value="universitario">Universitario</option>
+                        <option value="otros">Otros</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Obra social:</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Número:</label>
+                    <input type="text" class="form-control">
+                </div>
+            </div>
+            
+            <!-- Contactos de referencia -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Referente 1:</label>
+                    <input type="text" class="form-control" placeholder="nombre y apellido">
+                </div>
+                <div class="form-group">
+                    <label>Contacto:</label>
+                    <input type="tel" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Relación:</label>
+                    <input type="text" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Psicólogo/a:</label>
+                    <input type="text" class="form-control" placeholder="nombre y apellido">
+                </div>
+            </div>
+            
+            <!-- Observaciones -->
+            <div class="form-group">
+                <label>Observaciones:</label>
+                <textarea id="observaciones-generales" class="form-control"></textarea>
+                <div class="voice-controls">
+                    <button onclick="iniciarDictado('observaciones-generales')" class="btn btn-sm btn-outline-secondary">
+                        <i class="fas fa-microphone"></i> Dictar
+                    </button>
+                    <button onclick="leer('observaciones-generales')" class="btn btn-sm btn-outline-secondary">
+                        <i class="fas fa-volume-up"></i> Leer
+                    </button>
+                    <select id="vozSelect" class="form-control" style="width: auto;">
+                        <option value="">Seleccionar voz...</option>
+                    </select>
                 </div>
             </div>
         </section>
@@ -1217,72 +1288,127 @@
                     <p class="section-description">Integre el resultado con la entrevista clínica completa, antecedentes psiquiátricos, factores de riesgo y red de apoyo del paciente.</p>
                 </div>
             </div>
-
+        </section>
             
     </main>
 
+    <!-- Footer -->
     <footer class="footer footer-professional" role="contentinfo">
         <div class="footer-background-logo">
             <img src="../assets/media/images/logo.png" alt="" class="footer-logo-bg" aria-hidden="true">
         </div>
         <div class="container">
             <div class="footer-content">
+                <!-- Header compacto con información principal -->
                 <div class="row align-items-center mb-3">
                     <div class="col-lg-4 col-md-6 mb-3">
                         <div class="footer-brand-box glass-card p-3">
                             <div class="footer-brand d-flex align-items-center">
                                 <div class="footer-logo-wrapper me-3">
-                                    <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.&amp; C." class="footer-logo" style="width: 55px; height: 55px;">
+                                    <img src="../assets/media/images/logo.png" alt="Logo Psi.Co.Di.Na.M.& C." class="footer-logo" style="width: 55px; height: 55px;">
                                     <div class="logo-glow"></div>
                                 </div>
                                 <div class="footer-brand-text">
-                                    <h4 class="fw-bold text-white mb-1 gradient-text-footer">Psi.Co.Di.Na.M.&amp; C.</h4>
-                                    <p class="text-light-subtle small mb-1"><i class="bi bi-award text-primary me-1"></i>Dr. Mauricio Villamandos</p>
+                                    <h4 class="fw-bold text-white mb-1 gradient-text-footer">Psi.Co.Di.Na.M.& C.</h4>
+                                    <p class="text-light-subtle small mb-1">
+                                        <i class="bi bi-award text-primary me-1"></i>
+                                        Dr. Mauricio Villamandos
+                                    </p>
                                     <p class="text-light-subtle small mb-0">Especialista en Psiquiatría</p>
                                 </div>
                             </div>
                         </div>
                     </div>
+                    
+                    <!-- Enlaces de navegación compactos -->
                     <div class="col-lg-5 col-md-6 mb-3">
                         <h6 class="fw-semibold text-white mb-2">Navegación</h6>
                         <div class="footer-nav-compact d-flex flex-wrap gap-3">
-                            <a href="../index.html" class="footer-link-compact"><i class="bi bi-house-door me-1"></i>Inicio</a>
-
-                            <a href="../cv.html" class="footer-link-compact"><i class="bi bi-person-badge me-1"></i>Currículum</a>
-                            <a href="../terms.html" class="footer-link-compact"><i class="bi bi-clipboard-check me-1"></i>Términos</a>
-                            <a href="../hcpe_index.html" class="footer-link-compact"><i class="bi bi-clipboard2-pulse me-1"></i>HCPE</a>
+                            <a href="#main-content" class="footer-link-compact">
+                                <i class="bi bi-house-door me-1"></i>Inicio
+                            </a>
+                            <a href="#sobre-mi" class="footer-link-compact">
+                                <i class="bi bi-person-lines-fill me-1"></i>Sobre mí
+                            </a>
+                            <a href="#servicios" class="footer-link-compact">
+                                <i class="bi bi-heart-pulse me-1"></i>Servicios
+                            </a>
+                            <a href="#trastornos" class="footer-link-compact">
+                                <i class="bi bi-clipboard2-data me-1"></i>Psicopatología general
+                            </a>
+                            <a href="#ubicacion" class="footer-link-compact">
+                                <i class="bi bi-geo-alt me-1"></i>Ubicación
+                            </a>
+                            <a href="cv.html" class="footer-link-compact">
+                                <i class="bi bi-person-badge me-1"></i>Currículum
+                            </a>
+                           
+                            <a href="hcpe_index.html" class="footer-link-compact">
+                                <i class="bi bi-clipboard2-pulse me-1"></i>HCPE
+                            </a>
+                            <a href="terms.html" class="footer-link-compact">
+                                <i class="bi bi-clipboard-check me-1"></i>Términos y condiciones
+                            </a>
                         </div>
                     </div>
+                    
+                    <!-- Redes sociales y contacto compactos -->
                     <div class="col-lg-3 col-md-12 mb-3">
-                        <h6 class="fw-semibold text-white mb-2">Contacto &amp; Redes</h6>
+                        <h6 class="fw-semibold text-white mb-2">Contacto & Redes</h6>
                         <div class="footer-contact-social d-flex flex-wrap gap-2 align-items-center">
-                            <a href="mailto:infopsicodinamyc@gmail.com" class="social-icon-compact email" aria-label="Email" title="infopsicodinamyc@gmail.com"><i class="bi bi-envelope-fill"></i></a>
-                            <a href="https://wa.me/5493765041832" class="social-icon-compact whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3765041832" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>
-                            <a href="tel:+5493765041832" class="social-icon-compact phone" aria-label="Teléfono" title="Teléfono: +54 3765041832"><i class="bi bi-telephone-fill"></i></a>
-                            <div class="separator-compact"></div>
-                            <a href="https://www.youtube.com/@MauricioVillamandos" class="social-icon-compact youtube" aria-label="YouTube" title="Canal de YouTube" target="_blank" rel="noopener"><i class="bi bi-youtube"></i></a>
-                            <a href="https://linkedin.com/in/mauricio-villamandos" class="social-icon-compact linkedin" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
-                            <a href="https://www.instagram.com/psicodinamyc" class="social-icon-compact instagram" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
-                            <a href="https://www.facebook.com/psicodinamyc" class="social-icon-compact facebook" aria-label="Facebook" title="Facebook" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+                            <!-- Contacto directo -->
+                            <a href="mailto:drmvillamandos@gmail.com" class="social-icon-compact email" aria-label="Email" title="drmvillamandos@gmail.com">
+                                <i class="bi bi-envelope-fill"></i>
+                            </a>
+                            <a href="https://wa.me/5493765041832" class="social-icon-compact whatsapp" aria-label="WhatsApp" title="WhatsApp: +54 3765 041832" target="_blank">
+                                <i class="bi bi-whatsapp"></i>
+                            </a>
+                            
+                            
+                            
+                            
+                            <!-- Redes sociales -->
+                            <a href="https://www.youtube.com/@MauricioVillamandos" class="social-icon-compact youtube" aria-label="YouTube" title="Canal de YouTube" target="_blank">
+                                <i class="bi bi-youtube"></i>
+                            </a>
+                            <a href="https://linkedin.com/in/mauricio-villamandos" class="social-icon-compact linkedin" aria-label="LinkedIn" title="LinkedIn" target="_blank">
+                                <i class="bi bi-linkedin"></i>
+                            </a>
+                            <a href="https://www.instagram.com/psicodinamyc" class="social-icon-compact instagram" aria-label="Instagram" title="Instagram" target="_blank">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+                            <a href="https://www.facebook.com/psicodinamyc" class="social-icon-compact facebook" aria-label="Facebook" title="Facebook" target="_blank">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a href="https://github.com/psicodinamyc" class="social-link github" aria-label="Visitar perfil de GitHub de psicodinamyc" title="GitHub: psicodinamyc" target="_blank" rel="noopener">
+                            <i class="bi bi-github icon-hover icon-lg icon-primary"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
-
+                
+                <!-- Copyright compacto -->
                 <div class="footer-bottom-compact pt-3 border-top border-secondary border-opacity-25">
                     <div class="row align-items-center">
                         <div class="col-md-8">
-                            <p class="mb-0 text-light-subtle small">© 2025 Psi.Co.Di.Na.M.&amp; C. - Dr. Mauricio Villamandos. Todos los derechos reservados.</p>
+                            <p class="mb-0 text-light-subtle small">
+                                © 2025 Psi.Co.Di.Na.M.& C. (Psiquiatría Convencional Dinámica Natural Metódica & Científica) - Dr. Mauricio Villamandos - Todos los derechos reservados.
+                            </p>
                         </div>
                         <div class="col-md-4 text-md-end">
-                            <p class="mb-0 text-light-subtle small">Desarrollado con <i class="bi bi-heart-fill text-danger"></i></p>
+                            <p class="mb-0 text-light-subtle small">
+                                Desarrollado con <i class="bi bi-heart-fill text-danger"></i>
+                            </p>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </footer>
+    <button id="scrollToTop" class="scroll-to-top" aria-label="Volver al inicio de la página" title="Volver arriba">
+        <i class="bi bi-chevron-up" aria-hidden="true"></i>
+    </button>
 
-    <div id="toast-container" class="position-fixed top-0 end-0 p-3" style="z-index: 11;"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
     <script src="../assets/js/theme.js"></script>

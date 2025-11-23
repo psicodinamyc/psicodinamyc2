@@ -433,3 +433,120 @@
 		max-width: 100%;
 	}
 }
+
+/* ============================================================
+   HCPE Form Styles - Added for standardized patient data section
+   ============================================================ */
+
+.form-section {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    backdrop-filter: blur(16px);
+}
+
+.form-section h2 {
+    color: var(--glass-text-strong);
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--glass-text-strong);
+    font-size: 0.9rem;
+}
+
+.form-control {
+    padding: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--glass-text-strong);
+    font-size: 0.9rem;
+    transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--dast-accent);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0 0 3px rgba(76, 154, 255, 0.1);
+}
+
+.form-control::placeholder {
+    color: var(--glass-text-muted);
+}
+
+.form-control[readonly] {
+    background: rgba(255, 255, 255, 0.05);
+    cursor: not-allowed;
+}
+
+.voice-controls {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.voice-controls .btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--glass-text-soft);
+    transition: all 0.25s ease;
+}
+
+.voice-controls .btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.voice-controls .btn i {
+    font-size: 0.9rem;
+}
+
+.voice-controls select {
+    padding: 0.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--glass-text-soft);
+    font-size: 0.8rem;
+}
+
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .voice-controls {
+        flex-direction: column;
+    }
+
+    .voice-controls .btn,
+    .voice-controls select {
+        width: 100%;
+    }
+}
