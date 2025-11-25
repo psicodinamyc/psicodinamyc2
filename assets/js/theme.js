@@ -101,6 +101,9 @@ class ThemeManager {
             if (videoBackground) {
                 const basePath = this.getBasePath();
                 videoBackground.style.backgroundImage = `url('${basePath}assets/media/images/light_mode.jpg')`;
+                videoBackground.style.backgroundSize = 'cover';
+                videoBackground.style.backgroundPosition = 'center';
+                videoBackground.style.backgroundRepeat = 'no-repeat';
                 videoBackground.style.backgroundColor = '#f8f9fa';
                 videoBackground.style.setProperty('--bg-overlay-current', 'rgba(255, 255, 255, 0.15)');
                 console.log('Light mode background applied');
@@ -120,6 +123,9 @@ class ThemeManager {
             if (videoBackground) {
                 const basePath = this.getBasePath();
                 videoBackground.style.backgroundImage = `url('${basePath}assets/media/images/dark_mode.jpg')`;
+                videoBackground.style.backgroundSize = 'cover';
+                videoBackground.style.backgroundPosition = 'center';
+                videoBackground.style.backgroundRepeat = 'no-repeat';
                 videoBackground.style.backgroundColor = '#1a1a2e';
                 videoBackground.style.setProperty('--bg-overlay-current', 'rgba(0, 0, 0, 0.3)');
                 console.log('Dark mode background applied');
