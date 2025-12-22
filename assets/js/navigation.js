@@ -357,29 +357,10 @@ class NavigationManager {
     updateHeaderOnScroll(currentScrollY) {
         if (!this.headerElement) return;
 
-        // Smooth header hide/show based on scroll direction
-        const headerHeight = this.headerElement.offsetHeight;
-        const scrollThreshold = 100;
-
-        if (currentScrollY > scrollThreshold) {
-            if (this.scrollDirection === 'down' && this.headerTransform === 0) {
-                // Hide header smoothly
-                this.headerTransform = -headerHeight;
-                this.headerElement.style.transform = `translateY(${this.headerTransform}px)`;
-            } else if (this.scrollDirection === 'up' && this.headerTransform !== 0) {
-                // Show header smoothly
-                this.headerTransform = 0;
-                this.headerElement.style.transform = `translateY(${this.headerTransform}px)`;
-            }
-        } else {
-            // Reset header position when near top
-            if (this.headerTransform !== 0) {
-                this.headerTransform = 0;
-                this.headerElement.style.transform = `translateY(${this.headerTransform}px)`;
-            }
-        }
-
-        // Add scrolled class for additional styling
+        // Header siempre visible - solo añadir clase scrolled para efectos visuales
+        // Se deshabilitó el ocultamiento automático del header
+        
+        // Add scrolled class for additional styling (glass effect, shadow, etc.)
         this.headerElement.classList.toggle('header-scrolled', currentScrollY > 50);
     }
     attachScrollListeners() {
