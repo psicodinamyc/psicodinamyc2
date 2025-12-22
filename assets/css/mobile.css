@@ -100,37 +100,16 @@
     display: none !important;
   }
   
-  /* === NAVEGACIÓN MOBILE === */
-  .top-navigation-bar {
-    top: var(--mobile-header-height);
-    height: var(--mobile-nav-height);
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+  /* === NAVEGACIÓN MOBILE - OCULTAR NAV DE PC === */
+  .top-navigation-bar,
+  .cv-navigation-bar,
+  .scales-toolbar {
+    display: none !important;
   }
   
-  .top-navigation-bar::-webkit-scrollbar {
-    display: none;
-  }
-  
-  .top-navigation-bar .nav-links {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    padding: var(--mobile-spacing-sm);
-    gap: var(--mobile-spacing-xs);
-    width: max-content;
-  }
-  
-  .nav-link {
-    font-size: 0.75rem;
-    padding: 0.35rem 0.5rem;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  
-  .nav-link i {
-    font-size: 0.85rem;
+  /* El menú móvil slide-out se maneja por separado */
+  .mobile-menu-toggle {
+    display: flex !important;
   }
   
   /* === CONTENIDO PRINCIPAL === */
@@ -139,7 +118,7 @@
   }
   
   .main-content {
-    margin-top: calc(var(--mobile-header-height) + var(--mobile-nav-height) + 10px) !important;
+    margin-top: calc(var(--mobile-header-height) + 10px) !important;
     padding: var(--mobile-spacing-md) 0 2rem;
   }
   

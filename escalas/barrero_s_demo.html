@@ -96,6 +96,9 @@
             </div>
             <div class="header-right">
                 <div class="header-controls">
+                    <button class="mobile-menu-toggle" aria-label="Menú de navegación" aria-expanded="false">
+                        <i class="fas fa-bars"></i>
+                    </button>
                     <button id="themeToggle" class="theme-toggle" aria-label="Cambiar tema" title="Cambiar entre modo claro y oscuro">
                         <i class="bi bi-sun-fill icon-hover icon-lg icon-accent" id="themeIcon"></i>
                     </button>
@@ -135,6 +138,44 @@
 
         
     </header>
+
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-nav-overlay" aria-hidden="true"></div>
+    <nav class="mobile-nav" role="navigation" aria-label="Menú de navegación móvil">
+        <div class="mobile-nav-header">
+            <span class="mobile-nav-title">Menú</span>
+            <button class="mobile-nav-close" aria-label="Cerrar menú">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="../index.html" class="mobile-nav-link">
+                <i class="bi bi-house-door"></i> Inicio
+            </a>
+            <a href="../public/hcpe_demo.html" class="mobile-nav-link">
+                <i class="bi bi-clipboard2-pulse"></i> HCPE Demo
+            </a>
+            <hr class="my-2 opacity-25">
+            <span class="mobile-nav-section-title px-3 py-2 text-muted small">Otras Escalas</span>
+            <a href="ham_d_demo.html" class="mobile-nav-link">
+                <i class="bi bi-graph-up"></i> HAM-D
+            </a>
+            <a href="mmse_demo.html" class="mobile-nav-link">
+                <i class="bi bi-graph-up"></i> MMSE
+            </a>
+            <a href="panss_demo.html" class="mobile-nav-link">
+                <i class="bi bi-graph-up"></i> PANSS
+            </a>
+        </div>
+        <div class="mobile-nav-social">
+            <a href="mailto:infopsicodinamyc@gmail.com" class="social-link email" aria-label="Email">
+                <i class="bi bi-envelope-fill"></i>
+            </a>
+            <a href="https://wa.me/5493765041832" class="social-link whatsapp" aria-label="WhatsApp" target="_blank">
+                <i class="bi bi-whatsapp"></i>
+            </a>
+        </div>
+    </nav>
 
     <main class="container py-5 main-content">
         <section class="glass-card hero-card mb-4">

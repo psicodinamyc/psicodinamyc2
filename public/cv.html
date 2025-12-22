@@ -106,6 +106,9 @@
             </div>
             <div class="header-right">
                 <div class="header-controls">
+                    <button class="mobile-menu-toggle" aria-label="Menú de navegación" aria-expanded="false">
+                        <i class="fas fa-bars"></i>
+                    </button>
                     <button id="themeToggle" class="theme-toggle theme-toggle-ripple" aria-label="Cambiar entre modo claro y oscuro" title="Haz clic para alternar entre tema claro y oscuro">
                         <i class="bi bi-sun-fill icon-hover icon-lg icon-accent" id="themeIcon"></i>
                     </button>
@@ -192,6 +195,60 @@
     </nav>
 
     </header>
+
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-nav-overlay" aria-hidden="true"></div>
+    <nav class="mobile-nav" role="navigation" aria-label="Menú de navegación móvil">
+        <div class="mobile-nav-header">
+            <span class="mobile-nav-title">Menú</span>
+            <button class="mobile-nav-close" aria-label="Cerrar menú">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="../index.html" class="mobile-nav-link">
+                <i class="bi bi-house-door"></i> Inicio
+            </a>
+            <a href="#cv-hero" class="mobile-nav-link">
+                <i class="bi bi-person-badge"></i> Introducción
+            </a>
+            <a href="#perfil-profesional" class="mobile-nav-link">
+                <i class="bi bi-journal-text"></i> Perfil
+            </a>
+            <a href="#experiencia" class="mobile-nav-link">
+                <i class="bi bi-briefcase"></i> Experiencia
+            </a>
+            <a href="#formacion" class="mobile-nav-link">
+                <i class="bi bi-mortarboard"></i> Formación
+            </a>
+            <a href="#matriculas" class="mobile-nav-link">
+                <i class="bi bi-patch-check"></i> Matrículas
+            </a>
+            <a href="#competencias" class="mobile-nav-link">
+                <i class="bi bi-gear"></i> Competencias
+            </a>
+            <a href="#contacto" class="mobile-nav-link">
+                <i class="bi bi-envelope"></i> Contacto
+            </a>
+        </div>
+        <div class="mobile-nav-social">
+            <a href="mailto:infopsicodinamyc@gmail.com" class="social-link email" aria-label="Email">
+                <i class="bi bi-envelope-fill"></i>
+            </a>
+            <a href="https://wa.me/5493765041832" class="social-link whatsapp" aria-label="WhatsApp" target="_blank">
+                <i class="bi bi-whatsapp"></i>
+            </a>
+            <a href="https://www.youtube.com/@MauricioVillamandos" class="social-link youtube" aria-label="YouTube" target="_blank">
+                <i class="bi bi-youtube"></i>
+            </a>
+            <a href="https://linkedin.com/in/mauricio-villamandos" class="social-link linkedin" aria-label="LinkedIn" target="_blank">
+                <i class="bi bi-linkedin"></i>
+            </a>
+            <a href="https://www.instagram.com/psicodinamyc" class="social-link instagram" aria-label="Instagram" target="_blank">
+                <i class="bi bi-instagram"></i>
+            </a>
+        </div>
+    </nav>
 
     <main id="main-content" class="main-content" role="main">
         <section id="cv-hero" class="cv-hero-section py-5">
