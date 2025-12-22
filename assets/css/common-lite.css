@@ -181,18 +181,27 @@ img {
 /* ===============================================
    Header & Navigation
    =============================================== */
-.header {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 1000;
+.header,
+header.header {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 9999 !important;
   padding: 0.85rem 0;
   background: rgba(5, 10, 20, 0.92);
+  -webkit-backdrop-filter: blur(22px);
   backdrop-filter: blur(22px);
   border-bottom: 1px solid var(--surface-border);
   box-shadow: 0 16px 40px rgba(6, 12, 24, 0.45);
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   transform: translateZ(0); /* Force hardware acceleration */
   will-change: transform, background, box-shadow;
+}
+
+/* Espacio para el contenido debajo del header fijo */
+body {
+  padding-top: 80px; /* Ajustar según altura del header */
 }
 
 .header.header-scrolled {
