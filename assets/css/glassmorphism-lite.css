@@ -40,45 +40,46 @@
    Background Surface
    =============================================== */
 .background-image {
-  position: fixed;
-  inset: 0;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
   z-index: -1;
   pointer-events: none;
   background-color: var(--glass-bg-color);
   background-image: var(--glass-bg-image);
   background-position: center center;
   background-repeat: no-repeat;
+  /* Contain para evitar estiramientos, cover solo si la imagen es muy grande */
   background-size: cover;
-  background-attachment: fixed;
-  /* Evitar pixelación y estiramientos */
-  image-rendering: -webkit-optimize-contrast;
-  image-rendering: crisp-edges;
-  min-width: 100vw;
-  min-height: 100vh;
-  transform: scale(1);
+  /* NO usar transform para no afectar el comportamiento fixed */
+  transform: none !important;
   filter: none;
-  will-change: filter, transform;
-  transition: background-color 0.4s ease, background-image 0.6s ease, filter 0.6s ease, transform 0.6s ease;
+  transition: background-color 0.4s ease, background-image 0.6s ease;
 }
 
 /* Ajustes responsive para evitar estiramientos en móviles */
 @media (max-width: 768px) {
   .background-image {
     background-size: cover;
-    background-attachment: scroll; /* Mejor rendimiento en móviles */
+    /* En móviles iOS, fixed puede causar problemas */
+    background-attachment: scroll;
   }
 }
 
-@media (max-aspect-ratio: 1/1) {
+/* Para pantallas muy verticales (móviles en portrait) */
+@media (max-aspect-ratio: 9/16) {
   .background-image {
-    background-size: auto 100%;
+    background-size: auto 100vh;
     background-position: center center;
   }
 }
 
-@media (min-aspect-ratio: 2/1) {
+/* Para pantallas muy horizontales (ultrawide) */
+@media (min-aspect-ratio: 21/9) {
   .background-image {
-    background-size: 100% auto;
+    background-size: 100vw auto;
     background-position: center center;
   }
 }

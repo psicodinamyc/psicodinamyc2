@@ -77,7 +77,7 @@ body {
   /* Optimización para mejor rendimiento */
   will-change: background;
   transition: background 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: translateZ(0); /* Force hardware acceleration */
+  /* NO usar transform en body para no afectar position:fixed de hijos */
 }
 
 body::before {
@@ -194,9 +194,10 @@ header.header {
   backdrop-filter: blur(22px);
   border-bottom: 1px solid var(--surface-border);
   box-shadow: 0 16px 40px rgba(6, 12, 24, 0.45);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: translateZ(0); /* Force hardware acceleration */
-  will-change: transform, background, box-shadow;
+  transition: background 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+  /* NO usar transform en elementos con position:fixed */
+  transform: none !important;
+  will-change: background, box-shadow;
 }
 
 /* Espacio para el contenido debajo del header fijo */
@@ -3890,9 +3891,18 @@ footer.bg-dark {
 
   /* Better mobile scrolling performance */
   .glass-card,
-  .glass-card-enhanced,
-  .header {
+  .glass-card-enhanced {
     transform: translateZ(0) !important; /* Force hardware acceleration */
+    will-change: auto !important;
+  }
+
+  /* Header siempre fijo - sin transform para que position fixed funcione */
+  .header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
     will-change: auto !important;
   }
 
