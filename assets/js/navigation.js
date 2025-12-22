@@ -577,7 +577,7 @@ class NavigationManager {
         mobileNavOverlay.addEventListener('click', () => toggleMobileMenu(true), { passive: true });
 
         // Enhanced nav links with smooth closing animation
-        const navLinks = mobileNav.querySelectorAll('.mobile-nav-menu a');
+        const navLinks = mobileNav.querySelectorAll('.mobile-nav-link');
         navLinks.forEach(link => {
             link.addEventListener('click', (event) => {
                 // Allow default behavior for external links or same-page anchors
