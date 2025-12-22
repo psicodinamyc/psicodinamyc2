@@ -21,6 +21,13 @@ class NavigationManager {
         this.headerTransform = 0;
         this.sectionHighlightTimers = new Map();
 
+        // Asegurar que el header nunca tenga transform aplicado
+        if (this.headerElement) {
+            this.headerElement.style.transform = 'none';
+            this.headerElement.style.position = 'fixed';
+            this.headerElement.style.top = '0';
+        }
+
         // Secciones del CV (con fallback automático por si no existe la barra dedicada)
         this.cvSections = this.collectCvSections();
 
