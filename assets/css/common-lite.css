@@ -385,6 +385,7 @@ body {
   }
 
   .mobile-menu-toggle {
+    display: grid !important;
     width: 36px;
     height: 36px;
   }
@@ -1146,7 +1147,7 @@ html[data-theme="light"] .mobile-menu-toggle {
    Main Layout & Cards
    =============================================== */
 .main-content {
-  margin-top: 145px;
+  margin-top: 100px;
   padding: 1rem 0 4rem;
 }
 
@@ -3679,6 +3680,10 @@ footer.bg-dark {
 
   .service-icon-wrapper i {
     font-size: 1.8rem !important;
+    color: var(--brand-gradient) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
   }
 
   .service-title {
@@ -4967,3 +4972,12 @@ body.exporting nav {
 body.printing {
   background: white !important;
 }
+  /* Optimizar rendimiento de scroll en secciones largas */
+  .condition-list,
+  .condition-card,
+  .service-card,
+  .stat-card-pro,
+  .glass-card-enhanced {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 200px;
+  }
