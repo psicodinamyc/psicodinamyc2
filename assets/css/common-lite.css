@@ -3678,12 +3678,29 @@ footer.bg-dark {
     margin: 0 auto 1.5rem !important;
   }
 
+  .service-icon-wrapper {
+    width: 80px !important;
+    height: 80px !important;
+    border-radius: 50% !important;
+    display: grid;
+    place-items: center !important;
+    margin: 0 auto 1.5rem !important;
+    background: var(--surface-overlay) !important;
+    border: 1px solid var(--surface-border) !important;
+  }
+  
   .service-icon-wrapper i {
-    font-size: 1.8rem !important;
+    font-size: 2rem !important;
     color: var(--brand-gradient) !important;
     -webkit-background-clip: text !important;
     background-clip: text !important;
     -webkit-text-fill-color: transparent !important;
+    transition: transform 0.3s ease, color 0.3s ease !important;
+  }
+  
+  .service-icon-wrapper:hover i {
+    transform: scale(1.1) !important;
+    color: var(--accent-gradient) !important;
   }
 
   .service-title {
