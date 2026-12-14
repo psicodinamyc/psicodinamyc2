@@ -1609,6 +1609,20 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
+<!-- Reading Progress Bar -->
+<div class="reading-progress-bar" id="readingProgressBar" style="position: fixed; top: 0; left: 0; height: 3px; background: var(--brand-gradient); z-index: 9999; width: 0%; transition: width 0.1s linear;"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const progressBar = document.getElementById('readingProgressBar');
+    const docHeight = document.body.scrollHeight - window.innerHeight;
+    window.addEventListener('scroll', () => {
+        const scrollPercent = (window.scrollY / docHeight) * 100;
+        progressBar.style.width = scrollPercent + '%';
+    });
+});
+</script>
+
 </body>
 </html>
 
