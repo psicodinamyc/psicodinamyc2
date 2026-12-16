@@ -3728,16 +3728,22 @@ footer.bg-dark {
   
   .service-icon-wrapper i {
     font-size: 2rem !important;
-    color: var(--brand-gradient) !important;
-    -webkit-background-clip: text !important;
-    background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
+    color: #1e3a5f !important;
+    -webkit-text-fill-color: currentColor !important;
     transition: transform 0.3s ease, color 0.3s ease !important;
   }
-  
+
+  html:not([data-theme="light"]) .service-icon-wrapper i {
+    color: #8fc0ff !important;
+  }
+
   .service-icon-wrapper:hover i {
     transform: scale(1.1) !important;
-    color: var(--accent-gradient) !important;
+    color: #2d5aa0 !important;
+  }
+
+  html:not([data-theme="light"]) .service-icon-wrapper:hover i {
+    color: #b6d3ff !important;
   }
 
   .service-title {
@@ -5139,7 +5145,30 @@ html[data-theme="light"] .text-danger-enhanced {
   color: #8a6100 !important;
 }
 
-/* 6. Superficies glass con gradiente fijo diseñadas para fondo oscuro */
+/* 6. Iconos de tarjetas de servicio: tamaño visible y color por tema */
+.service-icon-wrapper i {
+  font-size: 2rem;
+  color: #1e3a5f;
+  -webkit-text-fill-color: currentColor;
+}
+
+html:not([data-theme="light"]) .service-icon-wrapper i {
+  color: #8fc0ff;
+}
+
+html[data-theme="light"] .service-icon-wrapper i {
+  color: #1e3a5f;
+}
+
+.service-icon-wrapper:hover i {
+  color: #2d5aa0;
+}
+
+html:not([data-theme="light"]) .service-icon-wrapper:hover i {
+  color: #b6d3ff;
+}
+
+/* 7. Superficies glass con gradiente fijo diseñadas para fondo oscuro */
 html[data-theme="light"] .glass-card-enhanced {
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.93), rgba(255, 255, 255, 0.8));
   border-color: rgba(30, 58, 95, 0.14);
