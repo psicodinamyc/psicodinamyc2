@@ -24,8 +24,9 @@
   --text-2xl: 1.5rem;
   --text-3xl: 1.875rem;
   --text-4xl: 2.25rem;
-  --text-muted: rgba(46, 61, 79, 0.75);
-  --text-subtle: rgba(46, 61, 79, 0.6);
+  /* Texto secundario claro para fondos oscuros (contraste AA) */
+  --text-muted: rgba(203, 213, 225, 0.9);
+  --text-subtle: rgba(148, 163, 184, 0.92);
   --text-strong: #ffffff;
   --body-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
   --body-shadow: rgba(15, 23, 42, 0.55);
@@ -45,8 +46,9 @@
   --surface-shadow-soft: 0 16px 30px rgba(30, 58, 95, 0.15);
   --body-bg: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
   --body-shadow: rgba(30, 58, 95, 0.2);
-  --text-muted: rgba(30, 58, 95, 0.55);
-  --text-subtle: rgba(30, 58, 95, 0.4);
+  /* Texto secundario oscuro para fondos claros (contraste AA) */
+  --text-muted: rgba(30, 58, 95, 0.82);
+  --text-subtle: rgba(30, 58, 95, 0.74);
   --text-strong: #0f172a;
 }
 
@@ -237,9 +239,13 @@ body {
 }
 
 [data-theme="light"] .header {
-  background: rgba(255, 255, 255, 0.4);
-  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
-  box-shadow: 0 14px 32px rgba(17, 24, 39, 0.15);
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid rgba(17, 24, 39, 0.1);
+  box-shadow: 0 14px 32px rgba(17, 24, 39, 0.12);
+}
+
+[data-theme="light"] .header.header-scrolled {
+  background: rgba(255, 255, 255, 0.95);
 }
 
 .header-content {
@@ -1126,8 +1132,8 @@ html[data-theme="light"] .mobile-menu-toggle {
 }
 
 [data-theme="light"] .top-navigation-bar {
-  background: rgba(255, 255, 255, 0.4);
-  border-bottom: 1px solid rgba(74, 111, 165, 0.25);
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid rgba(30, 58, 95, 0.12);
 }
 
 .top-navigation-bar .nav-links {
@@ -1163,7 +1169,7 @@ html[data-theme="light"] .mobile-menu-toggle {
 .nav-link.active {
   background: var(--accent-gradient);
   color: var(--text-strong);
-  box-shadow: 0 16px 32px rgba(255, 107, 53, 0.25);
+  box-shadow: 0 16px 32px rgba(45, 90, 160, 0.35);
 }
 
 /* ===============================================
@@ -1193,11 +1199,11 @@ html[data-theme="light"] .mobile-menu-toggle {
 }
 
 [data-theme="light"] .main-card {
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.78);
 }
 
 html[data-theme="light"] .doctor-profile-card-pro {
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.78);
 }
 
 .section-title {
@@ -1638,13 +1644,21 @@ html[data-theme="light"] .doctor-profile-card-pro {
     outline-offset: 2px;
   }
 
-  /* Improved contrast for mobile */
-  .text-white-50-enhanced {
+  /* Improved contrast for mobile: solo sobre fondos oscuros */
+  html:not([data-theme="light"]) .text-white-50-enhanced {
     color: rgba(255, 255, 255, 0.8) !important;
   }
 
-  .text-white-75-enhanced {
+  html:not([data-theme="light"]) .text-white-75-enhanced {
     color: rgba(255, 255, 255, 0.9) !important;
+  }
+
+  html[data-theme="light"] .text-white-50-enhanced {
+    color: rgba(30, 58, 95, 0.9) !important;
+  }
+
+  html[data-theme="light"] .text-white-75-enhanced {
+    color: rgba(30, 58, 95, 0.95) !important;
   }
 }
 
@@ -2655,8 +2669,8 @@ html[data-theme="light"] .gradient-text-footer {
 
 /* Theme-aware navbar styles */
 html[data-theme="light"] .nav-link {
-  background: rgba(255, 255, 255, 0.4);
-  border: 3px solid rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(30, 58, 95, 0.16);
   color: var(--text-strong);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
   -webkit-backdrop-filter: blur(8px);
@@ -2682,7 +2696,7 @@ html[data-theme="light"] .nav-link.active {
 /* Theme-aware navbar styles for dark mode */
 html[data-theme="dark"] .nav-link {
   background: rgba(255, 255, 255, 0.08);
-  border: 3px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   color: var(--text-muted);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   -webkit-backdrop-filter: blur(8px);
@@ -2700,9 +2714,9 @@ html[data-theme="dark"] .nav-link:focus {
 
 html[data-theme="dark"] .nav-link.active {
   background: var(--accent-gradient);
-  border-color: rgba(255, 107, 53, 0.8);
+  border-color: rgba(255, 255, 255, 0.45);
   color: var(--text-strong);
-  box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+  box-shadow: 0 8px 20px rgba(45, 90, 160, 0.45);
 }
 
 /* ===============================================
@@ -5021,3 +5035,134 @@ body.printing {
     content-visibility: auto;
     contain-intrinsic-size: 0 200px;
   }
+
+/* ===============================================
+   Corrección de contraste entre modos claro/oscuro
+   =============================================== */
+
+/* 1. Logo: líneas negras del PNG → blancas sobre el header oscuro */
+html:not([data-theme="light"]) .header-logo {
+  filter: invert(1) brightness(1.05) contrast(1.05) !important;
+}
+
+html[data-theme="light"] .header-logo {
+  filter: brightness(1) contrast(1.1) !important;
+}
+
+/* 2. Degradados de marca legibles sobre fondo oscuro */
+html:not([data-theme="light"]) .header-company,
+html:not([data-theme="light"]) .text-gradient,
+html:not([data-theme="light"]) .text-accent-gradient,
+html:not([data-theme="light"]) .gradient-text-footer {
+  background: linear-gradient(135deg, #7db3ff 0%, #b6d3ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html:not([data-theme="light"]) .brand-separator {
+  background: linear-gradient(135deg, #7db3ff 0%, #b6d3ff 100%);
+}
+
+/* 3. Texto blanco solo donde el fondo permanece oscuro */
+html[data-theme="light"] .glass-card .text-white,
+html[data-theme="light"] .glass-card-enhanced .text-white,
+html[data-theme="light"] .main-card .text-white,
+html[data-theme="light"] .hero-content-professional .text-white,
+html[data-theme="light"] .doctor-profile-card-pro .text-white,
+html[data-theme="light"] .section-header-glass .text-white {
+  color: var(--text-strong) !important;
+}
+
+html[data-theme="light"] .image-overlay .text-white,
+html[data-theme="light"] .overlay-content .text-white,
+html[data-theme="light"] .status-indicator-pro .text-white {
+  color: #ffffff !important;
+}
+
+/* 4. Botones outline claros: borde y texto visibles sobre fondo claro */
+html[data-theme="light"] .btn-outline-light {
+  color: #0f172a;
+  background-color: rgba(255, 255, 255, 0.72);
+  border-color: rgba(15, 23, 42, 0.4);
+}
+
+html[data-theme="light"] .btn-outline-light:hover,
+html[data-theme="light"] .btn-outline-light:focus,
+html[data-theme="light"] .btn-outline-light:active {
+  color: #ffffff;
+  background-color: #1e3a5f;
+  border-color: #1e3a5f;
+}
+
+/* 5. Acentos de color legibles sobre superficies claras */
+html[data-theme="light"] .text-info,
+html[data-theme="light"] .text-info-enhanced {
+  color: #0b7285 !important;
+}
+
+html[data-theme="light"] .text-success-enhanced {
+  color: #0f7a5a !important;
+}
+
+html[data-theme="light"] .text-warning-enhanced {
+  color: #9a6700 !important;
+}
+
+html[data-theme="light"] .text-danger-enhanced {
+  color: #c0392b !important;
+}
+
+/* Badge con fondo claro: texto oscuro en ambos modos */
+.badge.bg-info-subtle.text-info,
+.badge.text-info {
+  color: #0b7285 !important;
+}
+
+.badge.bg-primary-subtle.text-primary,
+.badge.bg-primary-subtle {
+  color: #0a58ca !important;
+}
+
+.badge.bg-danger-subtle.text-danger,
+.badge.bg-danger-subtle {
+  color: #b02a37 !important;
+}
+
+.badge.bg-success-subtle.text-success,
+.badge.bg-success-subtle {
+  color: #0f6b47 !important;
+}
+
+.badge.bg-warning-subtle.text-warning,
+.badge.bg-warning-subtle {
+  color: #8a6100 !important;
+}
+
+/* 6. Superficies glass con gradiente fijo diseñadas para fondo oscuro */
+html[data-theme="light"] .glass-card-enhanced {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.93), rgba(255, 255, 255, 0.8));
+  border-color: rgba(30, 58, 95, 0.14);
+  box-shadow: 0 24px 48px rgba(30, 58, 95, 0.16);
+}
+
+html[data-theme="light"] .hero-content-professional {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(30, 58, 95, 0.14);
+}
+
+html[data-theme="light"] .credential-badge-pro {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(30, 58, 95, 0.14);
+}
+
+html[data-theme="light"] .stat-icon-wrapper,
+html[data-theme="light"] .service-card .service-icon-wrapper {
+  background: rgba(30, 58, 95, 0.08);
+  border-color: rgba(30, 58, 95, 0.18);
+}
+
+html[data-theme="light"] .tagline-container .badge {
+  background: rgba(30, 58, 95, 0.08);
+  border-color: rgba(30, 58, 95, 0.18);
+}
