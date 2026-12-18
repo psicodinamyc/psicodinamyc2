@@ -5046,9 +5046,13 @@ body.printing {
    Corrección de contraste entre modos claro/oscuro
    =============================================== */
 
-/* 1. Logo: líneas negras del PNG → blancas sobre el header oscuro */
+/* 1. Logo: líneas negras del PNG → azul de marca (#7db3ff) sobre el header oscuro */
 html:not([data-theme="light"]) .header-logo {
-  filter: invert(1) brightness(1.05) contrast(1.05) !important;
+  filter: invert(1) brightness(0.6) sepia(1) hue-rotate(190deg) saturate(5) brightness(1) !important;
+}
+
+html:not([data-theme="light"]) .logo-wrapper:hover .header-logo {
+  filter: invert(1) brightness(0.68) sepia(1) hue-rotate(190deg) saturate(5) brightness(1.15) !important;
 }
 
 html[data-theme="light"] .header-logo {
